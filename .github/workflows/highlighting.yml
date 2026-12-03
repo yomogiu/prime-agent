@@ -1,0 +1,42 @@
+name: Replay the omitted shell highlighting checks
+on:
+  push:
+    branches: [codex/seven-pr-selection-replay]
+    paths: ['.github/workflows/highlighting.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    name: ${{ matrix.phase }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - phase: Before the 4186 content landed
+            sha: 223af1e430d472a51f01b762b1ae77d015c04f92
+          - phase: The 4186 content commit
+            sha: 2e5d856ea23d76ec570bed43c515578baa42e9a4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@ce678459e9fc7500d337468f904b95f1b5c10b5e
+      - name: Run the same shell highlighter and downstream Markdown tests
+        env:
+          CARGO_INCREMENTAL: 0
+          CARGO_PROFILE_TEST_DEBUG: 0
+          EXPECTED_SHA: ${{ matrix.sha }}
+          PROPTEST_RNG_SEED: 4186
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git hash-object crates/pa-tui/src/markdown/tests.rs)" = b1812c2e1944dc802d0fb5136135362dd46f3b74
+          sed -n '/^    fn fragment()/,$p' crates/pa-tui/src/tool_card/highlight/bash.rs | sha256sum | grep -F c5ce587864af9df387ab7a16ea7969496c3c75237faec6b26a67cf83936e5481
+          cargo test --locked -p pa-tui --lib highlight_bash_keeps_every_char | tee "$RUNNER_TEMP/property.log"
+          grep -F '1 passed; 0 failed' "$RUNNER_TEMP/property.log"
+          cargo test --locked -p pa-tui --lib shell_fence | tee "$RUNNER_TEMP/markdown.log"
+          grep -F '3 passed; 0 failed' "$RUNNER_TEMP/markdown.log"
