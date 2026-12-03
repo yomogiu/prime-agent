@@ -48,6 +48,13 @@ jobs:
           test "$blob" = efe4cbcaf0814b87e957c76ecbbc939326bc376f
           rustup toolchain install 1.98.1 --profile minimal
           rustc +1.98.1 -Vv
+      - name: Validate dependency resolution
+        run: |
+          # The two early trees omitted three workspace dependency edges.
+          # Each external version and checksum is already present in their lock.
+          cargo +1.98.1 tree -p pa-daemon > /dev/null
+          git diff -- Cargo.lock
+          test "$(git hash-object Cargo.lock)" = 864bb0f36e230f949ab1d9e7789f512860dc1e7c
       - name: Run the existing integration test three times
         shell: bash
         run: |
