@@ -1,0 +1,71 @@
+name: Replay two missed Windows checks
+on:
+  push:
+    branches: [codex/seven-pr-selection-replay]
+    paths: ['.github/workflows/windows.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Installer before 3441
+            runner: windows-latest
+            scenario: installer
+            sha: c174739ad3b0e020a181596da36f30533ccd74cd
+          - name: Installer on 3441
+            runner: windows-latest
+            scenario: installer
+            sha: 846656dc63c0f1218ca815ef03e71f57fd822838
+          - name: Terminal UI before 3451
+            runner: windows-2022
+            scenario: tui
+            sha: 2e10018f88c103dd3a3cd1a3eb453cba8b294f59
+          - name: Terminal UI on 3451
+            runner: windows-2022
+            scenario: tui
+            sha: 01fa4dc44f63cf106124c77b91702c2c5443cb1b
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_TERM_COLOR: never
+      WINDOWS_RUNTIME_TRIAGE_DUMP_DIR: ${{ github.workspace }}\win-tui-dumps
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@ce678459e9fc7500d337468f904b95f1b5c10b5e
+      - name: Verify revision and test identity
+        shell: bash
+        env:
+          SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SHA"
+          rustc -V
+          if [[ "${{ matrix.scenario }}" == installer ]]; then
+            test "$(git hash-object scripts/release/test_windows_install.ps1)" = e35e3cf6914ab71ca0eb2d1577c66a0434e6f20f
+          else
+            test "$(git hash-object crates/pa-cli/tests/windows_runtime_triage_e2e.rs)" = 4bd9d1446ae985b6d5e6da1eea12ca96c825e6d0
+          fi
+      - name: Run both installer routes against a local channel
+        if: matrix.scenario == 'installer'
+        shell: pwsh
+        run: |
+          $env:PATH = ($env:PATH -split ';' | Where-Object { $_ -and (Test-Path $_) }) -join ';'
+          pwsh -NoProfile -File scripts/release/test_windows_install.ps1
+          exit $LASTEXITCODE
+      - name: Run the original three native terminal scenarios
+        if: matrix.scenario == 'tui'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p pa-cli --bin prime-agent
+          cargo test --locked -p pa-cli --test windows_runtime_triage_e2e -- --test-threads=1 --nocapture 2>&1 | tee "$RUNNER_TEMP/windows-tests.log"
+          grep -F '3 passed; 0 failed' "$RUNNER_TEMP/windows-tests.log"
