@@ -1,0 +1,69 @@
+name: Historical child-settlement regression
+on:
+  push:
+    branches: [codex/backtest-3171]
+    paths: ['.github/workflows/settle-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: ${{ matrix.revision }} (expect ${{ matrix.verdict }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - revision: Parent of 3171
+            sha: 1ff9d86e14b50b6fa50da02eae93053a642fca92
+            verdict: pass
+          - revision: Merged 3171
+            sha: 45e8f4970fc7cb0679914e935fecc4bcd2fdc1a0
+            verdict: fail
+          - revision: Parent of 3214
+            sha: 12ca07e3ef627b11650c463e88589430c691d558
+            verdict: fail
+          - revision: Merged 3214
+            sha: 9c922d3cf016128e628e11b93a3b508efed1308b
+            verdict: pass
+    env:
+      SOURCE_SHA: ${{ matrix.sha }}
+      EXPECTED: ${{ matrix.verdict }}
+      TEST: agent_engine::tests::rlm_children::can_passivate_worker_mirrors_the_release_gates_and_adds_the_registry_rule
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Verify checkout and select historical toolchain
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          file=crates/pa-daemon/src/agent_engine/tests/rlm_children.rs
+          blob=$(git hash-object "$file")
+          echo "$SOURCE_SHA $blob $file"
+          test "$blob" = 30a2a8aabc526a75348e19ba46463707b8f02a2e
+          rustup toolchain install 1.98.1 --profile minimal
+          rustc +1.98.1 -Vv
+      - name: Run the original unit test three times
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/settle-$attempt.log"
+            status=0
+            cargo +1.98.1 test --locked -p pa-daemon --lib "$TEST" -- --exact --nocapture > "$log" 2>&1 || status=$?
+            tail -40 "$log"
+            if [[ $status == 0 ]] && grep -Fxq "test $TEST ... ok" "$log"; then
+              observed=pass
+            elif [[ $status == 101 ]] && grep -Fxq "test $TEST ... FAILED" "$log" &&
+              grep -Fq 'rlm_children.rs:403:5:' "$log" && grep -Eq '^ *left: 0$' "$log" && grep -Eq '^ *right: 1$' "$log"; then
+              observed=fail
+            else
+              observed=unexpected
+            fi
+            echo "Trial $attempt at $SOURCE_SHA observed $observed (expected $EXPECTED, cargo exit $status)." | tee -a "$GITHUB_STEP_SUMMARY"
+            [[ $observed == "$EXPECTED" ]] || exit 1
+          done
