@@ -1,0 +1,70 @@
+name: Historical roster regression
+on:
+  push:
+    branches: [codex/backtest-2660]
+    paths: ['.github/workflows/roster-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ${{ matrix.revision }} (expect ${{ matrix.verdict }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - revision: Parent of 2660
+            sha: 5cf9482819c9117d45a5671d24d938a1b6f1bc4c
+            verdict: pass
+          - revision: Merged 2660
+            sha: 56ec0917f900366ed8872c4c6cb54644284d0a71
+            verdict: fail
+          - revision: Parent of 2698
+            sha: 6583507bf52d691db92fbddbd2788297d3312c17
+            verdict: fail
+          - revision: Merged 2698
+            sha: 81c2a889f39c5d65075e446b1cb2e21a22a77663
+            verdict: pass
+    env:
+      SOURCE_SHA: ${{ matrix.sha }}
+      EXPECTED: ${{ matrix.verdict }}
+      TEST: session_summaries_carry_the_thinking_level_for_both_session_kinds
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Verify revision and unchanged test
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          file=crates/pa-daemon/tests/thinking_level_e2e.rs
+          blob=$(git hash-object "$file")
+          echo "$SOURCE_SHA $blob $file"
+          test "$blob" = efe4cbcaf0814b87e957c76ecbbc939326bc376f
+          rustup toolchain install 1.98.1 --profile minimal
+          rustc +1.98.1 -Vv
+      - name: Run the existing integration test three times
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/roster-$attempt.log"
+            status=0
+            cargo +1.98.1 test --locked -p pa-daemon --test thinking_level_e2e "$TEST" -- --exact --nocapture > "$log" 2>&1 || status=$?
+            tail -45 "$log"
+            if [[ $status == 0 ]] && grep -Fxq "test $TEST ... ok" "$log"; then
+              observed=pass
+            elif [[ $status == 101 ]] && grep -Fxq "test $TEST ... FAILED" "$log" &&
+              grep -Fq 'the seeded subagent row hydrates the durable model:' "$log" &&
+              grep -Eq 'left:.*"id".*"mock-1"' "$log" && grep -Eq 'right:.*"modelId".*"mock-1"' "$log"; then
+              observed=fail
+            else
+              observed=unexpected
+            fi
+            echo "Trial $attempt at $SOURCE_SHA observed $observed (expected $EXPECTED, cargo exit $status)." | tee -a "$GITHUB_STEP_SUMMARY"
+            [[ $observed == "$EXPECTED" ]] || exit 1
+          done
