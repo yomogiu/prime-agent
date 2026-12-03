@@ -1,0 +1,890 @@
+{
+  "pr": 2436,
+  "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/2436",
+  "head": "8c71b886692f70dc5f5d1513e8128f826cd1f114",
+  "merge": "02193b8790f525a9e154fadf0de3048890410c7d",
+  "merged_at": "2026-11-12T19:28:17Z",
+  "final_head_workflows": [
+    {
+      "name": "release-prepare",
+      "run": 43290497776,
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/43290497776",
+      "created": "2026-11-12T19:28:22Z",
+      "finished": "2026-11-12T19:28:23Z",
+      "conclusion": "skipped",
+      "jobs": [
+        {
+          "name": "open the release PR",
+          "start": "2026-11-12T19:28:31Z",
+          "end": "2026-11-12T19:28:23Z",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "cut the annotated tag vX.Y.Z at the merge commit (GitHub API)",
+          "start": "2026-11-12T19:28:31Z",
+          "end": "2026-11-12T19:28:23Z",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "Release Prime Agent",
+      "run": 35274082707,
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082707",
+      "created": "2026-09-17T20:59:33Z",
+      "finished": "2026-09-17T21:22:03Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Contributor trust",
+          "start": "2026-09-17T20:59:35Z",
+          "end": "2026-09-17T20:59:41Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "release-context",
+          "start": "2026-09-17T20:59:44Z",
+          "end": "2026-09-17T20:59:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (darwin-arm64)",
+          "start": "2026-09-17T21:00:00Z",
+          "end": "2026-09-17T21:03:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-x64)",
+          "start": "2026-09-17T20:59:56Z",
+          "end": "2026-09-17T21:02:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-x64-musl-baseline)",
+          "start": "2026-09-17T20:59:55Z",
+          "end": "2026-09-17T21:01:21Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-x64-musl)",
+          "start": "2026-09-17T20:59:55Z",
+          "end": "2026-09-17T21:01:32Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-x64-baseline)",
+          "start": "2026-09-17T20:59:55Z",
+          "end": "2026-09-17T21:02:00Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-arm64-musl)",
+          "start": "2026-09-17T20:59:57Z",
+          "end": "2026-09-17T21:01:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-arm64)",
+          "start": "2026-09-17T20:59:57Z",
+          "end": "2026-09-17T21:02:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (darwin-x64)",
+          "start": "2026-09-17T20:59:58Z",
+          "end": "2026-09-17T21:05:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "build",
+          "start": "2026-09-17T21:05:47Z",
+          "end": "2026-09-17T21:09:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Final release (darwin-arm64)",
+          "start": "2026-09-17T21:09:59Z",
+          "end": "2026-09-17T21:17:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Final release (darwin-x64)",
+          "start": "2026-09-17T21:09:57Z",
+          "end": "2026-09-17T21:22:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "publish",
+          "start": "2026-09-17T21:22:03Z",
+          "end": "2026-09-17T21:22:02Z",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "CI",
+      "run": 35274082611,
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611",
+      "created": "2026-09-17T20:59:33Z",
+      "finished": "2026-09-17T21:07:22Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Contributor trust",
+          "start": "2026-09-17T20:59:35Z",
+          "end": "2026-09-17T20:59:43Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build and check",
+          "start": "2026-09-17T20:59:47Z",
+          "end": "2026-09-17T21:01:19Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test (tui)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:00:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test (runtime python)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:01:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test (coding-agent 2/3)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:02:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test (coding-agent 1/3)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:02:33Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test (ai)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:00:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test (agent-core)",
+          "start": "2026-09-17T20:59:45Z",
+          "end": "2026-09-17T21:00:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test (coding-agent process smoke)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:01:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test (coding-agent kernel)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:01:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test (coding-agent 3/3)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:02:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (darwin-x64)",
+          "start": "2026-09-17T20:59:49Z",
+          "end": "2026-09-17T21:07:16Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-x64-musl)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:01:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-arm64)",
+          "start": "2026-09-17T20:59:48Z",
+          "end": "2026-09-17T21:02:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (darwin-arm64)",
+          "start": "2026-09-17T20:59:52Z",
+          "end": "2026-09-17T21:04:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-arm64-musl)",
+          "start": "2026-09-17T20:59:48Z",
+          "end": "2026-09-17T21:01:02Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-x64-musl-baseline)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:01:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-x64-baseline)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:01:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "standalone / Standalone (linux-x64)",
+          "start": "2026-09-17T20:59:46Z",
+          "end": "2026-09-17T21:02:21Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "build-check-test",
+          "start": "2026-09-17T21:07:18Z",
+          "end": "2026-09-17T21:07:21Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Prime discussion notifications",
+      "run": 35274082498,
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082498",
+      "created": "2026-09-17T20:59:33Z",
+      "finished": "2026-09-17T20:59:45Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "check",
+          "start": "2026-09-17T20:59:35Z",
+          "end": "2026-09-17T20:59:43Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "notify",
+          "start": "2026-09-17T20:59:33Z",
+          "end": "2026-09-17T20:59:33Z",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "Changelog fragment",
+      "run": 35274082484,
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082484",
+      "created": "2026-09-17T20:59:33Z",
+      "finished": "2026-09-17T20:59:33Z",
+      "conclusion": "skipped",
+      "jobs": [
+        {
+          "name": "Check changelog fragment",
+          "start": "2026-09-17T20:59:33Z",
+          "end": "2026-09-17T20:59:33Z",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ],
+  "run": 35274082611,
+  "status_at_merge": "suite completed before merge, on the earlier TypeScript tree",
+  "checkout": "a71bbad11143f898eb6f918aca90c9addb13c082",
+  "test_jobs": [
+    {
+      "job": "Test (tui)",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611/job/105380371179",
+      "conclusion": "success",
+      "files_visible_in_log": {},
+      "test_summaries": [
+        "# tests 543",
+        "# pass 543",
+        "# skipped 0"
+      ],
+      "test_steps": [
+        {
+          "name": "Test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test benchmark harness",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test behavioral evaluation harness",
+          "conclusion": "skipped"
+        }
+      ],
+      "directory": "packages/tui",
+      "command": "npm test",
+      "checkout_glob": "packages/tui/test/*.test.ts",
+      "matching_sources": [
+        "packages/tui/test/autocomplete-command-arguments.test.ts",
+        "packages/tui/test/autocomplete.test.ts",
+        "packages/tui/test/editor.test.ts",
+        "packages/tui/test/fullscreen-follow-hint.test.ts",
+        "packages/tui/test/fullscreen.test.ts",
+        "packages/tui/test/input.test.ts",
+        "packages/tui/test/keys.test.ts",
+        "packages/tui/test/markdown.test.ts",
+        "packages/tui/test/overlay.test.ts",
+        "packages/tui/test/stdin-buffer.test.ts",
+        "packages/tui/test/terminal-image.test.ts",
+        "packages/tui/test/terminal.test.ts",
+        "packages/tui/test/tui-render.test.ts",
+        "packages/tui/test/wrap-ansi.test.ts"
+      ]
+    },
+    {
+      "job": "Test (runtime python)",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611/job/105380371198",
+      "conclusion": "success",
+      "files_visible_in_log": {},
+      "test_summaries": [
+        "Ran 344 tests in 28.999s",
+        "Ran 123 tests in 6.640s",
+        "39 passed in 5.35s"
+      ],
+      "test_steps": [
+        {
+          "name": "Test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test benchmark harness",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test behavioral evaluation harness",
+          "conclusion": "success"
+        }
+      ],
+      "directory": "prime-agent-runtime",
+      "command": "uv run python -m unittest discover -s test",
+      "additional_commands": [
+        "(cd scripts/benchmarks && uv run --locked python -m unittest discover -s tests -v)",
+        "uv run --locked --project scripts/benchmarks pytest -q scripts/evals/short_swe/tests"
+      ],
+      "matching_source_files": [
+        "prime-agent-runtime/test/test_agent_message_skill.py",
+        "prime-agent-runtime/test/test_bash.py",
+        "prime-agent-runtime/test/test_create_session.py",
+        "prime-agent-runtime/test/test_harness.py",
+        "prime-agent-runtime/test/test_mcp.py",
+        "prime-agent-runtime/test/test_mcp_base.py",
+        "prime-agent-runtime/test/test_repl.py",
+        "prime-agent-runtime/test/test_subagent_registry.py",
+        "prime-agent-runtime/test/test_winjob.py",
+        "scripts/benchmarks/tests/test_benchmarks.py",
+        "scripts/benchmarks/tests/test_catalog.py",
+        "scripts/benchmarks/tests/test_controller_diagnostics.py",
+        "scripts/benchmarks/tests/test_failure_reporting.py",
+        "scripts/benchmarks/tests/test_kernel.py",
+        "scripts/benchmarks/tests/test_terminal_readiness.py",
+        "scripts/benchmarks/tests/test_ui.py",
+        "scripts/benchmarks/tests/test_worker_release.py",
+        "scripts/evals/short_swe/tests/test_hosted_eval.py",
+        "scripts/evals/short_swe/tests/test_short_swe.py"
+      ]
+    },
+    {
+      "job": "Test (coding-agent 2/3)",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611/job/105380371199",
+      "conclusion": "success",
+      "files_visible_in_log": {
+        "test/agent-connection-daemon.test.ts": "passed",
+        "test/daemon-supervisor-monitor.test.ts": "passed",
+        "test/agents-view-state.test.ts": "passed",
+        "test/daemon-agent-roster.test.ts": "passed",
+        "test/package-manager.test.ts": "passed",
+        "test/daemon-mode.test.ts": "passed",
+        "test/agent-session-recursion.test.ts": "passed",
+        "test/mcp-activation-queue.test.ts": "passed",
+        "test/mcp-service-catalog.test.ts": "passed",
+        "test/daemon-supervisor-eviction.test.ts": "passed",
+        "test/model-registry.test.ts": "passed",
+        "test/rlm-ledger.test.ts": "passed",
+        "test/cron-jobs.test.ts": "passed",
+        "test/mcp-manager.test.ts": "passed",
+        "test/semantic-edges.test.ts": "passed",
+        "test/interactive-mode-prompt-stash.test.ts": "passed",
+        "test/suite/agent-session-retry-events.test.ts": "passed",
+        "test/interactive-queue-edit.test.ts": "passed",
+        "test/agents-view-roster.test.ts": "passed",
+        "test/daemon-session-list.test.ts": "passed",
+        "test/suite/regressions/4649-subagent-model-selection.test.ts": "passed",
+        "test/auth-flows.test.ts": "passed",
+        "test/session-manager/tree-traversal.test.ts": "passed",
+        "test/suite/agent-session-autonomous.test.ts": "passed",
+        "test/daemon-session-summarizer.test.ts": "passed",
+        "test/mcp-service-safety.test.ts": "passed",
+        "test/package-command-paths.test.ts": "passed",
+        "test/daemon-supervisor-ownership.test.ts": "passed",
+        "test/session-manager-flush.test.ts": "passed",
+        "test/compaction.test.ts": "passed",
+        "test/suite/regressions/2193-shell-completion-presentation.test.ts": "passed",
+        "test/resource-loader.test.ts": "passed",
+        "test/session-manager/session-state.test.ts": "passed",
+        "test/prime-inference-auth.test.ts": "passed",
+        "test/login-dialog.test.ts": "passed",
+        "test/suite/regressions/2053-background-bash-passivation.test.ts": "passed",
+        "test/telemetry.test.ts": "passed",
+        "test/daemon-session-summarizer-lifecycle.test.ts": "passed",
+        "test/release-signatures.test.ts": "passed",
+        "test/session-manager/build-context.test.ts": "passed",
+        "test/agent-session-slash-guard.test.ts": "passed",
+        "test/acp-kernel-features.test.ts": "skipped",
+        "test/daemon-worker-windows-timeouts.test.ts": "passed",
+        "test/skills.test.ts": "passed",
+        "test/theme-adaptive.test.ts": "passed",
+        "test/slash-commands.test.ts": "passed",
+        "test/rpc-prompt-response-semantics.test.ts": "passed",
+        "test/platform-fidelity.test.ts": "passed",
+        "test/release-validation-receipts.test.ts": "passed",
+        "test/suite/regressions/4509-side-questions.test.ts": "passed",
+        "test/acp-cold-cli.test.ts": "skipped",
+        "test/orphan-process-journal.test.ts": "passed",
+        "test/migrations.test.ts": "passed",
+        "test/suite/regressions/4658-onboarding-transitions.test.ts": "passed",
+        "test/suite/regressions/6059-xai-subscription-auth.test.ts": "passed",
+        "test/compact-session-stream.test.ts": "passed",
+        "test/interactive-mode-streaming.test.ts": "passed",
+        "test/interactive-mode-suspend.test.ts": "passed",
+        "test/ipython-bootstrap.test.ts": "passed",
+        "test/builtin-skills.test.ts": "passed",
+        "test/goal-continuation-quiescence.test.ts": "passed",
+        "test/prompt-templates.test.ts": "passed",
+        "test/rpc-jsonl.test.ts": "passed",
+        "test/daemon-extension-binding.test.ts": "passed",
+        "test/saved-session-catalog.test.ts": "passed",
+        "test/daemon-client-env.test.ts": "passed",
+        "test/native-update.test.ts": "passed",
+        "test/keybindings-migration.test.ts": "passed",
+        "test/repl-kernel-mcp-shutdown.test.ts": "skipped",
+        "test/file-mutation-queue.test.ts": "passed",
+        "test/session-artifacts-delete.test.ts": "passed",
+        "test/tools-manager.test.ts": "passed",
+        "test/command-recovery-journal.test.ts": "passed",
+        "test/session-worker-private-framing.test.ts": "passed",
+        "test/semaphore.test.ts": "passed",
+        "test/kernel-bootstrap-runtime-ready.test.ts": "passed",
+        "test/daemon-stop-confirm.test.ts": "passed",
+        "test/stdin-guard-cold-cli.test.ts": "passed",
+        "test/agents-view-empty-sessions.test.ts": "passed",
+        "test/onboarding-picker.test.ts": "passed",
+        "test/suite/regressions/4722-invalid-resume-selector.test.ts": "passed",
+        "test/clipboard-binary-binding.test.ts": "passed",
+        "test/conversation-detail-hints.test.ts": "passed",
+        "test/thinking-visibility.test.ts": "passed",
+        "test/frontmatter.test.ts": "passed",
+        "test/agent-session-config.test.ts": "passed",
+        "test/async-bash-completion.test.ts": "passed",
+        "test/fire-and-forget-protocol.test.ts": "passed",
+        "test/resolve-config-value.test.ts": "passed",
+        "test/suite/regressions/4685-daemon-client-modes.test.ts": "passed"
+      },
+      "test_summaries": [
+        "Test Files  87 passed | 3 skipped (90)",
+        "Tests  1802 passed | 20 skipped (1822)"
+      ],
+      "test_steps": [
+        {
+          "name": "Test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test benchmark harness",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test behavioral evaluation harness",
+          "conclusion": "skipped"
+        }
+      ],
+      "directory": "packages/coding-agent",
+      "command": "npm run test:ci -- --shard=2/3"
+    },
+    {
+      "job": "Test (coding-agent 1/3)",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611/job/105380371204",
+      "conclusion": "success",
+      "files_visible_in_log": {
+        "test/service-catalog-picker.test.ts": "passed",
+        "test/suite/agent-session-queue.test.ts": "passed",
+        "test/interactive-mode-status.test.ts": "passed",
+        "test/suite/agent-session-compaction.test.ts": "passed",
+        "test/mcp-connection-store.test.ts": "passed",
+        "test/auth-storage.test.ts": "passed",
+        "test/suite/regressions/4600-supervisor-singleton.test.ts": "passed",
+        "test/daemon-deferred-session-frames.test.ts": "passed",
+        "test/native-installer.test.ts": "passed",
+        "test/suite/agent-session-prompt.test.ts": "passed",
+        "test/agent-session-semantic-edges.test.ts": "passed",
+        "test/refinement.test.ts": "passed",
+        "test/interactive-heartbeat-management.test.ts": "passed",
+        "test/tools.test.ts": "passed",
+        "test/bash-destructive-git-guard.test.ts": "passed",
+        "test/suite/acp-features.test.ts": "passed",
+        "test/suite/agent-session-goal.test.ts": "passed",
+        "test/repl-kernel-protocol-corruption.test.ts": "passed",
+        "test/extensions-runner.test.ts": "passed",
+        "test/mcp-connection-outcome-message.test.ts": "passed",
+        "test/agent-session-services.test.ts": "passed",
+        "test/autonomous-continuation-subagent-gate.test.ts": "passed",
+        "test/suite/agent-session-bash-persistence.test.ts": "passed",
+        "test/daemon-peer-transport.test.ts": "passed",
+        "test/repl-kernel-abort.test.ts": "passed",
+        "test/print-mode.test.ts": "passed",
+        "test/kernel-bootstrap.test.ts": "passed",
+        "test/ipython-provisioner.test.ts": "passed",
+        "test/compiled-artifact.test.ts": "skipped",
+        "test/atomic-persistence.test.ts": "passed",
+        "test/daemon-supervisor-input-pause.test.ts": "passed",
+        "test/kernel-agent-message-skill.test.ts": "passed",
+        "test/main-interactive-routing.test.ts": "passed",
+        "test/args.test.ts": "passed",
+        "test/release-workflow.test.ts": "passed",
+        "test/daemon-supervisor-heartbeats.test.ts": "passed",
+        "test/suite/regressions/4603-worker-recovery.test.ts": "passed",
+        "test/kernel-attach-image-skill.test.ts": "passed",
+        "test/suite/daemon-serialized-refine-process.test.ts": "passed",
+        "test/model-resolver.test.ts": "passed",
+        "test/herdr-agent-state.test.ts": "passed",
+        "test/daemon-protocol.test.ts": "passed",
+        "test/owned-session-worker-process.test.ts": "passed",
+        "test/suite/regressions/4656-resume-active-session.test.ts": "passed",
+        "test/version-check.test.ts": "passed",
+        "test/supervisor-link.test.ts": "passed",
+        "test/settings-manager.test.ts": "passed",
+        "test/mcp-command.test.ts": "passed",
+        "test/provider-retry.test.ts": "passed",
+        "test/rlm-collect.test.ts": "passed",
+        "test/suite/regressions/6009-opencode-maintenance-session.test.ts": "passed",
+        "test/rlm-subagent-display.test.ts": "passed",
+        "test/extensions-discovery.test.ts": "passed",
+        "test/suite/regressions/existing-user-onboarding-trace-only.test.ts": "passed",
+        "test/acp-mcp.test.ts": "passed",
+        "test/session-manager/flat-storage.test.ts": "passed",
+        "test/suite/regressions/session-restore-model-readiness.test.ts": "passed",
+        "test/suite/regressions/4606-update-restart-coordinator.test.ts": "passed",
+        "test/daemon-state-root.test.ts": "passed",
+        "test/prime-onboarding-splash.test.ts": "passed",
+        "test/settings-manager-bug.test.ts": "passed",
+        "test/git-update.test.ts": "passed",
+        "test/image-processing.test.ts": "passed",
+        "test/xai-auth.test.ts": "passed",
+        "test/goal-continuation-refresh.test.ts": "passed",
+        "test/suite/regressions/6158-human-message-priority.test.ts": "passed",
+        "test/repl-kernel-startup.test.ts": "passed",
+        "test/piped-stdin.test.ts": "passed",
+        "test/session-command-messages.test.ts": "passed",
+        "test/bash-close-hang-windows.test.ts": "skipped",
+        "test/interactive-mode-command-usage.test.ts": "passed",
+        "test/suite/agent-session-refine-auxiliary-model.test.ts": "passed",
+        "test/path-utils.test.ts": "passed",
+        "test/suite/regressions/4428-remove-legacy-pi-mono-tools.test.ts": "passed",
+        "test/suite/agent-session-observe.test.ts": "passed",
+        "test/export-html-xss.test.ts": "passed",
+        "test/interactive-mode-onboarding-completion.test.ts": "passed",
+        "test/event-log-faults.test.ts": "passed",
+        "test/subagent-summary-line.test.ts": "passed",
+        "test/owned-session-worker.test.ts": "passed",
+        "test/shell-env.test.ts": "passed",
+        "test/onboarding-choice.test.ts": "passed",
+        "test/top-bar.test.ts": "passed",
+        "test/daemon-catalog-startup.test.ts": "passed",
+        "test/output-accumulator.test.ts": "passed",
+        "test/image-markers.test.ts": "passed",
+        "test/exif-orientation.test.ts": "passed",
+        "test/native-probe-timeout.test.ts": "passed",
+        "test/suite/regressions/2193-chat-detail-cycle.test.ts": "passed",
+        "test/suite/regressions/2193-visible-message-spacing.test.ts": "passed"
+      },
+      "test_summaries": [
+        "Test Files  88 passed | 2 skipped (90)",
+        "Tests  1653 passed | 13 skipped (1666)"
+      ],
+      "test_steps": [
+        {
+          "name": "Test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test benchmark harness",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test behavioral evaluation harness",
+          "conclusion": "skipped"
+        }
+      ],
+      "directory": "packages/coding-agent",
+      "command": "npm run test:ci -- --shard=1/3"
+    },
+    {
+      "job": "Test (ai)",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611/job/105380371215",
+      "conclusion": "success",
+      "files_visible_in_log": {
+        "test/mcp-oauth.test.ts": "passed",
+        "test/mcp-catalog.test.ts": "passed",
+        "test/stream.test.ts": "skipped",
+        "test/openai-completions-tool-choice.test.ts": "passed",
+        "test/google-shared-convert-tools.test.ts": "passed",
+        "test/bedrock-thinking-payload.test.ts": "passed",
+        "test/faux-provider.test.ts": "passed",
+        "test/openai-codex-stream.test.ts": "passed",
+        "test/anthropic-thinking-disable.test.ts": "passed",
+        "test/stream-failure.test.ts": "passed",
+        "test/github-copilot-oauth.test.ts": "passed",
+        "test/cache-retention.test.ts": "passed",
+        "test/anthropic-sse-parsing.test.ts": "passed",
+        "test/transform-messages-interrupted-tools.test.ts": "passed",
+        "test/xai-responses.test.ts": "passed",
+        "test/openai-completions-cache-control-format.test.ts": "passed",
+        "test/openai-responses-copilot-provider.test.ts": "passed",
+        "test/google-vertex-api-key-resolution.test.ts": "passed",
+        "test/xai-oauth.test.ts": "passed",
+        "test/overflow.test.ts": "passed",
+        "test/openai-completions-reasoning-replay.test.ts": "passed",
+        "test/prime-inference-model-catalog.test.ts": "passed",
+        "test/azure-openai-base-url.test.ts": "passed",
+        "test/validation.test.ts": "passed",
+        "test/openai-responses-foreign-toolcall-id.test.ts": "passed",
+        "test/log.test.ts": "passed",
+        "test/anthropic-minimum-thinking-budget.test.ts": "passed",
+        "test/mistral-reasoning-mode.test.ts": "passed",
+        "test/render-models.test.ts": "passed",
+        "test/cross-provider-handoff.test.ts": "passed",
+        "test/lazy-module-load.test.ts": "passed"
+      },
+      "test_summaries": [
+        "Test Files  30 passed | 1 skipped (31)",
+        "Tests  499 passed | 202 skipped (701)"
+      ],
+      "test_steps": [
+        {
+          "name": "Test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test benchmark harness",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test behavioral evaluation harness",
+          "conclusion": "skipped"
+        }
+      ],
+      "directory": "packages/ai",
+      "command": "npm test"
+    },
+    {
+      "job": "Test (agent-core)",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611/job/105380371260",
+      "conclusion": "success",
+      "files_visible_in_log": {
+        "test/agent.test.ts": "passed",
+        "test/agent-loop.test.ts": "passed"
+      },
+      "test_summaries": [
+        "Test Files  2 passed (2)",
+        "Tests  64 passed (64)"
+      ],
+      "test_steps": [
+        {
+          "name": "Test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test benchmark harness",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test behavioral evaluation harness",
+          "conclusion": "skipped"
+        }
+      ],
+      "directory": "packages/agent",
+      "command": "npm test"
+    },
+    {
+      "job": "Test (coding-agent process smoke)",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611/job/105380371261",
+      "conclusion": "success",
+      "files_visible_in_log": {
+        "test/daemon-supervisor-process.test.ts": "passed"
+      },
+      "test_summaries": [
+        "Test Files  1 passed (1)",
+        "Tests  13 passed | 8 skipped (21)"
+      ],
+      "test_steps": [
+        {
+          "name": "Test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test benchmark harness",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test behavioral evaluation harness",
+          "conclusion": "skipped"
+        }
+      ],
+      "directory": "packages/coding-agent",
+      "command": "npm run test:process"
+    },
+    {
+      "job": "Test (coding-agent kernel)",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611/job/105380371348",
+      "conclusion": "success",
+      "files_visible_in_log": {
+        "test/acp-kernel-features.test.ts": "passed",
+        "test/repl-kernel-state-roundtrip.test.ts": "passed",
+        "test/acp-cold-cli.test.ts": "passed",
+        "test/repl-kernel-mcp-shutdown.test.ts": "passed"
+      },
+      "test_summaries": [
+        "Test Files  4 passed (4)",
+        "Tests  12 passed (12)"
+      ],
+      "test_steps": [
+        {
+          "name": "Test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test benchmark harness",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test behavioral evaluation harness",
+          "conclusion": "skipped"
+        }
+      ],
+      "directory": "packages/coding-agent",
+      "command": "npm run test:kernel"
+    },
+    {
+      "job": "Test (coding-agent 3/3)",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35274082611/job/105380371376",
+      "conclusion": "success",
+      "files_visible_in_log": {
+        "test/package-self-update-daemon.test.ts": "passed",
+        "test/suite/acp-mode.test.ts": "passed",
+        "test/agent-traces.test.ts": "passed",
+        "test/suite/agent-session-runtime.test.ts": "passed",
+        "test/daemon-client.test.ts": "passed",
+        "test/daemon-supervisor-lazy-subagents.test.ts": "passed",
+        "test/session-manager/file-operations.test.ts": "passed",
+        "test/rlm-progress-notes.test.ts": "passed",
+        "test/daemon-supervisor-admission.test.ts": "passed",
+        "test/rlm-ledger-canonicalization.test.ts": "passed",
+        "test/mcp-catalog-eligibility.test.ts": "passed",
+        "test/public-command.test.ts": "passed",
+        "test/context-tree.test.ts": "passed",
+        "test/suite/agent-session-serialized-refine.test.ts": "passed",
+        "test/npm-native-bridge.test.ts": "passed",
+        "test/suite/agent-session-model-extension.test.ts": "passed",
+        "test/suite/regressions/4257-update-restart-resume.test.ts": "passed",
+        "test/daemon-launch.test.ts": "passed",
+        "test/session-action-store.test.ts": "passed",
+        "test/agent-session-bus.test.ts": "passed",
+        "test/agent-session-queue-mutation.test.ts": "passed",
+        "test/repl-kernel-parent-watchdog.test.ts": "passed",
+        "test/repl-kernel-shutdown.test.ts": "passed",
+        "test/session-manager/append-hot-path.test.ts": "passed",
+        "test/session-lease.test.ts": "passed",
+        "test/suite/regressions/6010-refinement-output-budget.test.ts": "passed",
+        "test/config.test.ts": "passed",
+        "test/mcp-connection-probe.test.ts": "passed",
+        "test/daemon-command.test.ts": "passed",
+        "test/mcp-verification-ownership.test.ts": "passed",
+        "test/suite/regressions/2260-model-catalog-snapshot.test.ts": "passed",
+        "test/daemon-socket.test.ts": "passed",
+        "test/interactive-update-relaunch.test.ts": "passed",
+        "test/suite/regressions/1922-daemon-draft-discard-safety.test.ts": "passed",
+        "test/kernel-bootstrap-windows.test.ts": "passed",
+        "test/mcp-provider-identity.test.ts": "passed",
+        "test/repl-kernel-state-roundtrip.test.ts": "skipped",
+        "test/repl-kernel-execute.test.ts": "passed",
+        "test/daemon-routed-client.test.ts": "passed",
+        "test/suite/regressions/6006-bundled-bedrock.test.ts": "passed",
+        "test/compaction-message-components.test.ts": "passed",
+        "test/suite/regressions/2295-startup-navigation.test.ts": "passed",
+        "test/suite/regressions/2182-picker-selection.test.ts": "passed",
+        "test/session-cwd.test.ts": "passed",
+        "test/exec.test.ts": "passed",
+        "test/daemon-supervisor-launch.test.ts": "passed",
+        "test/installer-release-format.test.ts": "passed",
+        "test/daemon-agent-connection-reconnect-park.test.ts": "passed",
+        "test/proper-lockfile-compromise.test.ts": "passed",
+        "test/daemon-ps.test.ts": "passed",
+        "test/suite/rlm-subagent-default-model.test.ts": "passed",
+        "test/suite/regressions/2193-rendering-review.test.ts": "passed",
+        "test/daemon-session-id.test.ts": "passed",
+        "test/sdk-session-manager.test.ts": "passed",
+        "test/prime-inference-model-catalog.test.ts": "passed",
+        "test/suite/regressions/2259-scheduled-catalog-metadata.test.ts": "passed",
+        "test/snapshot-transcript-cache.test.ts": "passed",
+        "test/suite/regressions/6010-auxiliary-reasoning.test.ts": "passed",
+        "test/conversation-detail-status.test.ts": "passed",
+        "test/prompt-context-line.test.ts": "passed",
+        "test/suite/regressions/2791-fswatch-error-crash.test.ts": "passed",
+        "test/compaction-file-ops.test.ts": "passed",
+        "test/config-native-update.test.ts": "passed",
+        "test/create-session-private-model-params.test.ts": "passed",
+        "test/ipython-cell-preview.test.ts": "passed",
+        "test/event-row-hierarchy.test.ts": "passed",
+        "test/acp-events.test.ts": "passed",
+        "test/suite/regressions/4527-worker-heartbeat-scheduling.test.ts": "passed",
+        "test/session-manager-git-state.test.ts": "passed",
+        "test/file-lines.test.ts": "passed",
+        "test/session-reader-persistence.test.ts": "passed",
+        "test/menu-panel.test.ts": "passed",
+        "test/repl-kernel-pipe-errors.test.ts": "passed",
+        "test/suite/regressions/1343-cold-chat-ledger-queue.test.ts": "passed",
+        "test/daemon-errors.test.ts": "passed",
+        "test/agent-roster.test.ts": "passed",
+        "test/event-log.test.ts": "passed",
+        "test/worker-recovery-journal.test.ts": "passed",
+        "test/interactive-mode-boundary.test.ts": "passed",
+        "test/package-exports-resolve.test.ts": "passed",
+        "test/onboarding-startup.test.ts": "passed",
+        "test/session-scan-retention.test.ts": "passed",
+        "test/mutation-drain-latch.test.ts": "passed",
+        "test/prompt-admission.test.ts": "passed",
+        "test/binary-runtime-source.test.ts": "passed",
+        "test/suite/regressions/4529-leading-newline-bash-cell.test.ts": "passed",
+        "test/truncate.test.ts": "passed",
+        "test/stdout-cleanliness.test.ts": "passed",
+        "test/agents-view-mode.test.ts": "passed"
+      },
+      "test_summaries": [
+        "Test Files  88 passed | 1 skipped (89)",
+        "Tests  1055 passed | 9 skipped (1064)"
+      ],
+      "test_steps": [
+        {
+          "name": "Test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test benchmark harness",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Test behavioral evaluation harness",
+          "conclusion": "skipped"
+        }
+      ],
+      "directory": "packages/coding-agent",
+      "command": "npm run test:ci -- --shard=3/3"
+    }
+  ]
+}

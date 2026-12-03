@@ -1,0 +1,578 @@
+{
+  "pr": 3441,
+  "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3441",
+  "head": "aa330c1f4572d866d88db9a9a6c34dd785222773",
+  "merge": "846656dc63c0f1218ca815ef03e71f57fd822838",
+  "merged_at": "2026-10-09T20:32:14Z",
+  "final_head_workflows": [
+    {
+      "name": "release-prepare",
+      "run": 37987661510,
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987661510",
+      "created": "2026-10-09T20:32:17Z",
+      "finished": "2026-10-09T20:32:25Z",
+      "conclusion": "skipped",
+      "jobs": [
+        {
+          "name": "cut the annotated tag vX.Y.Z at the merge commit (GitHub API)",
+          "start": "2026-10-09T20:32:18Z",
+          "end": "2026-10-09T20:32:18Z",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "open the release PR",
+          "start": "2026-10-09T20:32:18Z",
+          "end": "2026-10-09T20:32:18Z",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "ci",
+      "run": 37987508722,
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722",
+      "created": "2026-10-09T20:30:56Z",
+      "finished": "2026-10-09T20:42:38Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "contributor trust",
+          "start": "2026-10-09T20:32:38Z",
+          "end": "2026-10-09T20:32:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "windows cross-check + clippy (x86_64-pc-windows-gnu)",
+          "start": "2026-10-09T20:32:48Z",
+          "end": "2026-10-09T20:34:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "touched crates (PR) / full selection (push + queue)",
+          "start": "2026-10-09T20:32:48Z",
+          "end": "2026-10-09T20:32:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "fmt",
+          "start": "2026-10-09T20:32:47Z",
+          "end": "2026-10-09T20:33:07Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "check + clippy (workspace)",
+          "start": "2026-10-09T20:32:47Z",
+          "end": "2026-10-09T20:34:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "historical upgrade packaging",
+          "start": "2026-10-09T20:32:48Z",
+          "end": "2026-10-09T20:33:14Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "deny (cargo-deny advisories + licenses)",
+          "start": "2026-10-09T20:32:48Z",
+          "end": "2026-10-09T20:33:23Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "test shard 2/8",
+          "start": "2026-10-09T20:32:58Z",
+          "end": "2026-10-09T20:39:27Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "test shard 4/8",
+          "start": "2026-10-09T20:32:58Z",
+          "end": "2026-10-09T20:38:56Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "test shard 6/8",
+          "start": "2026-10-09T20:32:59Z",
+          "end": "2026-10-09T20:40:15Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "test shard 7/8",
+          "start": "2026-10-09T20:32:58Z",
+          "end": "2026-10-09T20:38:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "test shard 1/8",
+          "start": "2026-10-09T20:32:59Z",
+          "end": "2026-10-09T20:40:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "test shard 8/8",
+          "start": "2026-10-09T20:32:59Z",
+          "end": "2026-10-09T20:42:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "test shard 3/8",
+          "start": "2026-10-09T20:32:58Z",
+          "end": "2026-10-09T20:41:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "test shard 5/8",
+          "start": "2026-10-09T20:32:58Z",
+          "end": "2026-10-09T20:38:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "test summary",
+          "start": "2026-10-09T20:42:24Z",
+          "end": "2026-10-09T20:42:31Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "trust gate audit",
+          "start": "2026-10-09T20:42:34Z",
+          "end": "2026-10-09T20:42:38Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "windows-runtime-triage",
+      "run": 37987508805,
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508805",
+      "created": "2026-10-09T20:30:56Z",
+      "finished": "2026-10-09T20:35:06Z",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "name": "contributor trust",
+          "start": "2026-10-09T20:34:16Z",
+          "end": "2026-10-09T20:34:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "windows battery (on-demand)",
+          "start": "2026-10-09T20:34:14Z",
+          "end": "2026-10-09T20:34:14Z",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "windows tui battery (reopen, subagent distinct, unicode panes)",
+          "start": "2026-10-09T20:34:26Z",
+          "end": "2026-10-09T20:35:05Z",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "name": "codebase-health",
+      "run": 37987508755,
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508755",
+      "created": "2026-10-09T20:30:56Z",
+      "finished": "2026-10-09T20:31:24Z",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "contributor trust",
+          "start": "2026-10-09T20:30:59Z",
+          "end": "2026-10-09T20:31:08Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "loc",
+          "start": "2026-10-09T20:31:10Z",
+          "end": "2026-10-09T20:31:18Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "trust gate audit",
+          "start": "2026-10-09T20:31:21Z",
+          "end": "2026-10-09T20:31:23Z",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "pull_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3441",
+  "run": 37987508722,
+  "summary": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114017271751",
+  "summary_completed_at": "2026-10-09T20:42:31Z",
+  "earliest_artifact": "2026-10-09T20:38:27Z",
+  "shards": [
+    {
+      "name": "shard-manifest-1",
+      "artifact_id": 11644092605
+    },
+    {
+      "name": "shard-manifest-2",
+      "artifact_id": 11643569139
+    },
+    {
+      "name": "shard-manifest-3",
+      "artifact_id": 11643344521
+    },
+    {
+      "name": "shard-manifest-4",
+      "artifact_id": 11643304278
+    },
+    {
+      "name": "shard-manifest-5",
+      "artifact_id": 11644275110
+    },
+    {
+      "name": "shard-manifest-6",
+      "artifact_id": 11643254992
+    },
+    {
+      "name": "shard-manifest-7",
+      "artifact_id": 11643104221
+    },
+    {
+      "name": "shard-manifest-8",
+      "artifact_id": 11644250899
+    }
+  ],
+  "scope": {
+    "kind": "all"
+  },
+  "selected_targets": [
+    "pa-agent#doc",
+    "pa-agent#lib:pa_agent",
+    "pa-agent#test:agent_loop_scripted",
+    "pa-ai#doc",
+    "pa-ai#lib:pa_ai",
+    "pa-cli#bin:prime-agent",
+    "pa-cli#doc",
+    "pa-cli#lib:pa_cli",
+    "pa-cli#test:acp_config_option_e2e",
+    "pa-cli#test:acp_mode_e2e",
+    "pa-cli#test:agents_view_anchor_e2e",
+    "pa-cli#test:agents_view_flash_e2e",
+    "pa-cli#test:agents_view_refusal_panel_e2e",
+    "pa-cli#test:agents_view_reply_e2e",
+    "pa-cli#test:agents_view_search_e2e",
+    "pa-cli#test:agents_view_subagents_e2e",
+    "pa-cli#test:chat_agents_chat_roundtrip_e2e",
+    "pa-cli#test:chat_open_first_frame_pty_e2e",
+    "pa-cli#test:clipboard_auth_commands_e2e",
+    "pa-cli#test:continue_guard_e2e",
+    "pa-cli#test:cursor_visibility_e2e",
+    "pa-cli#test:daemon_commands_e2e",
+    "pa-cli#test:daemon_discovery_e2e",
+    "pa-cli#test:differential_cli",
+    "pa-cli#test:dock_scope_exit_focus_e2e",
+    "pa-cli#test:eval_composition_e2e",
+    "pa-cli#test:export_live_differential",
+    "pa-cli#test:export_share_e2e",
+    "pa-cli#test:input_live_open_pty_e2e",
+    "pa-cli#test:installer_platform_map",
+    "pa-cli#test:installer_update_e2e",
+    "pa-cli#test:interactive_daemon_e2e",
+    "pa-cli#test:interactive_fork_e2e",
+    "pa-cli#test:kitty_early_typing_e2e",
+    "pa-cli#test:kitty_exit_routes_e2e",
+    "pa-cli#test:kitty_release_handoff_e2e",
+    "pa-cli#test:kitty_verdict_time_e2e",
+    "pa-cli#test:lock_compat_e2e",
+    "pa-cli#test:login_panel_pty_e2e",
+    "pa-cli#test:mcp_view_e2e",
+    "pa-cli#test:package_e2e",
+    "pa-cli#test:package_resources_e2e",
+    "pa-cli#test:packaged_layout_e2e",
+    "pa-cli#test:print_runtime_e2e",
+    "pa-cli#test:release_workflow",
+    "pa-cli#test:rpc_mode_e2e",
+    "pa-cli#test:slow_drain_exit_guard_e2e",
+    "pa-cli#test:subagent_panel_nav_e2e",
+    "pa-cli#test:subagent_panel_nested_count_e2e",
+    "pa-cli#test:suspend_signal_e2e",
+    "pa-cli#test:telemetry_command_e2e",
+    "pa-cli#test:terminal_state_differential_e2e",
+    "pa-cli#test:termios_process_exit_e2e",
+    "pa-cli#test:view_switch_latency_e2e",
+    "pa-cli#test:windows_runtime_triage_e2e",
+    "pa-cli#test:windows_runtime_triage_workflow",
+    "pa-core#doc",
+    "pa-core#examples",
+    "pa-core#lib:pa_core",
+    "pa-core#test:abort_kernel_cell",
+    "pa-core#test:git_context",
+    "pa-core#test:golden_system_prompt",
+    "pa-core#test:kernel_capture_freshness",
+    "pa-core#test:kernel_lifecycle",
+    "pa-core#test:kernel_mcp_settle",
+    "pa-core#test:kernel_prewarm",
+    "pa-core#test:kernel_protocol_frame_caps",
+    "pa-core#test:kernel_python_skills_unavailable",
+    "pa-core#test:kernel_restore_guards",
+    "pa-core#test:kernel_snapshot_resume",
+    "pa-core#test:kernel_startup_join",
+    "pa-core#test:kernel_startup_memo",
+    "pa-core#test:kernel_stop_revive",
+    "pa-core#test:kernel_teardown",
+    "pa-core#test:live_catalog_chain",
+    "pa-core#test:lock_compat",
+    "pa-core#test:prompt_guards",
+    "pa-core#test:release_channel_manifest",
+    "pa-core#test:turn_boundary_kernel",
+    "pa-daemon#bin:pa-daemon",
+    "pa-daemon#doc",
+    "pa-daemon#lib:pa_daemon",
+    "pa-daemon#test:abort_kernel_e2e",
+    "pa-daemon#test:agent_family_e2e",
+    "pa-daemon#test:agents_view_roster_e2e",
+    "pa-daemon#test:autonomous_e2e",
+    "pa-daemon#test:close_listener_cleanup_e2e",
+    "pa-daemon#test:command_breadth",
+    "pa-daemon#test:command_dispatch_e2e",
+    "pa-daemon#test:compaction_abort_e2e",
+    "pa-daemon#test:compaction_completion_stall_e2e",
+    "pa-daemon#test:compaction_mega_trace_e2e",
+    "pa-daemon#test:compaction_outcome_e2e",
+    "pa-daemon#test:compaction_summary_stream_e2e",
+    "pa-daemon#test:context_latency_e2e",
+    "pa-daemon#test:create_join_e2e",
+    "pa-daemon#test:create_reuse_e2e",
+    "pa-daemon#test:daemon_boot_reap_e2e",
+    "pa-daemon#test:direct_attach_e2e",
+    "pa-daemon#test:fd_lifecycle_e2e",
+    "pa-daemon#test:fork_isolation_e2e",
+    "pa-daemon#test:goal_branch_reload_e2e",
+    "pa-daemon#test:goal_recovery_e2e",
+    "pa-daemon#test:herdr_pane_e2e",
+    "pa-daemon#test:hold_refusal_e2e",
+    "pa-daemon#test:idle_passivation_e2e",
+    "pa-daemon#test:import_compaction_e2e",
+    "pa-daemon#test:kernel_dispose_e2e",
+    "pa-daemon#test:mcp_catalog_e2e",
+    "pa-daemon#test:mcp_product_path_e2e",
+    "pa-daemon#test:model_catalog_e2e",
+    "pa-daemon#test:peer_messaging_e2e",
+    "pa-daemon#test:protocol_breadth_b10_b11",
+    "pa-daemon#test:protocol_breadth_b6_b9",
+    "pa-daemon#test:provider_failover_e2e",
+    "pa-daemon#test:provider_failure_e2e",
+    "pa-daemon#test:queue_delivery_e2e",
+    "pa-daemon#test:readoption_wake_e2e",
+    "pa-daemon#test:recovery_control_plane_e2e",
+    "pa-daemon#test:registration_refusal_heal_e2e",
+    "pa-daemon#test:replacement_kernel_e2e",
+    "pa-daemon#test:rlm_children_e2e",
+    "pa-daemon#test:rlm_children_parent_death_e2e",
+    "pa-daemon#test:rlm_children_replacement_e2e",
+    "pa-daemon#test:rlm_quiescence_barrier_e2e",
+    "pa-daemon#test:rlm_roster_walk_e2e",
+    "pa-daemon#test:rlm_spawn_replacement_e2e",
+    "pa-daemon#test:saved_catalog_stream_e2e",
+    "pa-daemon#test:saved_session_wake_e2e",
+    "pa-daemon#test:session_archive_e2e",
+    "pa-daemon#test:session_rebind_e2e",
+    "pa-daemon#test:session_stop_lifecycle_e2e",
+    "pa-daemon#test:session_tree_e2e",
+    "pa-daemon#test:socket_identity_guard_e2e",
+    "pa-daemon#test:stale_lease_release_e2e",
+    "pa-daemon#test:startup_no_auto_resume_e2e",
+    "pa-daemon#test:steer_boundary_batch_e2e",
+    "pa-daemon#test:stop_escalation_e2e",
+    "pa-daemon#test:supervisor_e2e",
+    "pa-daemon#test:supervisor_restart_e2e",
+    "pa-daemon#test:thinking_level_e2e",
+    "pa-daemon#test:thinking_level_roster_e2e",
+    "pa-daemon#test:worker_orphan_exit_e2e",
+    "pa-daemon#test:worker_stderr_e2e",
+    "pa-models#doc",
+    "pa-models#lib:pa_models",
+    "pa-models#test:fetch_layer",
+    "pa-models#test:parity",
+    "pa-models#test:refresh_compat",
+    "pa-telemetry#doc",
+    "pa-telemetry#lib:pa_telemetry",
+    "pa-telemetry#test:analytics_wire",
+    "pa-tui#bin:pa-tui-replay",
+    "pa-tui#doc",
+    "pa-tui#examples",
+    "pa-tui#lib:pa_tui",
+    "pa-tui#test:agents_view_catalog_settle_carry",
+    "pa-tui#test:agents_view_click_headless",
+    "pa-tui#test:agents_view_heartbeat_badge_headless",
+    "pa-tui#test:agents_view_hover_headless",
+    "pa-tui#test:agents_view_incident_notice_e2e",
+    "pa-tui#test:agents_view_saved_catalog_failure",
+    "pa-tui#test:agents_view_wait_render_barrier",
+    "pa-tui#test:anthropic_warning_lifecycle_headless",
+    "pa-tui#test:bash_bang_headless",
+    "pa-tui#test:chat_detail_persist_headless",
+    "pa-tui#test:chat_open_first_frame_headless",
+    "pa-tui#test:daemon_rejection_headless",
+    "pa-tui#test:daemon_shutdown_reconnect_headless",
+    "pa-tui#test:daemon_shutdown_turn_end_headless",
+    "pa-tui#test:dock_arrows_headless",
+    "pa-tui#test:dock_click_headless",
+    "pa-tui#test:dock_panel_exit_focus_headless",
+    "pa-tui#test:drag_select_perf",
+    "pa-tui#test:editor_keybinds_parity_headless",
+    "pa-tui#test:effort_tray_label_headless",
+    "pa-tui#test:esc_repeat_ladder_headless",
+    "pa-tui#test:factory_command_headless",
+    "pa-tui#test:info_panel_headless",
+    "pa-tui#test:loader_anchor_headless",
+    "pa-tui#test:loader_quiet_turn_headless",
+    "pa-tui#test:model_picker_provider_headless",
+    "pa-tui#test:mouse_click_open_headless",
+    "pa-tui#test:mouse_scroll_headless",
+    "pa-tui#test:mouse_selection_headless",
+    "pa-tui#test:nightly_command_headless",
+    "pa-tui#test:plugins_command_headless",
+    "pa-tui#test:prompt_history_nav_headless",
+    "pa-tui#test:quiet_tick_busy_stream_headless",
+    "pa-tui#test:replay_images",
+    "pa-tui#test:replay_tables",
+    "pa-tui#test:service_tier_headless",
+    "pa-tui#test:settings_menu_headless",
+    "pa-tui#test:skills_menu_headless",
+    "pa-tui#test:slash_menu_panel_headless",
+    "pa-tui#test:speed_footer_headless",
+    "pa-tui#test:stash_restore_before_typed_ahead_headless",
+    "pa-tui#test:telemetry_command_headless",
+    "pa-tui#test:touch_click_headless",
+    "pa-tui#test:tray_prompt_down_headless",
+    "pa-tui#test:tui_rss_stability",
+    "pa-tui#test:wake_inventory_headless",
+    "pa-types#doc",
+    "pa-types#lib:pa_types",
+    "pa-types#test:daemon_wire_roundtrip",
+    "pa-types#test:session_jsonl_roundtrip",
+    "pa-types#test:update_flow_artifacts"
+  ],
+  "omitted_targets": [],
+  "covered_jobs": [
+    {
+      "name": "contributor trust",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013676570"
+    },
+    {
+      "name": "windows cross-check + clippy (x86_64-pc-windows-gnu)",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013735064"
+    },
+    {
+      "name": "touched crates (PR) / full selection (push + queue)",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013735071"
+    },
+    {
+      "name": "fmt",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013735083"
+    },
+    {
+      "name": "check + clippy (workspace)",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013735118"
+    },
+    {
+      "name": "historical upgrade packaging",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013735237"
+    },
+    {
+      "name": "deny (cargo-deny advisories + licenses)",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013735312"
+    },
+    {
+      "name": "test shard 2/8",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013798850"
+    },
+    {
+      "name": "test shard 4/8",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013798858"
+    },
+    {
+      "name": "test shard 6/8",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013798867"
+    },
+    {
+      "name": "test shard 7/8",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013798873"
+    },
+    {
+      "name": "test shard 1/8",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013798912"
+    },
+    {
+      "name": "test shard 8/8",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013798970"
+    },
+    {
+      "name": "test shard 3/8",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013798976"
+    },
+    {
+      "name": "test shard 5/8",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013798991"
+    },
+    {
+      "name": "test summary",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114017271751"
+    },
+    {
+      "name": "trust gate audit",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114017329605"
+    }
+  ],
+  "status_at_merge": "final-head test selection job had not started",
+  "method": "Union of units recorded in all eight completed shard manifests, cross-checked against the recorded catalogue and selection.",
+  "checked_out_pr_merge_sha": "45f79ae4070f0f861689e8cacc65df9ff40a99c2",
+  "additional_test_evidence": [
+    {
+      "job": "historical upgrade packaging",
+      "job_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508722/job/114013735237",
+      "commands": [
+        "python3 scripts/release/test_native_compat.py",
+        "python3 scripts/release/test_npm_bridge.py",
+        "python3 scripts/release/test_restamp.py"
+      ]
+    }
+  ],
+  "native_windows_tui": {
+    "selected": true,
+    "test_ran": false,
+    "failed_step": "actions/checkout",
+    "error": "fatal: couldn't find remote ref refs/pull/3441/merge",
+    "source": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/37987508805/job/114014336718"
+  },
+  "fork_replays": {
+    "changelog_header": {
+      "test": "TheFoldContracts.test_the_first_fold_seeds_the_changelog_header",
+      "file_blob": "d423e3a8a9c37c78ef93315eed58d6e8d026ef31",
+      "parent": "pass, twice",
+      "merge": "fail, twice",
+      "upstream_main_at_21bc7c01e": "fail, twice",
+      "experimental_patch_on_merge": "pass, twice",
+      "url": "https://github.com/yomogiu/prime-agent/actions/runs/47035065722"
+    },
+    "windows_installer": {
+      "test": "scripts/release/test_windows_install.ps1",
+      "file_blob": "e35e3cf6914ab71ca0eb2d1577c66a0434e6f20f",
+      "parent": "pass, PowerShell and Git Bash reported 0.9.8",
+      "merge": "pass, PowerShell and Git Bash reported 0.10.0",
+      "parent_job": "https://github.com/yomogiu/prime-agent/actions/runs/47035226039/job/144009615611",
+      "change_job": "https://github.com/yomogiu/prime-agent/actions/runs/47035226039/job/144009615879"
+    }
+  }
+}
