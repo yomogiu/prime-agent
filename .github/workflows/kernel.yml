@@ -1,0 +1,55 @@
+name: Blind replay with the historical daemon kernel
+on:
+  push:
+    branches: [codex/blind-ci-2660-3441]
+    paths: ['.github/workflows/kernel.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: A / ${{ matrix.arm }} / ${{ matrix.trial }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [path, model]
+        trial: [1, 2]
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_PROFILE_TEST_DEBUG: 0
+      PI_PACKAGE_DIR: ${{ github.workspace }}/source
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: experiment
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: 1aa1886c8d612ad89a9e68810bb5269f02b582c5
+          persist-credentials: false
+          path: source
+      - name: Install uv and Rust
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-cli"
+          "$RUNNER_TEMP/uv-cli/bin/pip" install uv==0.8.22
+          echo "$RUNNER_TEMP/uv-cli/bin" >> "$GITHUB_PATH"
+          rustup toolchain install 1.98.1 --profile minimal
+      - name: Build the submitted CLI and bootstrap the packaged kernel
+        working-directory: source
+        run: |
+          cargo +1.98.1 run --locked -p pa-cli --bin prime-agent -- --prime-agent-bootstrap
+      - name: Measure the frozen targets
+        env:
+          ARM: ${{ matrix.arm }}
+          TRIAL: ${{ matrix.trial }}
+        run: python3 experiment/methods/replay.py A "$ARM" "$TRIAL" source evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: evidence-A-${{ matrix.arm }}-${{ matrix.trial }}
+          path: evidence
+          if-no-files-found: warn
