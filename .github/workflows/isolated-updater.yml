@@ -1,0 +1,43 @@
+name: Isolated Windows updater at PR 2622
+on:
+  push:
+    branches: [codex/backtest-2622]
+    paths: ['diagnostic/**', '.github/workflows/isolated-updater.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated:
+    name: ${{ matrix.revision }}
+    runs-on: windows-2025
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - revision: Parent of 2622 (updater only)
+            sha: 3f0ec332f33ffda317e069ef220e348d1ffe9adc
+          - revision: Merged 2622 (updater only)
+            sha: 7497e417bf084dd3df62f930a26ef06292a844f1
+    env:
+      SOURCE_SHA: ${{ matrix.sha }}
+      RUST_BACKTRACE: 1
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          path: source
+          persist-credentials: false
+      - name: Select the historical CI toolchain
+        run: rustup toolchain install 1.98.1 --profile minimal
+      - name: Run the existing test from the four original updater modules
+        run: python harness/diagnostic/replay.py source
