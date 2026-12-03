@@ -1,0 +1,64 @@
+name: Windows updater backtest
+on:
+  push:
+    branches: [codex/backtest-2622]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: ${{ matrix.revision }}
+    runs-on: windows-2025
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - revision: Parent of 2622
+            sha: 3f0ec332f33ffda317e069ef220e348d1ffe9adc
+          - revision: Merged 2622
+            sha: 7497e417bf084dd3df62f930a26ef06292a844f1
+          - revision: Parent of 3421
+            sha: 6c695aabee6e0ab038c90c9447ca2e90a0805eb6
+          - revision: Merged 3421
+            sha: a942de95d4edd536dda4d5d4c23ed293df63e5dd
+    env:
+      TEST_NAME: update::download::tests::stages_and_revalidates_a_release
+      SOURCE_SHA: ${{ matrix.sha }}
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Verify checkout and select the historical CI toolchain
+        shell: pwsh
+        run: |
+          $actual = git rev-parse HEAD
+          if ($actual -ne $env:SOURCE_SHA) { throw "Wrong checkout: $actual" }
+          rustup toolchain install 1.98.1 --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustc +1.98.1 -Vv
+      - name: Run the existing pa-core test
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:RUNNER_TEMP 'updater-test.log'
+          cargo +1.98.1 test --locked -p pa-core --lib $env:TEST_NAME -- --exact --nocapture 2>&1 | Tee-Object -FilePath $log
+          $code = $LASTEXITCODE
+          $testLine = '^test ' + [regex]::Escape($env:TEST_NAME) + ' \.\.\. '
+          if ($code -eq 0 -and (Select-String -Path $log -Pattern ($testLine + 'ok$'))) {
+            $verdict = 'PASS'
+          } elseif ($code -ne 0 -and (Select-String -Path $log -Pattern ($testLine + 'FAILED$'))) {
+            $verdict = 'FAIL'
+          } else {
+            $verdict = 'NO TEST VERDICT'
+          }
+          $message = "$verdict | $env:SOURCE_SHA | $env:TEST_NAME | cargo exit $code"
+          Write-Output $message
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value $message
+          if ($verdict -ne 'PASS') { exit 1 }
