@@ -1,0 +1,44 @@
+name: Replay omitted targets after canceled main runs
+on:
+  push:
+    branches: [codex/canceled-crate-replays]
+    paths: ['.github/workflows/replay.yml', 'replay.py', 'cases.json']
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: PR ${{ matrix.pr }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        pr: [3685, 3759, 3996, 3760, 3751, 3754, 3785, 4001, 3990, 3995, 3999, 3767, 3750, 3758, 3757, 3752, 3761, 3677]
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: source
+        name: Resolve the pinned merge
+        run: echo "sha=$(jq -r '.[] | select(.pr == ${{ matrix.pr }}) | .change' cases.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          path: source
+          ref: ${{ steps.source.outputs.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Install the upstream Rust toolchain
+        run: rustup toolchain install 1.98.1 --profile minimal
+      - name: Run all five omitted targets on the parent and change
+        run: python3 replay.py ${{ matrix.pr }}
+      - name: Preserve both sets of test results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: replay-${{ matrix.pr }}
+          path: ${{ runner.temp }}/replay.json
