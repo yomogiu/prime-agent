@@ -1,0 +1,48 @@
+name: Replay the omitted pa-perf target from PR 3674
+on:
+  push:
+    branches: [codex/backtest-3674-crate-map]
+    paths: ['.github/workflows/omitted-corpus.yml']
+permissions:
+  contents: read
+jobs:
+  corpus:
+    name: ${{ matrix.revision }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - revision: Parent of 3674
+            sha: ba119a48187b6f95d09d1d8b9dd92480d27d752a
+          - revision: Merged 3674
+            sha: e061c7ad99550d54942c4276fb3352602970c21c
+          - revision: Map repaired by 4046
+            sha: c755b3c630811c4b3fb6286d14924c5d05577cf2
+    env:
+      SOURCE_SHA: ${{ matrix.sha }}
+      CARGO_INCREMENTAL: 0
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Verify the commit and original test body
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          source_file=crates/pa-perf/tests/corpus_verification.rs
+          sed -n '/^fn sessions_load_through_the_product_store()/,/^}/p' "$source_file" > "$RUNNER_TEMP/test-body"
+          echo "1e82b677ce943ee7cf2869db140cf62bcf45ce95ebdc044c9942364dc3a70170  $RUNNER_TEMP/test-body" | sha256sum -c -
+          git hash-object "$source_file"
+          rustup toolchain install 1.98.1 --profile minimal
+          rustc +1.98.1 -Vv
+      - name: Run the unmodified corpus verification target
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo +1.98.1 test --locked --workspace --test corpus_verification -- --nocapture 2>&1 | tee "$RUNNER_TEMP/corpus.log"
+          grep -Fx 'test sessions_load_through_the_product_store ... ok' "$RUNNER_TEMP/corpus.log"
+          grep '^test result:' "$RUNNER_TEMP/corpus.log" >> "$GITHUB_STEP_SUMMARY"
