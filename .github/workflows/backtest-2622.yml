@@ -2,6 +2,7 @@ name: Windows updater backtest
 on:
   push:
     branches: [codex/backtest-2622]
+    paths: ['.github/workflows/backtest-2622.yml']
   workflow_dispatch:
 
 permissions:
