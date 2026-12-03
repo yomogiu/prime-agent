@@ -3,5 +3,5 @@
 @@ -63,3 +63,3 @@
  Release notes for Prime Agent. Historical TypeScript release notes are
 -recorded in the [TypeScript changelog](https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.9.8/packages/coding-agent/CHANGELOG.md).
-+in `packages/*/CHANGELOG.md` are available at the v0.9.8 tag, including the [TypeScript changelog](https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.9.8/packages/coding-agent/CHANGELOG.md).
++available under `packages/*/CHANGELOG.md`. See the [TypeScript changelog at v0.9.8](https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.9.8/packages/coding-agent/CHANGELOG.md).
  """
