@@ -1,0 +1,62 @@
+name: Roster test on the submitted PR
+on:
+  push:
+    branches: [codex/backtest-2660]
+    paths: ['.github/workflows/submitted-roster.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: ${{ matrix.revision }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - revision: PR branch point
+            sha: 4a7081221bd210fa0ba808b7d465deb50b322281
+            expected: pass
+          - revision: Submitted PR head
+            sha: 1aa1886c8d612ad89a9e68810bb5269f02b582c5
+            expected: fail
+    env:
+      SOURCE_SHA: ${{ matrix.sha }}
+      EXPECTED: ${{ matrix.expected }}
+      TEST: session_summaries_carry_the_thinking_level_for_both_session_kinds
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Verify checkout, test and original lockfile
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git hash-object crates/pa-daemon/tests/thinking_level_e2e.rs)" = efe4cbcaf0814b87e957c76ecbbc939326bc376f
+          test "$(git hash-object Cargo.lock)" = 0f9fdd78d46d9cba5b8306250f032c59302b1e70
+          rustup toolchain install 1.98.1 --profile minimal
+          rustc +1.98.1 -Vv
+      - name: Repeat the exact historical test with locked dependencies
+        run: |
+          for attempt in 1 2 3; do
+            log="$RUNNER_TEMP/roster-$attempt.log"
+            status=0
+            cargo +1.98.1 test --locked -p pa-daemon --test thinking_level_e2e "$TEST" -- --exact --nocapture > "$log" 2>&1 || status=$?
+            tail -35 "$log"
+            if [[ $status == 0 ]] && grep -Fxq "test $TEST ... ok" "$log"; then
+              observed=pass
+            elif [[ $status == 101 ]] && grep -Fxq "test $TEST ... FAILED" "$log" &&
+              grep -Fq 'the seeded subagent row hydrates the durable model:' "$log" &&
+              grep -Eq 'left:.*"id".*"mock-1"' "$log" && grep -Eq 'right:.*"modelId".*"mock-1"' "$log"; then
+              observed=fail
+            else
+              observed=unexpected
+            fi
+            echo "Trial $attempt at $SOURCE_SHA observed $observed (expected $EXPECTED, cargo exit $status)." | tee -a "$GITHUB_STEP_SUMMARY"
+            [[ $observed == "$EXPECTED" ]] || exit 1
+          done
+          git diff --exit-code -- Cargo.lock
