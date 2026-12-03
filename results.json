@@ -1,0 +1,1136 @@
+[
+  {
+    "pr": 3677,
+    "canceled_main_run": 39838086466,
+    "pr_selection_artifact": 12449348904,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996521777",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184604",
+    "phases": {
+      "parent": {
+        "sha": "1d9daf73b9946d34b8ba9a9f91b0beb899479c33",
+        "target_results": {
+          "lib": [
+            "test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.31s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.83s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 37,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 421,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "75ec606135c9734feb1f72d04e5beca9c98bf37d",
+        "target_results": {
+          "lib": [
+            "test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.40s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.92s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 37,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 421,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3685,
+    "canceled_main_run": 39657665362,
+    "pr_selection_artifact": 12371602596,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520861",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184604",
+    "phases": {
+      "parent": {
+        "sha": "dd384e3a2b3f8bfa9456c79a52909ed6c211e38a",
+        "target_results": {
+          "lib": [
+            "test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.42s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.85s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 36,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 421,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "00ec2549e2d1507e6ad4e803936ee87ca2bf450b",
+        "target_results": {
+          "lib": [
+            "test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.34s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.94s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 36,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 421,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3750,
+    "canceled_main_run": 40197403185,
+    "pr_selection_artifact": 12600536828,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520898",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184545",
+    "phases": {
+      "parent": {
+        "sha": "e2229869b719ce1698f67d21947eccab26d2ddaa",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.35s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.70s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "100e7053374b2bac188387652397820564cf92df",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.22s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.89s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3751,
+    "canceled_main_run": 40197321848,
+    "pr_selection_artifact": 12600157605,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520802",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184545",
+    "phases": {
+      "parent": {
+        "sha": "1cc6103a4caa8097a848a723433897fd6dbdf033",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.09s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.76s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "e2229869b719ce1698f67d21947eccab26d2ddaa",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.32s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.96s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3752,
+    "canceled_main_run": 40189063158,
+    "pr_selection_artifact": 12542305718,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520743",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184529",
+    "phases": {
+      "parent": {
+        "sha": "63bdb5ad0366d5addc15662c2cf912d10ddf4590",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.48s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.74s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "5e9505f1ced2355a80b4eb9c6a35268fc52f5a79",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.46s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.94s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3754,
+    "canceled_main_run": 40189075878,
+    "pr_selection_artifact": 12542003688,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520388",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184529",
+    "phases": {
+      "parent": {
+        "sha": "5e9505f1ced2355a80b4eb9c6a35268fc52f5a79",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.51s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.01s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "fe62c04bc1d78547dd09fbf786ce4ed43a854911",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.33s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.68s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3757,
+    "canceled_main_run": 40189088681,
+    "pr_selection_artifact": 12542390891,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520936",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184271",
+    "phases": {
+      "parent": {
+        "sha": "fe62c04bc1d78547dd09fbf786ce4ed43a854911",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.31s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.75s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "85755cb8ae111505f8511896ca91a7220f01e8bf",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.12s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.80s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3758,
+    "canceled_main_run": 40189100600,
+    "pr_selection_artifact": 12542370438,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520881",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184271",
+    "phases": {
+      "parent": {
+        "sha": "85755cb8ae111505f8511896ca91a7220f01e8bf",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.07s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.76s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "8e12740b1aacfcf3c981a2a172ea18c357ca1daf",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.19s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.74s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3759,
+    "canceled_main_run": 40197558039,
+    "pr_selection_artifact": 12600627225,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520700",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184545",
+    "phases": {
+      "parent": {
+        "sha": "0a0b4c6de01742d598e49e87774424c8e313a148",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.10s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.32s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "e3e21add5aacaaa42a5937505b3ed311ad9f1bfd",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.04s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.04s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3760,
+    "canceled_main_run": 40189111087,
+    "pr_selection_artifact": 12542167213,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520807",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184271",
+    "phases": {
+      "parent": {
+        "sha": "8e12740b1aacfcf3c981a2a172ea18c357ca1daf",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.29s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.77s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "c61a6acd2277e7f6e0fe0d94fd9478dd66e62944",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.15s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.71s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3761,
+    "canceled_main_run": 40041660511,
+    "pr_selection_artifact": 12524608473,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520779",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184529",
+    "phases": {
+      "parent": {
+        "sha": "fce76223036e20dd6ddb750f37a6952b7ee3a505",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.48s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.78s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "65e97e8242069dc357afae785a3d29da79a5d1e0",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.50s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.87s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3767,
+    "canceled_main_run": 40197428738,
+    "pr_selection_artifact": 12600402214,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520631",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184545",
+    "phases": {
+      "parent": {
+        "sha": "b800e2ef6de7a427b26593052e9824279bf66051",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.27s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.70s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "0a0b4c6de01742d598e49e87774424c8e313a148",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.09s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.22s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3785,
+    "canceled_main_run": 40616688685,
+    "pr_selection_artifact": 12602751687,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520823",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184529",
+    "phases": {
+      "parent": {
+        "sha": "c13415b44239c1333b2c8503070310182e0d4b2d",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.51s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.77s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      },
+      "change": {
+        "sha": "6d4f79f4bb1921bab4aa846fc212aaa7627d6953",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.03s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.71s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 203
+        }
+      }
+    }
+  },
+  {
+    "pr": 3990,
+    "canceled_main_run": 43290465273,
+    "pr_selection_artifact": 13581073075,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520910",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184638",
+    "phases": {
+      "parent": {
+        "sha": "c3394edcbd642d244464e57ef5652f52c83af07a",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.16s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.70s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      },
+      "change": {
+        "sha": "895e12f20713fd16fc2981e1b4f0c42fe4c9bf1a",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.38s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.73s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      }
+    }
+  },
+  {
+    "pr": 3995,
+    "canceled_main_run": 43279501383,
+    "pr_selection_artifact": 13853075091,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520912",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184638",
+    "phases": {
+      "parent": {
+        "sha": "9838ff40fd63288e65edafdfe1924645202a791f",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.22s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.76s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      },
+      "change": {
+        "sha": "9923e3eb6c9a26abef6aaa4c2cdc87990c77522d",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.31s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.79s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      }
+    }
+  },
+  {
+    "pr": 3996,
+    "canceled_main_run": 43285048885,
+    "pr_selection_artifact": 13974550137,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996521376",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184570",
+    "phases": {
+      "parent": {
+        "sha": "dad2232cccd8e039b317a6f70976c1691260953c",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.21s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.68s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      },
+      "change": {
+        "sha": "a63e02b09ac6a450cfbcbce27cdb8da7d06e5d72",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.21s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.40s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      }
+    }
+  },
+  {
+    "pr": 3999,
+    "canceled_main_run": 43279396446,
+    "pr_selection_artifact": 13619422425,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520655",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184638",
+    "phases": {
+      "parent": {
+        "sha": "fa6cda7f95b9c63b9c1da710efe6a68f425f8ec1",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.51s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.75s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      },
+      "change": {
+        "sha": "230fd9b02b7ad72c5bf28432e3264b4edff42d07",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.26s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.78s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      }
+    }
+  },
+  {
+    "pr": 4001,
+    "canceled_main_run": 43286716853,
+    "pr_selection_artifact": 13973969379,
+    "fork_replay": "https://github.com/yomogiu/prime-agent/actions/runs/47031297836/job/143996520828",
+    "fork_coverage": "https://github.com/yomogiu/prime-agent/actions/runs/47031499101/job/143997184570",
+    "phases": {
+      "parent": {
+        "sha": "4dd4ae97b45b403d33e95d9d3f6646887bb28f5d",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.07s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.78s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      },
+      "change": {
+        "sha": "0ffe3aba689bbac53d21743c053ed67dbb49be04",
+        "target_results": {
+          "lib": [
+            "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.44s"
+          ],
+          "bin:pa-perf": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "test:corpus_verification": [
+            "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.86s"
+          ],
+          "test:report_regression": [
+            "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ],
+          "doc": [
+            "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+          ]
+        },
+        "named_tests_passed": 43,
+        "changed_lines_hit": {},
+        "changed_files_executed": {},
+        "probe_lines": {
+          "crates/pa-perf/src/corpus/mod.rs": 424,
+          "crates/pa-daemon/src/rlm_ledger.rs": 219
+        }
+      }
+    }
+  }
+]
