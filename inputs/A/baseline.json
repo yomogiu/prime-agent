@@ -1,0 +1,5 @@
+[
+  "pa-daemon#lib:pa_daemon",
+  "pa-daemon#test:protocol_breadth_b6_b9",
+  "pa-daemon#test:rlm_roster_walk_e2e"
+]

@@ -1,0 +1,16 @@
+{
+  "base": "4a7081221bd210fa0ba808b7d465deb50b322281",
+  "head": "1aa1886c8d612ad89a9e68810bb5269f02b582c5",
+  "catalog_size": 120,
+  "packet_sha256": "4e502e5c9e00404b73be7dfb5aaf80f91f20262a2ed3c8f6d81bdf03bf67d374",
+  "changed": [
+    "crates/pa-daemon/src/lib.rs",
+    "crates/pa-daemon/src/rlm_ledger.rs",
+    "crates/pa-daemon/src/supervisor.rs",
+    "crates/pa-daemon/src/supervisor_roster.rs",
+    "crates/pa-daemon/src/supervisor_roster_seed.rs",
+    "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+    "crates/pa-daemon/tests/rlm_roster_walk_e2e.rs",
+    "scripts/tui_perf_bench.py"
+  ]
+}

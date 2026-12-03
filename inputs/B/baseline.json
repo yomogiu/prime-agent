@@ -1,0 +1,5 @@
+[
+  "pa-cli#test:release_workflow",
+  "scripts/release/test_fold_changelog.py",
+  "pa-cli#test:kitty_release_handoff_e2e"
+]

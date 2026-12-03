@@ -1,0 +1,17 @@
+{
+  "base": "c174739ad3b0e020a181596da36f30533ccd74cd",
+  "head": "aa330c1f4572d866d88db9a9a6c34dd785222773",
+  "catalog_size": 215,
+  "packet_sha256": "dba9e8d36756ca44fae58c58fff3f8107588ae045b270e3987b1c0301d45dc4a",
+  "changed": [
+    ".github/workflows/release.yml",
+    ".github/workflows/windows-runtime-triage.yml",
+    "Cargo.lock",
+    "Cargo.toml",
+    "README.md",
+    "crates/pa-cli/tests/release_workflow.rs",
+    "install.ps1",
+    "scripts/release/fold_changelog.py",
+    "scripts/release/test_windows_channel_fallback.ps1"
+  ]
+}

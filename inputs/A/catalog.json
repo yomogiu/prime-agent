@@ -1,0 +1,2392 @@
+{
+  "pa-agent#lib:pa_agent": {
+    "path": "crates/pa-agent/src/lib.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-agent",
+      "--lib"
+    ]
+  },
+  "pa-agent#test:agent_loop_scripted": {
+    "path": "crates/pa-agent/tests/agent_loop_scripted.rs",
+    "names": [
+      "normal_turn_streams_and_completes",
+      "tool_call_turn_dispatches_and_feeds_result_back",
+      "parallel_tool_calls_execute_concurrently_and_emit_in_order",
+      "sequential_tool_calls_run_one_at_a_time",
+      "tool_error_produces_error_tool_result_and_loop_continues",
+      "unknown_tool_name_yields_error_tool_result",
+      "provider_stream_failure_mid_turn_ends_run_and_retry_continues",
+      "user_abort_mid_stream_finalizes_aborted_assistant_message",
+      "abort_during_tool_execution_produces_aborted_tool_result",
+      "max_iterations_stops_after_configured_turn_count",
+      "steering_message_injects_before_next_turn",
+      "terminate_tool_result_stops_the_run",
+      "prompt_while_processing_is_rejected_with_ts_message",
+      "scripted_event_shapes_round_trip_through_the_event_enum"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-agent",
+      "--test",
+      "agent_loop_scripted"
+    ]
+  },
+  "pa-ai#lib:pa_ai": {
+    "path": "crates/pa-ai/src/lib.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-ai",
+      "--lib"
+    ]
+  },
+  "pa-cli#bin:prime-agent": {
+    "path": "crates/pa-cli/src/main.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--bin",
+      "prime-agent"
+    ]
+  },
+  "pa-cli#lib:pa_cli": {
+    "path": "crates/pa-cli/src/lib.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--lib"
+    ]
+  },
+  "pa-cli#test:acp_mode_e2e": {
+    "path": "crates/pa-cli/tests/acp_mode_e2e.rs",
+    "names": [
+      "acp_initialize_matches_the_ts_golden",
+      "acp_second_initialize_is_served",
+      "acp_prompt_stream_completion_envelope_and_stop_reason_match_ts",
+      "acp_prompt_chunk_carries_the_assistant_message_id",
+      "acp_cwd_mismatch_is_reported_not_adopted",
+      "acp_error_shapes_match_the_ts_goldens",
+      "acp_initialize_with_string_protocol_version_is_invalid_params",
+      "acp_image_block_without_mime_type_is_invalid_params",
+      "acp_cancel_without_an_active_turn_is_a_noop",
+      "acp_initialize_advertises_mcp_capabilities",
+      "acp_mcp_admission_accepts_valid_servers_and_close_releases",
+      "acp_mcp_admission_rejects_a_second_session_only_when_open",
+      "acp_mcp_admission_rejects_invalid_params_with_the_ts_reasons",
+      "acp_mcp_schema_invalid_entries_are_dropped_like_the_sdk",
+      "acp_mcp_long_names_fail_at_tool_derivation_with_internal_error",
+      "acp_daemon_attached_serves_a_client_owned_session",
+      "acp_daemon_attached_admits_mcp_servers_through_the_wire",
+      "acp_daemon_attached_cancels_mid_turn",
+      "acp_compact_command_publishes_the_compaction_meta_and_end_turn",
+      "acp_goal_command_publishes_goal_meta_and_runs_the_continuation",
+      "acp_autonomous_token_limit_maps_to_max_tokens_stop_reason",
+      "acp_autonomous_disabled_reports_end_turn_without_accounting",
+      "acp_daemon_attached_publishes_the_goal_update_meta",
+      "acp_daemon_attached_reports_autonomous_accounting_and_limit_stop_reason",
+      "acp_threshold_auto_compaction_publishes_the_compaction_meta",
+      "acp_overflow_recovery_compacts_and_retries_the_turn"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "acp_mode_e2e"
+    ]
+  },
+  "pa-cli#test:agents_view_anchor_e2e": {
+    "path": "crates/pa-cli/tests/agents_view_anchor_e2e.rs",
+    "names": [
+      "entry_anchor_selects_the_left_session",
+      "continue_recent_view_preselects_the_candidate_and_renders_the_notice"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "agents_view_anchor_e2e"
+    ]
+  },
+  "pa-cli#test:agents_view_search_e2e": {
+    "path": "crates/pa-cli/tests/agents_view_search_e2e.rs",
+    "names": [
+      "search_matches_names_ids_and_cwd_never_transcripts",
+      "ranked_hits_sort_by_relevance_then_recency"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "agents_view_search_e2e"
+    ]
+  },
+  "pa-cli#test:agents_view_subagents_e2e": {
+    "path": "crates/pa-cli/tests/agents_view_subagents_e2e.rs",
+    "names": [
+      "panel_expand_drill_in_and_back_re_expands_the_tree",
+      "agents_view_fires_user_keybindings_from_settings"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "agents_view_subagents_e2e"
+    ]
+  },
+  "pa-cli#test:clipboard_auth_commands_e2e": {
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "names": [
+      "tui_copy_emits_the_ts_osc52_sequence",
+      "tui_import_replaces_the_session_from_a_fixture",
+      "tui_traces_renders_status_and_toggles_the_setting",
+      "tui_login_and_logout_run_the_provider_flows",
+      "tui_update_busy_guard_and_package_child",
+      "tui_logout_with_no_stored_credentials_reports_the_ts_status"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "clipboard_auth_commands_e2e"
+    ]
+  },
+  "pa-cli#test:continue_guard_e2e": {
+    "path": "crates/pa-cli/tests/continue_guard_e2e.rs",
+    "names": [
+      "print_continue_refuses_an_active_daemon_session"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "continue_guard_e2e"
+    ]
+  },
+  "pa-cli#test:daemon_commands_e2e": {
+    "path": "crates/pa-cli/tests/daemon_commands_e2e.rs",
+    "names": [
+      "rust_daemon_cli_commands_end_to_end",
+      "cli_connect_error_matches_ts_golden",
+      "schedule_usage_errors_and_valid_invocations",
+      "ts_daemon_differential_cli_output"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "daemon_commands_e2e"
+    ]
+  },
+  "pa-cli#test:daemon_discovery_e2e": {
+    "path": "crates/pa-cli/tests/daemon_discovery_e2e.rs",
+    "names": [
+      "doctor_lists_and_then_reaps_an_idle_root_owned_daemon",
+      "shutdown_without_force_requires_confirmation_and_harms_nothing",
+      "discovery_and_shutdown_from_another_root_leave_a_foreign_daemon_alive"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "daemon_discovery_e2e"
+    ]
+  },
+  "pa-cli#test:differential_cli": {
+    "path": "crates/pa-cli/tests/differential_cli.rs",
+    "names": [
+      "differential_corpus_matches_ts_binary",
+      "differential_env_flag_cases_match_ts_binary",
+      "differential_session_export_matches_ts_binary"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "differential_cli"
+    ]
+  },
+  "pa-cli#test:eval_composition_e2e": {
+    "path": "crates/pa-cli/tests/eval_composition_e2e.rs",
+    "names": [
+      "verifier_gate_pass_stops_the_run_with_structured_events_in_run",
+      "verifier_gate_failure_exhausts_retries_and_exits_one",
+      "text_mode_verifier_pass_prints_the_final_answer",
+      "autonomous_limit_without_gates_exits_one_without_a_row",
+      "plain_print_run_ignores_no_autonomous_flags"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "eval_composition_e2e"
+    ]
+  },
+  "pa-cli#test:export_live_differential": {
+    "path": "crates/pa-cli/tests/export_live_differential.rs",
+    "names": [
+      "differential_live_export_matches_ts_binary"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "export_live_differential"
+    ]
+  },
+  "pa-cli#test:export_share_e2e": {
+    "path": "crates/pa-cli/tests/export_share_e2e.rs",
+    "names": [
+      "tui_export_and_share_surface"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "export_share_e2e"
+    ]
+  },
+  "pa-cli#test:interactive_daemon_e2e": {
+    "path": "crates/pa-cli/tests/interactive_daemon_e2e.rs",
+    "names": [
+      "tui_attaches_prompts_streams_lists_and_switches",
+      "ensure_daemon_running_spawns_supervisor_and_tui_attaches",
+      "tui_dispatches_slash_commands_menu_and_suggestions",
+      "tui_model_picker_applies_and_effort_reports",
+      "tui_compact_on_a_short_session_warns_nothing_to_compact",
+      "tui_compact_shows_the_loader_then_the_summary_and_rebuilds",
+      "tui_session_tree_navigates_forks_and_clones",
+      "tui_big_streamed_turns_render_at_the_producer_rate",
+      "tui_renders_and_fires_user_keybindings_from_settings",
+      "tui_prompts_queued_behind_a_turn_render_the_queue_strip",
+      "tui_flagged_model_turn_reports_the_ts_preflight_error_without_credentials",
+      "tui_model_pick_refreshes_the_label_and_the_next_turn_resolves",
+      "tui_renames_session_through_slash_command",
+      "tui_side_question_pane_flow",
+      "tui_settings_menu_cycles_rows",
+      "tui_prompt_stash_round_trips_across_in_place_switch",
+      "tui_prompt_stash_survives_the_agents_view_handoff",
+      "tui_prompt_stash_restores_a_pasted_image_with_the_draft",
+      "tui_attach_to_idle_session_renders_without_input",
+      "tui_idle_session_event_repaints_without_input",
+      "tui_bare_launch_opens_a_fresh_session_when_a_newer_saved_one_exists_for_the_cwd"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "interactive_daemon_e2e"
+    ]
+  },
+  "pa-cli#test:lock_compat_e2e": {
+    "path": "crates/pa-cli/tests/lock_compat_e2e.rs",
+    "names": [
+      "ts_binary_fails_on_stale_lock_file_artifact",
+      "ts_binary_reclaims_stale_lock_directory_artifact",
+      "ts_binary_sees_a_rust_held_lock_as_contention",
+      "rust_binary_reclaims_stale_lock_directory_artifact",
+      "rust_binary_heals_stale_lock_file_artifact"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "lock_compat_e2e"
+    ]
+  },
+  "pa-cli#test:mcp_view_e2e": {
+    "path": "crates/pa-cli/tests/mcp_view_e2e.rs",
+    "names": [
+      "mcp_view_lists_the_configured_mock_connection"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "mcp_view_e2e"
+    ]
+  },
+  "pa-cli#test:package_e2e": {
+    "path": "crates/pa-cli/tests/package_e2e.rs",
+    "names": [
+      "normalize_keeps_git_fetch_ranges_for_all_hash_shapes",
+      "package_manager_corpus_matches_ts_binary"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "package_e2e"
+    ]
+  },
+  "pa-cli#test:package_resources_e2e": {
+    "path": "crates/pa-cli/tests/package_resources_e2e.rs",
+    "names": [
+      "package_provided_skill_appears_in_created_session_skill_list"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "package_resources_e2e"
+    ]
+  },
+  "pa-cli#test:packaged_layout_e2e": {
+    "path": "crates/pa-cli/tests/packaged_layout_e2e.rs",
+    "names": [
+      "packaged_session_boots_kernel_without_pi_package_dir",
+      "packaged_binary_reports_manifest_version",
+      "missing_sidecar_reports_actionable_bootstrap_error",
+      "invalid_kernel_python_override_reports_ts_error",
+      "packaging_dry_run_produces_artifact",
+      "bootstrap_kernel_venv_from_packaged_sidecar"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "packaged_layout_e2e"
+    ]
+  },
+  "pa-cli#test:print_runtime_e2e": {
+    "path": "crates/pa-cli/tests/print_runtime_e2e.rs",
+    "names": [
+      "print_mode_text_output_matches_the_scripted_response",
+      "print_mode_multi_prompt_consumes_responses_in_order",
+      "print_mode_json_streams_ts_shaped_events",
+      "print_mode_reports_provider_errors_as_exit_one",
+      "print_mode_persists_a_session_file_by_default",
+      "print_mode_no_session_writes_nothing",
+      "print_mode_resume_appends_to_the_same_session_file",
+      "print_mode_continue_recent_reuses_the_latest_session",
+      "print_mode_resume_unknown_selector_fails_with_browse_hint",
+      "print_mode_thinking_max_persists_the_clamped_high_level",
+      "print_mode_thinking_clamps_to_off_for_non_reasoning_models",
+      "print_mode_overflow_compacts_retries_once_then_reports",
+      "print_mode_overflow_retry_recovers_the_turn",
+      "print_mode_overflow_skip_surfaces_the_warning_row",
+      "print_mode_overflow_json_streams_the_compaction_events",
+      "print_mode_stale_overflow_recovers_before_the_next_prompt_after_a_resume",
+      "print_mode_json_streams_the_harness_digest_pair",
+      "print_mode_json_streams_the_message_update_deltas",
+      "print_mode_json_streams_the_threshold_compaction_pair",
+      "print_mode_fork_copies_the_session_into_a_new_file",
+      "print_mode_fork_imports_a_global_session_into_this_cwd",
+      "print_mode_fork_rejects_empty_sources_and_conflicting_flags"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "print_runtime_e2e"
+    ]
+  },
+  "pa-cli#test:subagent_panel_nav_e2e": {
+    "path": "crates/pa-cli/tests/subagent_panel_nav_e2e.rs",
+    "names": [
+      "down_arrow_focuses_the_dock_and_enter_opens_the_scoped_agents_view"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "subagent_panel_nav_e2e"
+    ]
+  },
+  "pa-cli#test:subagent_panel_nested_count_e2e": {
+    "path": "crates/pa-cli/tests/subagent_panel_nested_count_e2e.rs",
+    "names": [
+      "a_two_level_spawn_counts_the_whole_tree"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "subagent_panel_nested_count_e2e"
+    ]
+  },
+  "pa-cli#test:suspend_signal_e2e": {
+    "path": "crates/pa-cli/tests/suspend_signal_e2e.rs",
+    "names": [
+      "suspend_child_mode",
+      "ctrl_z_releases_tracking_stops_and_sigcont_re_applies"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-cli",
+      "--test",
+      "suspend_signal_e2e"
+    ]
+  },
+  "pa-core#lib:pa_core": {
+    "path": "crates/pa-core/src/lib.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--lib"
+    ]
+  },
+  "pa-core#test:abort_kernel_cell": {
+    "path": "crates/pa-core/tests/abort_kernel_cell.rs",
+    "names": [
+      "abort_during_a_kernel_cell_settles_the_turn_immediately"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "abort_kernel_cell"
+    ]
+  },
+  "pa-core#test:extension_host": {
+    "path": "crates/pa-core/tests/extension_host.rs",
+    "names": [
+      "bundled_script_handshake_ping_shutdown",
+      "fixture_ctx_roundtrip_notification_and_shutdown",
+      "kill9_mid_session_fails_pending_requests",
+      "sidecar_exit_fails_pending_requests_with_death_reason"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "extension_host"
+    ]
+  },
+  "pa-core#test:extension_runner": {
+    "path": "crates/pa-core/tests/extension_runner.rs",
+    "names": [
+      "loads_hello_ts_and_lands_the_registration",
+      "tool_call_round_trips_through_the_runner",
+      "load_errors_use_the_ts_strings_and_never_abort_the_load",
+      "registration_payload_matches_the_ts_binary_golden",
+      "bridge_tools_filters_by_the_allow_list",
+      "dead_sidecar_degrades_to_errors_not_panics",
+      "scripted_session_executes_the_extension_tool"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "extension_runner"
+    ]
+  },
+  "pa-core#test:git_context": {
+    "path": "crates/pa-core/tests/git_context.rs",
+    "names": [
+      "reads_branch_commit_and_normalized_repo_url",
+      "detached_head_reports_commit_without_branch",
+      "omits_repo_url_without_origin",
+      "keeps_ssh_remote_url_verbatim_when_unnormalizable",
+      "returns_none_outside_a_git_repo",
+      "fresh_repo_without_commits_still_reports_branch",
+      "dirty_tree_does_not_change_capture",
+      "ts_binary_session_header_round_trips",
+      "session_header_captures_git_context",
+      "no_git_state_entry_when_nothing_changed",
+      "records_git_state_when_commit_changes",
+      "re_records_git_state_on_branch_without_it_on_active_path",
+      "git_state_entries_stay_out_of_llm_context"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "git_context"
+    ]
+  },
+  "pa-core#test:golden_system_prompt": {
+    "path": "crates/pa-core/tests/golden/system_prompt.rs",
+    "names": [
+      "system_prompt_matches_golden_snapshot"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "golden_system_prompt"
+    ]
+  },
+  "pa-core#test:kernel_lifecycle": {
+    "path": "crates/pa-core/tests/kernel_lifecycle.rs",
+    "names": [
+      "kernel_state_persists_across_cells_and_turns",
+      "background_thread_output_is_separated_from_cell_output",
+      "rlm_bootstrap_injects_the_kernel_surface",
+      "host_requests_round_trip_to_registered_handlers",
+      "kill9_then_restart_revives_snapshot_and_reports_unserializable",
+      "graceful_shutdown_flushes_the_final_snapshot"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "kernel_lifecycle"
+    ]
+  },
+  "pa-core#test:kernel_prewarm": {
+    "path": "crates/pa-core/tests/kernel_prewarm.rs",
+    "names": [
+      "prewarmed_kernel_lands_compaction_notice_without_tool_use",
+      "subagent_sessions_stay_lazy_despite_the_prewarm_flag"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "kernel_prewarm"
+    ]
+  },
+  "pa-core#test:kernel_snapshot_resume": {
+    "path": "crates/pa-core/tests/kernel_snapshot_resume.rs",
+    "names": [
+      "session_end_then_resume_prewarms_and_revives_the_namespace",
+      "fresh_session_without_snapshot_stays_lazy_without_the_flag"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "kernel_snapshot_resume"
+    ]
+  },
+  "pa-core#test:kernel_teardown": {
+    "path": "crates/pa-core/tests/kernel_teardown.rs",
+    "names": [
+      "manager_drop_kills_the_kernel_process",
+      "provisioner_drop_kills_the_kernel_process",
+      "session_engine_drop_kills_the_prewarmed_kernel_process",
+      "engine_dispose_kernel_kills_the_prewarmed_kernel_process"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "kernel_teardown"
+    ]
+  },
+  "pa-core#test:live_catalog_chain": {
+    "path": "crates/pa-core/tests/live_catalog_chain.rs",
+    "names": [
+      "refresh_lands_live_pricing_private_models_and_layer_a_entries",
+      "startup_refresh_warms_the_process_shared_catalog",
+      "without_credentials_the_compiled_fallback_serves_unchanged",
+      "layer_a_fetch_adds_entries_the_compiled_fallback_lacks",
+      "the_picker_available_list_shows_a_fetched_entry_once_its_provider_auth_is_configured",
+      "session_model_restore_waits_out_a_slow_catalog_fetch",
+      "session_model_restore_is_bounded_when_the_fetch_never_lands",
+      "session_model_restore_fast_path_never_fetches"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "live_catalog_chain"
+    ]
+  },
+  "pa-core#test:lock_compat": {
+    "path": "crates/pa-core/tests/lock_compat.rs",
+    "names": [
+      "settings_write_leaves_no_lock_artifact",
+      "settings_write_reclaims_a_crashed_holders_lock_directory",
+      "settings_write_reports_contention_on_a_live_lock_directory",
+      "auth_write_heals_a_pre_compat_lock_file_artifact",
+      "auth_write_waits_on_a_live_legacy_flock_holder"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "lock_compat"
+    ]
+  },
+  "pa-core#test:prompt_guards": {
+    "path": "crates/pa-core/tests/prompt_guards.rs",
+    "names": [
+      "static_layers_contain_no_dynamic_content",
+      "cached_prefix_is_stable_across_sessions",
+      "core_layer_documents_the_real_tool_surface"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "prompt_guards"
+    ]
+  },
+  "pa-core#test:turn_boundary_kernel": {
+    "path": "crates/pa-core/tests/turn_boundary_kernel.rs",
+    "names": [
+      "turn_boundary_host_requests_round_trip_through_a_real_kernel"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-core",
+      "--test",
+      "turn_boundary_kernel"
+    ]
+  },
+  "pa-daemon#bin:pa-daemon": {
+    "path": "crates/pa-daemon/src/main.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--bin",
+      "pa-daemon"
+    ]
+  },
+  "pa-daemon#lib:pa_daemon": {
+    "path": "crates/pa-daemon/src/lib.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--lib"
+    ]
+  },
+  "pa-daemon#test:abort_kernel_e2e": {
+    "path": "crates/pa-daemon/tests/abort_kernel_e2e.rs",
+    "names": [
+      "abort_during_a_kernel_cell_settles_the_daemon_turn_immediately"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "abort_kernel_e2e"
+    ]
+  },
+  "pa-daemon#test:agent_family_e2e": {
+    "path": "crates/pa-daemon/tests/agent_family_e2e.rs",
+    "names": [
+      "parent_child_agent_message_round_trip_end_to_end"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "agent_family_e2e"
+    ]
+  },
+  "pa-daemon#test:agents_view_roster_e2e": {
+    "path": "crates/pa-daemon/tests/agents_view_roster_e2e.rs",
+    "names": [
+      "roster_subscribe_snapshot_and_live_update_pushes",
+      "worker_roster_delta_requires_authentication",
+      "rlm_children_key_the_roster_by_parent_path_and_child_id"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "agents_view_roster_e2e"
+    ]
+  },
+  "pa-daemon#test:autonomous_e2e": {
+    "path": "crates/pa-daemon/tests/autonomous_e2e.rs",
+    "names": [
+      "autonomous_gate_failure_then_pass_stops_the_run_in_run",
+      "autonomous_limit_reached_stops_the_run_without_a_row"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "autonomous_e2e"
+    ]
+  },
+  "pa-daemon#test:command_breadth": {
+    "path": "crates/pa-daemon/tests/command_breadth.rs",
+    "names": [
+      "known_command_types_match_the_ts_list",
+      "every_command_type_parses_and_routes",
+      "unknown_type_keeps_the_ts_error_string"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "command_breadth"
+    ]
+  },
+  "pa-daemon#test:command_dispatch_e2e": {
+    "path": "crates/pa-daemon/tests/command_dispatch_e2e.rs",
+    "names": [
+      "client_commands_answer_fast_while_a_turn_streams"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "command_dispatch_e2e"
+    ]
+  },
+  "pa-daemon#test:compaction_abort_e2e": {
+    "path": "crates/pa-daemon/tests/compaction_abort_e2e.rs",
+    "names": [
+      "abort_compaction_mid_threshold_run_records_the_cancelled_outcome",
+      "wedged_worker_abort_acks_immediately_and_declares_terminal"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "compaction_abort_e2e"
+    ]
+  },
+  "pa-daemon#test:compaction_outcome_e2e": {
+    "path": "crates/pa-daemon/tests/compaction_outcome_e2e.rs",
+    "names": [
+      "forced_failed_auto_compaction_records_the_durable_outcome_row"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "compaction_outcome_e2e"
+    ]
+  },
+  "pa-daemon#test:create_join_e2e": {
+    "path": "crates/pa-daemon/tests/create_join_e2e.rs",
+    "names": [
+      "concurrent_creates_join_the_first_create"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "create_join_e2e"
+    ]
+  },
+  "pa-daemon#test:create_reuse_e2e": {
+    "path": "crates/pa-daemon/tests/create_reuse_e2e.rs",
+    "names": [
+      "create_over_a_live_worker_answers_the_live_binding",
+      "the_lease_owner_names_the_live_worker_not_a_stale_inherited_id",
+      "create_over_a_dead_workers_file_launches_and_rebinds",
+      "concurrent_creates_for_one_file_share_a_single_launch"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "create_reuse_e2e"
+    ]
+  },
+  "pa-daemon#test:direct_attach_e2e": {
+    "path": "crates/pa-daemon/tests/direct_attach_e2e.rs",
+    "names": [
+      "direct_attach_ticket_streams_across_supervisor_kill9",
+      "unused_ticket_expires"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "direct_attach_e2e"
+    ]
+  },
+  "pa-daemon#test:fd_lifecycle_e2e": {
+    "path": "crates/pa-daemon/tests/fd_lifecycle_e2e.rs",
+    "names": [
+      "supervisor_fd_count_stable_across_session_cycles",
+      "worker_fd_count_stable_across_prompts",
+      "worker_fd_table_stable_across_client_connection_churn",
+      "supervisor_restart_loop_leaves_no_orphan_workers"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "fd_lifecycle_e2e"
+    ]
+  },
+  "pa-daemon#test:goal_branch_reload_e2e": {
+    "path": "crates/pa-daemon/tests/goal_branch_reload_e2e.rs",
+    "names": [
+      "navigate_tree_moves_follow_the_branchs_goal_state"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "goal_branch_reload_e2e"
+    ]
+  },
+  "pa-daemon#test:goal_recovery_e2e": {
+    "path": "crates/pa-daemon/tests/goal_recovery_e2e.rs",
+    "names": [
+      "killed_mid_goal_worker_rehydrates_the_goal_with_counts"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "goal_recovery_e2e"
+    ]
+  },
+  "pa-daemon#test:import_compaction_e2e": {
+    "path": "crates/pa-daemon/tests/import_compaction_e2e.rs",
+    "names": [
+      "imported_session_compacts"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "import_compaction_e2e"
+    ]
+  },
+  "pa-daemon#test:kernel_dispose_e2e": {
+    "path": "crates/pa-daemon/tests/kernel_dispose_e2e.rs",
+    "names": [
+      "kill_disposes_the_session_kernel",
+      "shutdown_disposes_session_kernels_before_the_worker_exits",
+      "orphan_exit_disposes_the_kernel_before_the_worker_exits"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "kernel_dispose_e2e"
+    ]
+  },
+  "pa-daemon#test:mcp_catalog_e2e": {
+    "path": "crates/pa-daemon/tests/mcp_catalog_e2e.rs",
+    "names": [
+      "catalog_surfaces_and_paste_installs_through_the_daemon",
+      "pinned_hint_needs_a_snapshot_to_claim_the_source_unavailable"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "mcp_catalog_e2e"
+    ]
+  },
+  "pa-daemon#test:mcp_product_path_e2e": {
+    "path": "crates/pa-daemon/tests/mcp_product_path_e2e.rs",
+    "names": [
+      "settings_declared_stdio_server_round_trips_through_the_kernel_mcp_client",
+      "begin_login_host_request_is_live_in_the_worker"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "mcp_product_path_e2e"
+    ]
+  },
+  "pa-daemon#test:model_catalog_e2e": {
+    "path": "crates/pa-daemon/tests/model_catalog_e2e.rs",
+    "names": [
+      "offline_daemon_serves_the_bundled_catalog_fallback"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "model_catalog_e2e"
+    ]
+  },
+  "pa-daemon#test:peer_messaging_e2e": {
+    "path": "crates/pa-daemon/tests/peer_messaging_e2e.rs",
+    "names": [
+      "worker_to_worker_kernel_send_delivers_over_the_peer_transport",
+      "attached_client_to_client_send_completes_without_route_starvation",
+      "supervisor_death_mid_conversation_still_delivers_after_re_registration"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "peer_messaging_e2e"
+    ]
+  },
+  "pa-daemon#test:protocol_breadth_b10_b11": {
+    "path": "crates/pa-daemon/tests/protocol_breadth_b10_b11.rs",
+    "names": [
+      "wave_b10_scheduling_wire_shapes",
+      "wave_b10_scheduled_prompt_fires",
+      "wave_b10_fresh_supervisor_catalog",
+      "wave_b11_saved_sessions_wire_shapes",
+      "wave_b10_heartbeat_snapshot_fallback"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "protocol_breadth_b10_b11"
+    ]
+  },
+  "pa-daemon#test:protocol_breadth_b6_b9": {
+    "path": "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+    "names": [
+      "wave_b6_rlm_surface_wire_shapes",
+      "wave_b7_agent_messages_wire_shapes",
+      "wave_b8_session_input_pause_wire_shapes",
+      "wave_b8_held_pause_gates_queued_input",
+      "wave_b9_session_navigation_wire_shapes",
+      "wave_b9_prompt_admission_wire_shapes",
+      "wave_b9_owned_session_lifecycle_wire_shapes"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "protocol_breadth_b6_b9"
+    ]
+  },
+  "pa-daemon#test:provider_failover_e2e": {
+    "path": "crates/pa-daemon/tests/provider_failover_e2e.rs",
+    "names": [
+      "provider_failure_fails_over_to_the_next_provider_and_recovers",
+      "every_provider_failing_surfaces_the_final_error"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "provider_failover_e2e"
+    ]
+  },
+  "pa-daemon#test:provider_failure_e2e": {
+    "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+    "names": [
+      "provider_failure_is_retried_then_surfaced_to_attached_clients",
+      "storm_429_caps_requests_honors_retry_after_and_leaves_one_outcome_row",
+      "provider_failure_surfaces_on_the_direct_transport_path",
+      "provider_failure_recovered_by_retry_settles_the_turn"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "provider_failure_e2e"
+    ]
+  },
+  "pa-daemon#test:queue_delivery_e2e": {
+    "path": "crates/pa-daemon/tests/queue_delivery_e2e.rs",
+    "names": [
+      "queue_pickup_projection_reaches_clients_before_the_delivered_turn_starts",
+      "multi_item_queue_delivers_every_item_in_lane_order"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "queue_delivery_e2e"
+    ]
+  },
+  "pa-daemon#test:readoption_wake_e2e": {
+    "path": "crates/pa-daemon/tests/readoption_wake_e2e.rs",
+    "names": [
+      "a_detached_bash_completion_wakes_the_idle_session_across_a_supervisor_restart",
+      "a_heartbeat_keeps_firing_across_a_supervisor_restart",
+      "a_boot_fires_the_adopted_worker_due_job_and_never_resurrects_the_killed_sibling"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "readoption_wake_e2e"
+    ]
+  },
+  "pa-daemon#test:recovery_control_plane_e2e": {
+    "path": "crates/pa-daemon/tests/recovery_control_plane_e2e.rs",
+    "names": [
+      "control_plane_stays_responsive_while_a_large_adoption_pass_recovers"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "recovery_control_plane_e2e"
+    ]
+  },
+  "pa-daemon#test:replacement_kernel_e2e": {
+    "path": "crates/pa-daemon/tests/replacement_kernel_e2e.rs",
+    "names": [
+      "new_session_disposes_the_kernel_and_starts_cold",
+      "switch_session_disposes_the_kernel_and_a_failed_target_keeps_it",
+      "fork_disposes_the_kernel_and_starts_cold",
+      "switch_session_rebinds_the_kernel_cwd_onto_the_target_session",
+      "navigate_tree_keeps_the_kernel_warm"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "replacement_kernel_e2e"
+    ]
+  },
+  "pa-daemon#test:rlm_children_e2e": {
+    "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+    "names": [
+      "rlm_children_spawn_roster_collect_delete_end_to_end",
+      "rlm_create_session_spawns_a_prompted_depth_zero_session",
+      "rlm_recursion_bound_is_enforced"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "rlm_children_e2e"
+    ]
+  },
+  "pa-daemon#test:rlm_children_parent_death_e2e": {
+    "path": "crates/pa-daemon/tests/rlm_children_parent_death_e2e.rs",
+    "names": [
+      "sigkill_closes_the_spawned_child_and_passivates_the_row",
+      "sigkill_keeps_a_created_root_session_running"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "rlm_children_parent_death_e2e"
+    ]
+  },
+  "pa-daemon#test:rlm_children_replacement_e2e": {
+    "path": "crates/pa-daemon/tests/rlm_children_replacement_e2e.rs",
+    "names": [
+      "new_session_closes_the_spawned_child_and_empties_the_roster",
+      "new_session_keeps_a_created_root_session_running"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "rlm_children_replacement_e2e"
+    ]
+  },
+  "pa-daemon#test:rlm_roster_walk_e2e": {
+    "path": "crates/pa-daemon/tests/rlm_roster_walk_e2e.rs",
+    "names": [
+      "list_all_returns_the_full_synthetic_thousand_child_roster",
+      "subscribe_after_spawn_then_shutdown_seeds_the_passive_child"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "rlm_roster_walk_e2e"
+    ]
+  },
+  "pa-daemon#test:rlm_spawn_replacement_e2e": {
+    "path": "crates/pa-daemon/tests/rlm_spawn_replacement_e2e.rs",
+    "names": [
+      "concurrent_spawns_prompt_exactly_once_across_a_worker_replacement"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "rlm_spawn_replacement_e2e"
+    ]
+  },
+  "pa-daemon#test:saved_session_wake_e2e": {
+    "path": "crates/pa-daemon/tests/saved_session_wake_e2e.rs",
+    "names": [
+      "send_to_a_saved_session_wakes_it_and_runs_the_turn"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "saved_session_wake_e2e"
+    ]
+  },
+  "pa-daemon#test:session_archive_e2e": {
+    "path": "crates/pa-daemon/tests/session_archive_e2e.rs",
+    "names": [
+      "boot_sweep_archives_aged_sessions_and_the_catalog_excludes_them",
+      "an_archived_session_resumes_through_the_wake"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "session_archive_e2e"
+    ]
+  },
+  "pa-daemon#test:session_rebind_e2e": {
+    "path": "crates/pa-daemon/tests/session_rebind_e2e.rs",
+    "names": [
+      "stale_active_id_rebinds_after_worker_replacement"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "session_rebind_e2e"
+    ]
+  },
+  "pa-daemon#test:session_stop_lifecycle_e2e": {
+    "path": "crates/pa-daemon/tests/session_stop_lifecycle_e2e.rs",
+    "names": [
+      "kill_cancels_goal_and_heartbeat_and_no_wake_revives_the_session"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "session_stop_lifecycle_e2e"
+    ]
+  },
+  "pa-daemon#test:session_tree_e2e": {
+    "path": "crates/pa-daemon/tests/session_tree_e2e.rs",
+    "names": [
+      "session_tree_commands_over_the_supervisor_wire",
+      "session_tree_commands_over_the_direct_worker_link"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "session_tree_e2e"
+    ]
+  },
+  "pa-daemon#test:status_line_e2e": {
+    "path": "crates/pa-daemon/tests/status_line_e2e.rs",
+    "names": [
+      "worker_issues_the_post_turn_status_line_request"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "status_line_e2e"
+    ]
+  },
+  "pa-daemon#test:steer_boundary_batch_e2e": {
+    "path": "crates/pa-daemon/tests/steer_boundary_batch_e2e.rs",
+    "names": [
+      "multi_steer_parked_mid_run_co_delivers_as_one_batched_turn"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "steer_boundary_batch_e2e"
+    ]
+  },
+  "pa-daemon#test:supervisor_e2e": {
+    "path": "crates/pa-daemon/tests/supervisor_e2e.rs",
+    "names": [
+      "supervisor_end_to_end_scripted_session_lifecycle",
+      "session_stats_and_header_match_live_daemon_goldens",
+      "telemetry_disabled_attach_guard_matches_ts_error",
+      "shutdown_command_exits_the_supervisor_process",
+      "side_questions_start_abort_and_events_scripted",
+      "chunked_snapshot_attach_streams_begin_chunk_end",
+      "create_config_model_flags_reach_the_worker_engine",
+      "compaction_commands_scripted_session",
+      "tool_result_entries_persisted_and_streamed",
+      "create_path_duplicate_name_fails_with_current_ts_string",
+      "create_with_continue_recent_is_refused"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "supervisor_e2e"
+    ]
+  },
+  "pa-daemon#test:supervisor_restart_e2e": {
+    "path": "crates/pa-daemon/tests/supervisor_restart_e2e.rs",
+    "names": [
+      "supervisor_kill9_restart_sessions_re_register_and_survive",
+      "plain_boot_revives_only_journal_busy_workers",
+      "update_boot_revives_only_roster_kept_workers",
+      "plain_boot_parks_stale_busy_evidence",
+      "plain_boot_never_revives_a_stopped_session",
+      "plain_boot_never_revives_a_given_up_worker",
+      "plain_boot_still_revives_fresh_busy_evidence"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "supervisor_restart_e2e"
+    ]
+  },
+  "pa-daemon#test:thinking_level_e2e": {
+    "path": "crates/pa-daemon/tests/thinking_level_e2e.rs",
+    "names": [
+      "interactive_thinking_max_clamps_to_effective_high_end_to_end",
+      "interactive_sessions_without_a_flag_default_to_medium",
+      "invalid_thinking_level_fails_the_create",
+      "session_summaries_carry_the_thinking_level_for_both_session_kinds"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "thinking_level_e2e"
+    ]
+  },
+  "pa-daemon#test:thinking_level_roster_e2e": {
+    "path": "crates/pa-daemon/tests/thinking_level_roster_e2e.rs",
+    "names": [
+      "thinking_level_changes_reach_the_roster_push",
+      "unchanged_thinking_level_answers_without_a_roster_push"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "thinking_level_roster_e2e"
+    ]
+  },
+  "pa-daemon#test:worker_orphan_exit_e2e": {
+    "path": "crates/pa-daemon/tests/worker_orphan_exit_e2e.rs",
+    "names": [
+      "orphaned_worker_exits_when_the_supervisor_socket_never_answers",
+      "worker_with_a_reachable_supervisor_survives_the_lost_window"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-daemon",
+      "--test",
+      "worker_orphan_exit_e2e"
+    ]
+  },
+  "pa-models#lib:pa_models": {
+    "path": "crates/pa-models/src/lib.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-models",
+      "--lib"
+    ]
+  },
+  "pa-models#test:fetch_layer": {
+    "path": "crates/pa-models/tests/fetch_layer.rs",
+    "names": [
+      "serves_200_bodies_with_etags_and_sends_catalog_headers",
+      "redirects_are_refused",
+      "non_success_statuses_surface_with_their_code",
+      "content_length_over_the_cap_fails_before_reading",
+      "streamed_bodies_past_the_cap_fail_mid_read",
+      "hard_timeout_aborts_unresponsive_servers",
+      "connection_failures_are_transport_errors"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-models",
+      "--test",
+      "fetch_layer"
+    ]
+  },
+  "pa-models#test:parity": {
+    "path": "crates/pa-models/tests/parity.rs",
+    "names": [
+      "parses_the_real_payload_with_zero_failures",
+      "every_real_entry_survives_transport_pinning",
+      "passes_the_packer_gates",
+      "skip_invalid_keeps_the_real_payload_whole"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-models",
+      "--test",
+      "parity"
+    ]
+  },
+  "pa-models#test:refresh_compat": {
+    "path": "crates/pa-models/tests/refresh_compat.rs",
+    "names": [
+      "fresh_fetch_writes_a_validated_0600_snapshot_and_serves_it",
+      "unsupported_future_version_keeps_last_good_silently",
+      "malformed_model_entry_skips_and_the_refresh_succeeds",
+      "network_failure_and_oversize_keep_state_unchanged",
+      "hourly_gating_skips_recent_attempts_and_force_overrides",
+      "concurrent_refreshes_coalesce_into_one_fetch",
+      "not_modified_keeps_snapshot_and_updates_fetched_at",
+      "prime_inference_cache_is_scope_keyed_and_isolated",
+      "unauthorized_prime_inference_clears_only_that_scope",
+      "prime_inference_parse_and_coverage_gate_use_public_fns",
+      "mid_session_refresh_never_retargets",
+      "a_dropped_refresh_resolves_the_gate_and_the_next_refresh_starts_fresh"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-models",
+      "--test",
+      "refresh_compat"
+    ]
+  },
+  "pa-telemetry#lib:pa_telemetry": {
+    "path": "crates/pa-telemetry/src/lib.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-telemetry",
+      "--lib"
+    ]
+  },
+  "pa-telemetry#test:posthog_wire": {
+    "path": "crates/pa-telemetry/tests/posthog_wire.rs",
+    "names": [
+      "batch_hits_capture_endpoint_with_documented_wire_shape",
+      "non_success_status_drops_the_batch",
+      "a_401_is_terminal_for_the_batch_sink",
+      "flags_client_decides_with_distinct_id",
+      "a_401_is_terminal_for_the_flags_client"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-telemetry",
+      "--test",
+      "posthog_wire"
+    ]
+  },
+  "pa-tui#bin:pa-tui-replay": {
+    "path": "crates/pa-tui/src/bin/pa-tui-replay.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--bin",
+      "pa-tui-replay"
+    ]
+  },
+  "pa-tui#lib:pa_tui": {
+    "path": "crates/pa-tui/src/lib.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--lib"
+    ]
+  },
+  "pa-tui#test:bash_bang_headless": {
+    "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+    "names": [
+      "bang_runs_the_command_and_mounts_the_bash_card",
+      "the_running_guard_blocks_and_a_bare_bang_is_inert",
+      "a_side_conversation_bash_run_mounts_in_the_pane_and_seeds_follow_ups",
+      "a_main_run_after_a_settled_pane_run_owns_its_output",
+      "a_bang_during_a_streaming_turn_holds_then_flushes",
+      "a_long_truncated_run_previews_the_tail_and_names_the_spill_file",
+      "a_cancelled_run_marks_the_card_cancelled",
+      "an_update_restart_settles_the_held_bang_card_on_reattach"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "bash_bang_headless"
+    ]
+  },
+  "pa-tui#test:daemon_rejection_headless": {
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "names": [
+      "empty_follow_up_is_a_silent_noop_and_the_client_stays_alive",
+      "rejected_mid_turn_submission_renders_the_error_row_and_keeps_running",
+      "dead_connection_on_prompt_still_exits_the_run",
+      "slash_fallthrough_follow_up_keeps_the_follow_up_lane",
+      "refused_saved_session_create_falls_back_to_the_agents_view",
+      "refused_saved_session_create_names_the_holder_and_next_steps"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "daemon_rejection_headless"
+    ]
+  },
+  "pa-tui#test:drag_select_perf": {
+    "path": "crates/pa-tui/tests/drag_select_perf.rs",
+    "names": [
+      "drag_select_frame_cost_is_independent_of_session_size"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "drag_select_perf"
+    ]
+  },
+  "pa-tui#test:mouse_scroll_headless": {
+    "path": "crates/pa-tui/tests/mouse_scroll_headless.rs",
+    "names": [
+      "wheel_turns_scroll_the_transcript",
+      "wheel_is_ignored_while_a_picker_owns_the_frame",
+      "wheel_reports_are_consumed_when_tracking_is_disabled"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "mouse_scroll_headless"
+    ]
+  },
+  "pa-tui#test:mouse_selection_headless": {
+    "path": "crates/pa-tui/tests/mouse_selection_headless.rs",
+    "names": [
+      "press_drag_release_copies_the_spanned_transcript_text",
+      "multi_row_drag_copies_each_line",
+      "click_without_drag_copies_nothing",
+      "dock_press_drag_copies_the_frame_region",
+      "selection_reports_are_consumed_when_tracking_is_disabled"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "mouse_selection_headless"
+    ]
+  },
+  "pa-tui#test:nightly_command_headless": {
+    "path": "crates/pa-tui/tests/nightly_command_headless.rs",
+    "names": [
+      "nightly_status_and_usage_error_render_the_ts_wording",
+      "nightly_off_renders_the_stable_pin_note"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "nightly_command_headless"
+    ]
+  },
+  "pa-tui#test:plugins_command_headless": {
+    "path": "crates/pa-tui/tests/plugins_command_headless.rs",
+    "names": [
+      "plugins_opens_the_catalog_view",
+      "plugins_argument_prefills_the_search"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "plugins_command_headless"
+    ]
+  },
+  "pa-tui#test:replay_images": {
+    "path": "crates/pa-tui/tests/replay_images.rs",
+    "names": [
+      "replayed_image_blocks_render_placeholder_rows",
+      "replayed_images_hidden_setting_swaps_the_placeholder_form"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "replay_images"
+    ]
+  },
+  "pa-tui#test:replay_tables": {
+    "path": "crates/pa-tui/tests/replay_tables.rs",
+    "names": [
+      "replayed_table_renders_boxed_aligned_rows",
+      "replayed_table_narrow_terminal_falls_back_to_raw"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "replay_tables"
+    ]
+  },
+  "pa-tui#test:speed_footer_headless": {
+    "path": "crates/pa-tui/tests/speed_footer_headless.rs",
+    "names": [
+      "speed_command_toggles_the_footer_readout",
+      "speed_command_rejects_bad_args"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "speed_footer_headless"
+    ]
+  },
+  "pa-tui#test:tui_rss_stability": {
+    "path": "crates/pa-tui/tests/tui_rss_stability.rs",
+    "names": [
+      "interactive_session_rss_plateaus_over_long_stream"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-tui",
+      "--test",
+      "tui_rss_stability"
+    ]
+  },
+  "pa-types#lib:pa_types": {
+    "path": "crates/pa-types/src/lib.rs",
+    "names": [],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-types",
+      "--lib"
+    ]
+  },
+  "pa-types#test:daemon_wire_roundtrip": {
+    "path": "crates/pa-types/tests/daemon_wire_roundtrip.rs",
+    "names": [
+      "committed_fixture_roundtrips",
+      "live_worker_descriptors_roundtrip_losslessly"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-types",
+      "--test",
+      "daemon_wire_roundtrip"
+    ]
+  },
+  "pa-types#test:session_jsonl_roundtrip": {
+    "path": "crates/pa-types/tests/session_jsonl_roundtrip.rs",
+    "names": [
+      "committed_fixture_roundtrips",
+      "live_captured_sessions_roundtrip_losslessly"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-types",
+      "--test",
+      "session_jsonl_roundtrip"
+    ]
+  },
+  "pa-types#test:update_flow_artifacts": {
+    "path": "crates/pa-types/tests/update_flow_artifacts.rs",
+    "names": [
+      "spec_roster_example_roundtrips_losslessly",
+      "full_artifact_set_roundtrips",
+      "prepared_artifact_paths_lay_out_under_the_socket_dir",
+      "watchdog_outcomes_are_legal_transitions",
+      "prepared_expiry_window_and_marker_verdict_agree",
+      "status_schema_is_ts_shaped",
+      "roster_binary_and_heartbeat_wire_names"
+    ],
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "pa-types",
+      "--test",
+      "update_flow_artifacts"
+    ]
+  },
+  "prime-agent-runtime/test/test_agent_message_skill.py": {
+    "path": "prime-agent-runtime/test/test_agent_message_skill.py",
+    "names": [
+      "AgentMessageSkillTest.test_roled_parent_and_broadcast_forms",
+      "AgentMessageSkillTest.test_roled_selector_validation"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "prime-agent-runtime/test",
+      "-p",
+      "test_agent_message_skill.py",
+      "-v"
+    ]
+  },
+  "prime-agent-runtime/test/test_bash.py": {
+    "path": "prime-agent-runtime/test/test_bash.py",
+    "names": [
+      "BashTest.test_activity_handles_are_scoped_and_tail_is_bounded",
+      "BashTest.test_activity_tail_frame_stays_under_the_wire_cap",
+      "BashTest.test_activity_list_frame_stays_under_the_wire_cap",
+      "BashTest.test_activity_tail_keeps_the_newest_output_under_the_cap",
+      "BashTest.test_await_returns_result",
+      "BashTest.test_construction_cleanup_uses_windows_signal_without_sigkill",
+      "BashTest.test_status_pipe_survives_high_fds_and_strict_posix_shell",
+      "BashTest.test_backgrounded_tail_and_kill",
+      "BashTest.test_kill_escalates_to_sigkill",
+      "BashTest.test_buffer_cap_keeps_head_and_tail",
+      "BashTest.test_child_env_is_non_interactive",
+      "BashTest.test_spawned_shell_receives_non_interactive_env",
+      "BashTest.test_env_prefix_and_journal",
+      "BashTest.test_await_returns_when_shell_backgrounds_child",
+      "BashTest.test_early_shell_exit_returns_and_kills_group",
+      "BashTest.test_term_ignoring_child_is_escalated",
+      "BashTest.test_delivered_status_wins_when_shell_dies_during_completion",
+      "BashTest.test_delivered_status_wins_when_reporter_is_slow",
+      "BashTest.test_status_survives_pipe_fds_above_fd_setsize",
+      "BashTest.test_awaits_do_not_hold_executor_threads",
+      "BashTest.test_buffer_tail_retention_is_exact",
+      "BashTest.test_running_reflects_group_liveness",
+      "BashTest.test_windows_kill_terminates_tree",
+      "BashTest.test_gate_eof_without_journal_prevents_command_execution",
+      "BashTest.test_status_socket_closed_when_wake_pipe_fails",
+      "BashTest.test_windows_process_start_id",
+      "BashTest.test_cancelled_direct_await_kills_group",
+      "BashTest.test_cancelled_direct_await_escalates_past_term_trap",
+      "BashTest.test_background_handle_survives_cancel_of_creating_context",
+      "BashTest.test_cancelling_await_on_released_handle_does_not_kill",
+      "BashTest.test_second_await_after_cancelled_oneshot_only_waits",
+      "BashTest.test_second_cancel_during_cleanup_still_confirms_group_death",
+      "BashTest.test_windows_without_bash_raises_teaching_error",
+      "BashTest.test_pump_delayed_past_old_quiescence_bound_captures_all_output",
+      "BashTest.test_completion_marker_split_across_reads_is_removed",
+      "BashTest.test_slow_pump_does_not_lose_foreground_output",
+      "BashTest.test_sentinel_like_output_and_echoed_wrapper_do_not_truncate",
+      "BashTest.test_user_alias_cannot_replace_completion_emitter",
+      "BashTest.test_user_function_cannot_replace_completion_emitter",
+      "BashTest.test_shell_killed_before_sentinel_finalizes_from_exit",
+      "BashTest.test_relative_bash_shell_override_rejected",
+      "BashTest.test_windows_journal_writes_only_enriched_record",
+      "BashTest.test_windows_spawn_creates_child_inside_job",
+      "BashTest.test_windows_create_job_failure_fails_closed",
+      "BashTest.test_windows_resume_failure_fails_closed",
+      "BashTest.test_windows_journal_enrollment_failure_kills_suspended_leader",
+      "BashTest.test_windows_spawn_failure_closes_precreated_job",
+      "BashTest.test_windows_watch_taskkill_fallback_runs_before_process_handle_close",
+      "BashTest.test_windows_kill_blocked_during_watch_reap_never_taskkills_after_close",
+      "BashTest.test_kill_live_handles_skips_reaped_windows_handle",
+      "BashTest.test_kill_live_handles_blocked_on_abort_never_taskkills_after_close",
+      "BashTest.test_windows_job_reap_and_kill",
+      "BashTest.test_windows_failed_job_terminate_falls_back_to_taskkill",
+      "BashTest.test_windows_failed_terminate_and_taskkill_leaves_record_active",
+      "BashTest.test_darwin_start_id_uses_absolute_ps",
+      "BashTest.test_undelivered_kill_leaves_journal_record_active",
+      "BashTest.test_signal_group_reports_delivery",
+      "BashTest.test_journal_configured_but_unwritable_kills_child_and_raises",
+      "BashTest.test_journal_bad_owner_pid_rejects",
+      "BashTest.test_missing_start_id_rejects_when_configured",
+      "BashTest.test_journal_short_write_rejects_when_configured",
+      "BashTest.test_journal_partial_writes_complete_the_record",
+      "BashTest.test_unconfigured_journal_stays_permissive"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "prime-agent-runtime/test",
+      "-p",
+      "test_bash.py",
+      "-v"
+    ]
+  },
+  "prime-agent-runtime/test/test_create_session.py": {
+    "path": "prime-agent-runtime/test/test_create_session.py",
+    "names": [
+      "RlmCreateSessionTest.test_returns_typed_handle_and_forwards_options",
+      "RlmCreateSessionTest.test_omits_unset_options",
+      "RlmCreateSessionTest.test_rejects_non_string_prompt",
+      "RlmCreateSessionTest.test_rejects_invalid_host_payload"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "prime-agent-runtime/test",
+      "-p",
+      "test_create_session.py",
+      "-v"
+    ]
+  },
+  "prime-agent-runtime/test/test_harness.py": {
+    "path": "prime-agent-runtime/test/test_harness.py",
+    "names": [
+      "HarnessStateTest.test_crud_for_all_entry_kinds",
+      "HarnessStateTest.test_persists_entries_and_refinements",
+      "HarnessStateTest.test_save_failure_preserves_previous_state_on_disk",
+      "HarnessStateTest.test_save_preserves_existing_mode_despite_umask",
+      "HarnessStateTest.test_save_new_file_keeps_restrictive_umask",
+      "HarnessStateTest.test_save_preserves_restrictive_file_mode",
+      "HarnessStateTest.test_save_temp_file_is_never_looser_than_the_destination",
+      "HarnessStateTest.test_save_writes_through_a_symlinked_state_file",
+      "HarnessStateTest.test_load_ignores_unknown_json_keys",
+      "HarnessStateTest.test_skill_arguments_are_first_class",
+      "HarnessStateTest.test_skill_references_must_be_python",
+      "HarnessStateTest.test_load_tolerates_corrupt_or_non_object_state",
+      "HarnessStateTest.test_update_skill_preserves_omitted_arguments",
+      "HarnessStateTest.test_update_skill_without_reference_preserves_contract",
+      "HarnessStateTest.test_update_preserves_omitted_path",
+      "HarnessStateTest.test_in_memory_state_never_touches_disk",
+      "HarnessStateTest.test_in_memory_state_global_flag_uses_global_env_store",
+      "HarnessStateTest.test_in_memory_state_global_flag_uses_default_global_store",
+      "HarnessStateTest.test_reloads_external_writes_before_mutating",
+      "HarnessStateTest.test_create_detects_externally_written_entry",
+      "HarnessStateTest.test_explicit_create_and_update_enforce_entry_existence",
+      "HarnessStateTest.test_explicit_state_dir_cache_uses_harness_state_file",
+      "HarnessStateTest.test_explicit_state_dir_global_flag_uses_matching_state_file",
+      "HarnessStateTest.test_env_default_state_keeps_env_global_target_after_explicit_dir_cache_hit",
+      "HarnessStateTest.test_local_state_requires_local_path",
+      "HarnessStateTest.test_default_state_uses_global_harness_env_dir",
+      "HarnessStateTest.test_global_scope_default_state_uses_global_harness_env_dir",
+      "HarnessStateTest.test_default_state_is_local_and_global_flag_targets_global_store",
+      "HarnessStateTest.test_global_kwarg_must_be_boolean",
+      "HarnessStateTest.test_state_cache_keeps_scope_distinct_when_local_and_global_share_a_file",
+      "HarnessStateTest.test_scope_prefixed_ids_route_to_the_displayed_scope",
+      "HarnessStateTest.test_create_with_prefixed_id_does_not_mint_literal_id",
+      "HarnessStateTest.test_module_harness_binds_lazily_to_env_set_after_import",
+      "HarnessStateTest.test_module_harness_without_env_raises_on_local_writes_and_reads_work",
+      "HarnessStateTest.test_module_harness_without_env_still_routes_global_writes",
+      "HarnessStateTest.test_import_rlm_without_env_does_not_raise",
+      "HarnessStateTest.test_empty_local_state_dir_env_is_treated_as_unset",
+      "HarnessStateTest.test_explicit_dir_aliasing_env_local_dir_keeps_env_global_target",
+      "HarnessStateTest.test_callable_rlm_exposes_harness_state_helpers",
+      "HarnessStateTest.test_record_refinement_accepts_single_change_string",
+      "HarnessStateTest.test_unknown_kind_rejected",
+      "HarnessSearchTest.test_search_ranks_relevant_entries_first",
+      "HarnessSearchTest.test_search_filters_by_kind_and_limit",
+      "HarnessSearchTest.test_search_matches_non_ascii_queries",
+      "HarnessSearchTest.test_search_segments_whitespace_free_cjk",
+      "HarnessSearchTest.test_search_matches_supplementary_cjk",
+      "HarnessSearchTest.test_search_keeps_accented_latin_words_whole",
+      "HarnessSearchTest.test_search_matches_combining_mark_scripts",
+      "HarnessSearchTest.test_search_drops_single_character_non_cjk_terms",
+      "HarnessSearchTest.test_search_treats_punctuation_as_separators",
+      "HarnessSearchTest.test_search_drops_zero_score_entries_and_validates_args"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "prime-agent-runtime/test",
+      "-p",
+      "test_harness.py",
+      "-v"
+    ]
+  },
+  "prime-agent-runtime/test/test_mcp.py": {
+    "path": "prime-agent-runtime/test/test_mcp.py",
+    "names": [
+      "McpRegistryTest.test_status_reports_tools_and_errors_per_server",
+      "McpRegistryTest.test_status_isolates_failures_and_timeouts",
+      "McpRegistryTest.test_schema_alias_and_exact_names",
+      "McpRegistryTest.test_sdk_result_aliases_preserve_structured_output_and_errors",
+      "McpRegistryTest.test_enabled_then_disabled_filters_listing_and_dispatch",
+      "McpRegistryTest.test_reuses_generation_and_closes_before_replacement",
+      "McpRegistryTest.test_config_failure_preserves_cached_generation",
+      "McpRegistryTest.test_reload_waits_for_in_flight_first_open",
+      "McpRegistryTest.test_startup_failure_cleanup_and_server_isolation",
+      "McpRegistryTest.test_call_timeout_cancels_request",
+      "McpRegistryTest.test_cross_loop_dispatch_does_not_impose_a_second_deadline",
+      "McpRegistryTest.test_open_cancellation_after_ready_closes_lifecycle",
+      "McpRegistryTest.test_stdio_env_is_scrubbed_and_tagged",
+      "McpRegistryTest.test_acp_headers_never_consult_or_override_host_oauth",
+      "McpRegistryTest.test_acp_config_skips_oauth_identity_and_refresh",
+      "McpRegistryTest.test_acp_stdio_env_uses_literal_values_without_ambient_secrets",
+      "McpRegistryTest.test_endpoint_bound_credential_never_attaches_to_another_url",
+      "McpRegistryTest.test_unbound_credential_requires_relogin",
+      "McpRegistryTest.test_static_token_headers_attach_only_from_the_bound_credential",
+      "McpRegistryTest.test_static_token_failure_is_the_kernel_unavailable_error",
+      "McpRegistryTest.test_static_token_bearer_is_never_env_or_command_resolved",
+      "McpRegistryTest.test_static_token_auth_identity_hashes_the_bound_bearer",
+      "McpRegistryTest.test_diagnostics_do_not_contain_headers_or_env_secrets",
+      "McpRegistryTest.test_startup_cancellation_is_not_wrapped",
+      "McpRegistryTest.test_startup_cleanup_does_not_consume_handshake_deadline",
+      "McpRegistryTest.test_short_secret_omits_all_child_details",
+      "McpRegistryTest.test_cancelled_close_can_be_retried",
+      "McpRegistryTest.test_close_is_idempotent",
+      "McpRegistryTest.test_real_stdio_argv_cwd_env_and_raw_tool",
+      "McpRegistryTest.test_real_acp_stdio_preserves_cwd_and_exact_env",
+      "McpRegistryTest.test_reload_reaps_real_acp_stdio_process",
+      "McpRegistryTest.test_real_stdio_startup_diagnostic_is_safe_bounded_and_reaped",
+      "McpRegistryTest.test_successful_stdio_discards_startup_stderr",
+      "McpRegistryTest.test_real_anonymous_streamable_http",
+      "McpRegistryTest.test_boolean_timeout_is_rejected",
+      "McpRegistryTest.test_shutdown_closes_servers_concurrently_with_one_deadline",
+      "McpRegistryTest.test_reload_remains_reusable_but_shutdown_is_terminal",
+      "McpRegistryTest.test_close_waits_for_inflight_startup"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "prime-agent-runtime/test",
+      "-p",
+      "test_mcp.py",
+      "-v"
+    ]
+  },
+  "prime-agent-runtime/test/test_mcp_base.py": {
+    "path": "prime-agent-runtime/test/test_mcp_base.py",
+    "names": [
+      "McpIntegrationTest.test_not_enabled_without_credentials",
+      "McpIntegrationTest.test_reads_oauth_access_token",
+      "McpIntegrationTest.test_reads_api_key",
+      "McpIntegrationTest.test_api_key_env_indirection_resolved",
+      "McpIntegrationTest.test_refreshes_via_host_when_expired",
+      "McpIntegrationTest.test_not_enabled_when_refresh_leaves_token_expired",
+      "McpIntegrationTest.test_refresh_failure_surfaces_as_error_not_not_enabled",
+      "McpIntegrationTest.test_bearer_token_env_wins",
+      "McpIntegrationTest.test_empty_structured_result_preserved",
+      "McpIntegrationTest.test_error_result_raises",
+      "McpIntegrationTest.test_auto_bound_tool_calls_session",
+      "McpIntegrationTest.test_snake_case_input_schema_surfaces",
+      "McpIntegrationTest.test_unknown_tool_raises_with_available_list",
+      "McpIntegrationTest.test_text_result_parsing",
+      "McpIntegrationTest.test_requires_server_attribute",
+      "McpIntegrationTest.test_open_session_uses_headers_signature",
+      "McpIntegrationTest.test_open_session_uses_http_client_signature",
+      "McpIntegrationTest.test_resolve_config_ignores_host_overrides"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "prime-agent-runtime/test",
+      "-p",
+      "test_mcp_base.py",
+      "-v"
+    ]
+  },
+  "prime-agent-runtime/test/test_repl.py": {
+    "path": "prime-agent-runtime/test/test_repl.py",
+    "names": [
+      "ReplTest.test_bash_activity_is_available_while_cell_is_running",
+      "ReplTest.test_bash_activity_rejects_oversized_ids",
+      "ReplTest.test_ready_handshake_and_startup_time",
+      "ReplTest.test_result_echo",
+      "ReplTest.test_stdout_stderr_and_direct_fd_writes",
+      "ReplTest.test_top_level_await",
+      "ReplTest.test_background_task_persists_across_cells",
+      "ReplTest.test_output_after_done_carries_null_id",
+      "ReplTest.test_background_thread_and_fd_output_during_later_cell_is_null",
+      "ReplTest.test_cell_own_direct_fd_write_is_null_but_arrives_before_done",
+      "ReplTest.test_drain_finalizes_incomplete_raw_utf8_before_done",
+      "ReplTest.test_hostile_deeply_nested_json_line_does_not_kill_reader",
+      "ReplTest.test_unhashable_request_type_does_not_kill_reader",
+      "ReplTest.test_duplicate_inflight_id_rejected_and_original_still_interruptible",
+      "ReplTest.test_large_buffer_write_survives_short_pipe_writes",
+      "ReplTest.test_interrupt_without_pthread_kill_cancels_awaited_cell",
+      "ReplTest.test_stdout_buffer_write_works_and_surfaces_as_null",
+      "ReplTest.test_stdout_buffer_write_rejects_int",
+      "ReplTest.test_asyncio_task_output_keeps_spawning_cell_id",
+      "ReplTest.test_interrupted_await_bash_leaves_no_side_effects",
+      "ReplTest.test_interrupt_sync_blocking",
+      "ReplTest.test_interrupt_survives_cell_rebinding_sigint",
+      "ReplTest.test_interrupt_await_suspended",
+      "ReplTest.test_interrupt_sync_blocked_in_selectors",
+      "ReplTest.test_interrupt_await_with_loop_hogging_background_task",
+      "ReplTest.test_interrupt_written_back_to_back_with_execute",
+      "ReplTest.test_stale_target_from_finished_interrupt_ignores_later_sigint_on_reused_id",
+      "ReplTest.test_interrupt_during_slow_repr_cancels_finishing_request",
+      "ReplTest.test_traceback_clean_with_source_line",
+      "ReplTest.test_syntax_error",
+      "ReplTest.test_snapshot_restore_roundtrip",
+      "ReplTest.test_stdin_eof_flushes_final_snapshot",
+      "ReplTest.test_stdin_eof_without_prior_snapshot_keeps_payload",
+      "ReplTest.test_restore_skips_ipython_injected_names",
+      "ReplTest.test_snapshot_prune_oversized",
+      "ReplTest.test_emit_display",
+      "ReplTest.test_emit_nan_payload_errors_in_cell_and_keeps_framing",
+      "ReplTest.test_bash_integration",
+      "ReplTest.test_async_bash_completion_notifies_only_after_an_unawaited_creating_cell",
+      "ReplTest.test_result_read_after_notice_requests_one_withdrawal",
+      "ReplTest.test_detached_read_between_turns_keeps_bash_completion",
+      "ReplTest.test_result_read_in_creating_cell_suppresses_bash_completion",
+      "ReplTest.test_wrapper_awaits_in_creating_cell_suppress_bash_completion",
+      "ReplTest.test_as_completed_outside_creating_cell_keeps_one_bash_completion",
+      "ReplTest.test_background_task_await_does_not_suppress_bash_completion",
+      "ReplTest.test_bash_activity_and_notice_wait_for_group_reap",
+      "ReplTest.test_cancelled_released_bash_await_keeps_completion_notice",
+      "ReplTest.test_interrupt_during_bash_notifier_construction_rolls_back_activity",
+      "ReplTest.test_rejected_bash_completion_reports_safe_stderr_and_releases_activity",
+      "ReplTest.test_reused_request_id_does_not_capture_old_cell_bash_completion",
+      "ReplTest.test_protocol_framing_under_noise",
+      "ReplTest.test_malformed_request_line",
+      "ReplTest.test_list_names",
+      "ReplTest.test_mcp_status_without_servers",
+      "ReplTest.test_mcp_status_requires_a_server_list",
+      "ReplTest.test_list_names_skips_non_string_keys",
+      "ReplTest.test_host_request_round_trip",
+      "ReplTest.test_typed_host_request_unwraps_exact_handler_result",
+      "ReplTest.test_typed_host_request_raises_host_error",
+      "ReplTest.test_typed_host_request_rejects_unexpected_envelope_status",
+      "ReplTest.test_host_reply_for_unknown_id_dropped",
+      "ReplTest.test_host_request_cancelled_cell_drops_pending_future",
+      "ReplTest.test_display_from_detached_task_keeps_cell_id",
+      "ReplTest.test_shutdown_clean_exit",
+      "ReplTest.test_shutdown_after_mcp_import_exits_cleanly",
+      "ReplTest.test_owner_death_kills_orphan_kernel",
+      "ReplTest.test_stdin_eof_with_pending_host_request_exits",
+      "ReplTest.test_shutdown_with_pending_host_request_exits",
+      "ReplTest.test_interrupt_with_non_string_id_is_protocol_error",
+      "ReplTest.test_snapshot_rejects_non_boolean_and_non_integer_options",
+      "ReplTest.test_snapshot_rejects_identical_path_and_manifest_path",
+      "ReplTest.test_exception_with_broken_str_reported_safely",
+      "ReplTest.test_snapshot_manifest_write_failure_fails_without_pruning",
+      "ReplTest.test_closed_stdio_cell_still_completes_and_serves_next",
+      "ReplTest.test_compile_crash_reports_error_and_serves_next",
+      "ReplTest.test_rebound_stdout_without_flush_still_completes",
+      "ReplTest.test_closed_fds_reclaimed_by_files_still_completes",
+      "ReplTest.test_restore_missing_snapshot_is_ok_with_reason",
+      "FinishRequestTest.test_parked_any_survives_while_another_request_is_inflight",
+      "FinishRequestTest.test_compile_error_consumes_parked_untargeted_interrupt",
+      "FinishRequestTest.test_post_run_error_leaves_parked_interrupt_for_next_request",
+      "FinishRequestTest.test_sigint_in_post_run_guarded_window_reports_snapshot_ok",
+      "FinishRequestTest.test_protocol_interrupt_during_restore_commit_is_consumed_and_next_request_runs",
+      "FinishRequestTest.test_protocol_interrupt_after_restore_returned_before_task_done_reports_ok",
+      "FinishRequestTest.test_nonprotocol_keyboardinterrupt_after_committed_restore_is_not_recovered",
+      "FinishRequestTest.test_protocol_interrupt_after_destructive_snapshot_returned_reports_ok",
+      "FinishRequestTest.test_untargeted_interrupt_in_done_task_handoff_is_not_parked",
+      "SnapshotPruneShieldTest.test_sigint_mid_prune_is_consumed_after_all_deletions_ran",
+      "SnapshotPruneShieldTest.test_sigint_after_manifest_commit_before_deletions_is_consumed",
+      "RestoreApplyShieldTest.test_sigint_during_staging_leaves_namespace_unchanged",
+      "RestoreApplyShieldTest.test_sigint_mid_apply_is_consumed_and_all_names_applied",
+      "RestoreApplyShieldTest.test_sigint_after_last_apply_is_consumed",
+      "RestoreApplyShieldTest.test_sigint_at_handler_restoration_publishes_committed_result",
+      "RestoreApplyShieldTest.test_sigint_at_handler_restoration_with_non_default_prior_handler",
+      "RestoreApplyShieldTest.test_handler_restored_and_no_interrupt_bleed",
+      "SnapshotTempCleanupTest.test_keyboard_interrupt_during_payload_write_removes_temp_file",
+      "SnapshotTempCleanupTest.test_name_deleted_by_background_thread_mid_snapshot_is_skipped",
+      "SnapshotPairConsistencyTest.test_complete_payload_respects_aggregate_size_cap",
+      "SnapshotPairConsistencyTest.test_near_cap_payload_skips_tail_instead_of_failing_snapshot",
+      "SnapshotPairConsistencyTest.test_zero_size_cap_writes_no_empty_payload_overhead",
+      "SnapshotPairConsistencyTest.test_manifest_write_failure_preserves_prior_pair",
+      "SnapshotPairConsistencyTest.test_payload_replace_failure_preserves_prior_pair",
+      "SnapshotPairConsistencyTest.test_payload_write_failure_returns_error_dict_and_cleans_temp",
+      "SnapshotPairConsistencyTest.test_keyboard_interrupt_between_stages_cleans_temps",
+      "SnapshotPairConsistencyTest.test_sigint_after_payload_replace_is_parked_and_consumed",
+      "SnapshotPairConsistencyTest.test_signal_install_failure_propagates_and_cleans_temps",
+      "SnapshotPairConsistencyTest.test_fdopen_failure_closes_raw_fd_and_removes_temp",
+      "SnapshotPairConsistencyTest.test_manifest_replace_failure_leaves_new_payload_old_manifest",
+      "SnapshotPairConsistencyTest.test_sigint_during_final_temp_cleanup_is_parked_and_consumed",
+      "SnapshotPairConsistencyTest.test_cleanup_failure_still_restores_sigint_handler",
+      "SnapshotPairConsistencyTest.test_aliased_temp_style_names_never_clobber_the_pair",
+      "OwnerWatchdogTest.test_owner_watchdog_exits_busy_runtime",
+      "OwnerWatchdogTest.test_resolve_owner_pid_falls_back_to_ppid",
+      "OwnerWatchdogTest.test_owner_watchdog_windows_waits_on_process_handle"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "prime-agent-runtime/test",
+      "-p",
+      "test_repl.py",
+      "-v"
+    ]
+  },
+  "prime-agent-runtime/test/test_subagent_registry.py": {
+    "path": "prime-agent-runtime/test/test_subagent_registry.py",
+    "names": [
+      "RlmSubagentRegistryTest.test_lists_parent_scoped_subagents_from_host",
+      "RlmSubagentRegistryTest.test_lists_failed_subagents_from_host",
+      "RlmSubagentRegistryTest.test_forwards_orchestrator_chosen_name_and_model_to_host",
+      "RlmSubagentRegistryTest.test_requires_an_explicit_child_name",
+      "RlmSubagentRegistryTest.test_rejects_calling_rlm_directly_with_spawn_guidance",
+      "RlmSubagentRegistryTest.test_finds_authenticated_models_through_host",
+      "RlmSubagentRegistryTest.test_rejects_invalid_model_search_input_and_response",
+      "RlmSubagentRegistryTest.test_deletes_subagent_by_name_through_host",
+      "RlmSubagentRegistryTest.test_deletes_subagent_object_by_child_id",
+      "RlmSubagentRegistryTest.test_deletes_subagent_by_spawn_handle",
+      "RlmSubagentRegistryTest.test_rejects_invalid_delete_response_and_target",
+      "RlmSubagentRegistryTest.test_rejects_invalid_registry_payload",
+      "RlmSubagentRegistryTest.test_requires_a_default_session_name",
+      "RlmProgressNoteTest.test_progress_note_round_trips_an_accepted_note",
+      "RlmProgressNoteTest.test_progress_note_returns_the_throttle_hint",
+      "RlmProgressNoteTest.test_progress_note_validates_the_message",
+      "RlmProgressNoteTest.test_progress_note_measures_utf16_length_at_the_boundary",
+      "RlmProgressNoteTest.test_progress_note_rejects_invalid_payloads",
+      "RlmSubagentExtrasTest.test_lists_live_state_extras_from_host",
+      "RlmSubagentExtrasTest.test_accepts_entries_missing_optional_extras",
+      "RlmSubagentExtrasTest.test_rejects_invalid_extras",
+      "RlmCollectTest.test_collect_all_children_returns_typed_results",
+      "RlmCollectTest.test_collect_normalizes_spawn_handles_and_names",
+      "RlmCollectTest.test_collect_accepts_single_spawn_handle_and_subagent_row",
+      "RlmCollectTest.test_collect_validates_arguments",
+      "RlmCollectTest.test_collect_rejects_invalid_payloads"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "prime-agent-runtime/test",
+      "-p",
+      "test_subagent_registry.py",
+      "-v"
+    ]
+  },
+  "prime-agent-runtime/test/test_winjob.py": {
+    "path": "prime-agent-runtime/test/test_winjob.py",
+    "names": [
+      "WinJobTest.test_create_job_sets_kill_on_close",
+      "WinJobTest.test_create_job_failure_paths",
+      "WinJobTest.test_spawn_in_job_atomic_contract",
+      "WinJobTest.test_spawn_in_job_cleanup_on_failures",
+      "WinJobTest.test_spawn_in_job_sorts_environment_block",
+      "WinJobTest.test_spawn_in_job_open_reader_failure_closes_process_handles",
+      "WinJobTest.test_open_reader_osfhandle_failure_closes_handle",
+      "WinJobTest.test_open_reader_fdopen_failure_closes_fd_not_handle",
+      "WinJobTest.test_win64_abi_struct_layout",
+      "WinJobTest.test_job_process_resume",
+      "WinJobTest.test_job_process_poll_wait_kill",
+      "WinJobTest.test_job_process_poll_wait_failed_raises",
+      "WinJobTest.test_job_process_exit_code_failure_raises_and_allows_retry",
+      "WinJobTest.test_job_process_wait_failed_returns_concurrently_cached_code",
+      "WinJobTest.test_job_process_close_deferred_while_wait_in_flight",
+      "WinJobTest.test_job_process_close_during_wait_caches_exit_before_deferred_close",
+      "WinJobTest.test_job_process_wait_invalid_timeout_does_not_leak_waiter",
+      "WinJobTest.test_job_process_wait_retains_handle_until_close",
+      "WinJobTest.test_job_process_close_before_exit_cached_is_safe",
+      "WinJobTest.test_is_empty_maps_active_processes",
+      "WinJobTest.test_terminate_and_close",
+      "WinJobPosixDegradationTest.test_every_function_degrades_without_kernel32"
+    ],
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "prime-agent-runtime/test",
+      "-p",
+      "test_winjob.py",
+      "-v"
+    ]
+  }
+}
