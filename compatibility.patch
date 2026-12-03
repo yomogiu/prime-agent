@@ -1,0 +1,7 @@
+--- a/scripts/release/fold_changelog.py
++++ b/scripts/release/fold_changelog.py
+@@ -63,3 +63,3 @@
+ Release notes for Prime Agent. Historical TypeScript release notes are
+-recorded in the [TypeScript changelog](https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.9.8/packages/coding-agent/CHANGELOG.md).
++in `packages/*/CHANGELOG.md` are available at the v0.9.8 tag, including the [TypeScript changelog](https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.9.8/packages/coding-agent/CHANGELOG.md).
+ """

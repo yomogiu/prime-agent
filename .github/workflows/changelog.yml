@@ -1,0 +1,68 @@
+name: Replay the missing changelog-header check
+on:
+  push:
+    branches: [codex/seven-pr-selection-replay]
+    paths: ['.github/workflows/changelog.yml', 'compatibility.patch']
+permissions:
+  contents: read
+jobs:
+  changelog:
+    name: ${{ matrix.phase }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - phase: Parent of PR 3441
+            sha: c174739ad3b0e020a181596da36f30533ccd74cd
+            expected: pass
+          - phase: Merged PR 3441
+            sha: 846656dc63c0f1218ca815ef03e71f57fd822838
+            expected: fail
+          - phase: Upstream main
+            sha: 21bc7c01e43dda292776e8ed445d1a59d727d3bc
+            expected: fail
+          - phase: Fork-only compatibility repair on PR 3441
+            sha: 846656dc63c0f1218ca815ef03e71f57fd822838
+            patch: true
+            expected: pass
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          path: source
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Apply the experimental compatibility repair
+        if: matrix.patch == true
+        working-directory: source
+        run: git apply ../compatibility.patch
+      - name: Run the historical assertion twice and check its exact result
+        working-directory: source
+        env:
+          REVISION: ${{ matrix.sha }}
+          EXPECTED: ${{ matrix.expected }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          test "$(git hash-object scripts/release/test_fold_changelog.py)" = d423e3a8a9c37c78ef93315eed58d6e8d026ef31
+          python3 --version
+          for trial in 1 2; do
+            status=0
+            python3 scripts/release/test_fold_changelog.py TheFoldContracts.test_the_first_fold_seeds_the_changelog_header -v > "$RUNNER_TEMP/result" 2>&1 || status=$?
+            cat "$RUNNER_TEMP/result"
+            grep -Fq "Ran 1 test" "$RUNNER_TEMP/result"
+            if [[ "$status" == 0 ]] && grep -Fxq OK "$RUNNER_TEMP/result"; then
+              result=pass
+            elif [[ "$status" == 1 ]] && grep -Fq "AssertionError: 'packages/*/CHANGELOG.md' not found" "$RUNNER_TEMP/result" && grep -Fq 'v0.9.8/packages/coding-agent/CHANGELOG.md' "$RUNNER_TEMP/result"; then
+              result=fail
+            else
+              exit 1
+            fi
+            echo "Trial $trial: $result ($REVISION)" >> "$GITHUB_STEP_SUMMARY"
+            [[ "$result" == "$EXPECTED" ]]
+          done
