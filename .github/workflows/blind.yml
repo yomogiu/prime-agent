@@ -1,0 +1,53 @@
+name: Blind CI selection replay
+on:
+  push:
+    branches: [codex/blind-ci-2660-3441]
+    paths:
+      - .github/workflows/blind.yml
+      - methods/replay.py
+      - methods/plan.py
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: plan
+        run: echo "matrix=$(python3 methods/plan.py)" >> "$GITHUB_OUTPUT"
+  replay:
+    name: ${{ matrix.case }} / ${{ matrix.arm }} / ${{ matrix.trial }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: experiment
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+          path: source
+      - name: Measure the selected targets
+        env:
+          CASE_KEY: ${{ matrix.case }}
+          ARM: ${{ matrix.arm }}
+          TRIAL: ${{ matrix.trial }}
+        run: python3 experiment/methods/replay.py "$CASE_KEY" "$ARM" "$TRIAL" source evidence
+      - name: Archive timing, test names and full command logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: evidence-${{ matrix.case }}-${{ matrix.arm }}-${{ matrix.trial }}
+          path: evidence
+          if-no-files-found: error
