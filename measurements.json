@@ -1,0 +1,968 @@
+[
+  {
+    "case": "A",
+    "arm": "model",
+    "trial": 1,
+    "head": "1aa1886c8d612ad89a9e68810bb5269f02b582c5",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 0.214
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 0.971
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-daemon#test:rlm_roster_walk_e2e",
+        "executed": 2,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--test",
+          "rlm_roster_walk_e2e"
+        ],
+        "exit": 0,
+        "seconds": 35.453
+      },
+      {
+        "target": "pa-daemon#lib:pa_daemon",
+        "executed": 591,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--lib"
+        ],
+        "exit": 0,
+        "seconds": 45.606
+      },
+      {
+        "target": "pa-daemon#test:protocol_breadth_b6_b9",
+        "executed": 7,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--test",
+          "protocol_breadth_b6_b9"
+        ],
+        "exit": 0,
+        "seconds": 4.974
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47120506850/job/144302935548",
+    "conclusion": "success",
+    "job_seconds": 171.0
+  },
+  {
+    "case": "A",
+    "arm": "model",
+    "trial": 2,
+    "head": "1aa1886c8d612ad89a9e68810bb5269f02b582c5",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 0.114
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 0.769
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-daemon#test:rlm_roster_walk_e2e",
+        "executed": 2,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--test",
+          "rlm_roster_walk_e2e"
+        ],
+        "exit": 0,
+        "seconds": 31.837
+      },
+      {
+        "target": "pa-daemon#lib:pa_daemon",
+        "executed": 591,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--lib"
+        ],
+        "exit": 0,
+        "seconds": 40.681
+      },
+      {
+        "target": "pa-daemon#test:protocol_breadth_b6_b9",
+        "executed": 7,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--test",
+          "protocol_breadth_b6_b9"
+        ],
+        "exit": 0,
+        "seconds": 4.375
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47120506850/job/144302936176",
+    "conclusion": "success",
+    "job_seconds": 165.0
+  },
+  {
+    "case": "A",
+    "arm": "path",
+    "trial": 1,
+    "head": "1aa1886c8d612ad89a9e68810bb5269f02b582c5",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 0.214
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 0.872
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-daemon#lib:pa_daemon",
+        "executed": 591,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--lib"
+        ],
+        "exit": 0,
+        "seconds": 68.735
+      },
+      {
+        "target": "pa-daemon#test:protocol_breadth_b6_b9",
+        "executed": 7,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--test",
+          "protocol_breadth_b6_b9"
+        ],
+        "exit": 0,
+        "seconds": 16.662
+      },
+      {
+        "target": "pa-daemon#test:rlm_roster_walk_e2e",
+        "executed": 2,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--test",
+          "rlm_roster_walk_e2e"
+        ],
+        "exit": 0,
+        "seconds": 1.218
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47120506850/job/144302936045",
+    "conclusion": "success",
+    "job_seconds": 170.0
+  },
+  {
+    "case": "A",
+    "arm": "path",
+    "trial": 2,
+    "head": "1aa1886c8d612ad89a9e68810bb5269f02b582c5",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 0.114
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 0.868
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-daemon#lib:pa_daemon",
+        "executed": 591,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--lib"
+        ],
+        "exit": 0,
+        "seconds": 73.173
+      },
+      {
+        "target": "pa-daemon#test:protocol_breadth_b6_b9",
+        "executed": 7,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--test",
+          "protocol_breadth_b6_b9"
+        ],
+        "exit": 0,
+        "seconds": 17.309
+      },
+      {
+        "target": "pa-daemon#test:rlm_roster_walk_e2e",
+        "executed": 2,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-daemon",
+          "--test",
+          "rlm_roster_walk_e2e"
+        ],
+        "exit": 0,
+        "seconds": 1.167
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47120506850/job/144302935893",
+    "conclusion": "success",
+    "job_seconds": 188.0
+  },
+  {
+    "case": "B",
+    "arm": "model",
+    "trial": 1,
+    "head": "aa330c1f4572d866d88db9a9a6c34dd785222773",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 7.43
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 62.678
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-cli#test:release_workflow",
+        "executed": 11,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "release_workflow"
+        ],
+        "exit": 0,
+        "seconds": 30.476
+      },
+      {
+        "target": "pa-cli#test:installer_platform_map",
+        "executed": 19,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "installer_platform_map"
+        ],
+        "exit": 0,
+        "seconds": 0.314
+      },
+      {
+        "target": "scripts/release/test_fold_changelog.py",
+        "executed": 15,
+        "failed": [
+          "test_the_first_fold_seeds_the_changelog_header (test_fold_changelog.TheFoldContracts.test_the_first_fold_seeds_the_changelog_header)"
+        ],
+        "outcome": "test failure",
+        "cmd": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/release",
+          "-p",
+          "test_fold_changelog.py",
+          "-v"
+        ],
+        "exit": 1,
+        "seconds": 0.815,
+        "known_assertion_observed": true
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47119824726/job/144300639809",
+    "conclusion": "success",
+    "job_seconds": 111.0
+  },
+  {
+    "case": "B",
+    "arm": "model",
+    "trial": 2,
+    "head": "aa330c1f4572d866d88db9a9a6c34dd785222773",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 6.775
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 55.508
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-cli#test:release_workflow",
+        "executed": 11,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "release_workflow"
+        ],
+        "exit": 0,
+        "seconds": 25.999
+      },
+      {
+        "target": "pa-cli#test:installer_platform_map",
+        "executed": 19,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "installer_platform_map"
+        ],
+        "exit": 0,
+        "seconds": 0.314
+      },
+      {
+        "target": "scripts/release/test_fold_changelog.py",
+        "executed": 15,
+        "failed": [
+          "test_the_first_fold_seeds_the_changelog_header (test_fold_changelog.TheFoldContracts.test_the_first_fold_seeds_the_changelog_header)"
+        ],
+        "outcome": "test failure",
+        "cmd": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/release",
+          "-p",
+          "test_fold_changelog.py",
+          "-v"
+        ],
+        "exit": 1,
+        "seconds": 0.715,
+        "known_assertion_observed": true
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47119824726/job/144300639753",
+    "conclusion": "success",
+    "job_seconds": 98.0
+  },
+  {
+    "case": "B",
+    "arm": "path",
+    "trial": 1,
+    "head": "aa330c1f4572d866d88db9a9a6c34dd785222773",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 7.081
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 65.014
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-cli#test:release_workflow",
+        "executed": 11,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "release_workflow"
+        ],
+        "exit": 0,
+        "seconds": 30.276
+      },
+      {
+        "target": "scripts/release/test_fold_changelog.py",
+        "executed": 15,
+        "failed": [
+          "test_the_first_fold_seeds_the_changelog_header (test_fold_changelog.TheFoldContracts.test_the_first_fold_seeds_the_changelog_header)"
+        ],
+        "outcome": "test failure",
+        "cmd": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/release",
+          "-p",
+          "test_fold_changelog.py",
+          "-v"
+        ],
+        "exit": 1,
+        "seconds": 0.966,
+        "known_assertion_observed": true
+      },
+      {
+        "target": "pa-cli#test:kitty_release_handoff_e2e",
+        "executed": 2,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "kitty_release_handoff_e2e"
+        ],
+        "exit": 0,
+        "seconds": 3.371
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47119824726/job/144300639850",
+    "conclusion": "success",
+    "job_seconds": 116.0
+  },
+  {
+    "case": "B",
+    "arm": "path",
+    "trial": 2,
+    "head": "aa330c1f4572d866d88db9a9a6c34dd785222773",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 7.931
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 90.526
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-cli#test:release_workflow",
+        "executed": 11,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "release_workflow"
+        ],
+        "exit": 0,
+        "seconds": 44.465
+      },
+      {
+        "target": "scripts/release/test_fold_changelog.py",
+        "executed": 15,
+        "failed": [
+          "test_the_first_fold_seeds_the_changelog_header (test_fold_changelog.TheFoldContracts.test_the_first_fold_seeds_the_changelog_header)"
+        ],
+        "outcome": "test failure",
+        "cmd": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/release",
+          "-p",
+          "test_fold_changelog.py",
+          "-v"
+        ],
+        "exit": 1,
+        "seconds": 1.066,
+        "known_assertion_observed": true
+      },
+      {
+        "target": "pa-cli#test:kitty_release_handoff_e2e",
+        "executed": 2,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "kitty_release_handoff_e2e"
+        ],
+        "exit": 0,
+        "seconds": 3.572
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47119824726/job/144300639725",
+    "conclusion": "success",
+    "job_seconds": 158.0
+  },
+  {
+    "case": "B",
+    "arm": "union",
+    "trial": 1,
+    "head": "aa330c1f4572d866d88db9a9a6c34dd785222773",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 8.021
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 61.714
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-cli#test:release_workflow",
+        "executed": 11,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "release_workflow"
+        ],
+        "exit": 0,
+        "seconds": 31.776
+      },
+      {
+        "target": "scripts/release/test_fold_changelog.py",
+        "executed": 15,
+        "failed": [
+          "test_the_first_fold_seeds_the_changelog_header (test_fold_changelog.TheFoldContracts.test_the_first_fold_seeds_the_changelog_header)"
+        ],
+        "outcome": "test failure",
+        "cmd": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/release",
+          "-p",
+          "test_fold_changelog.py",
+          "-v"
+        ],
+        "exit": 1,
+        "seconds": 0.765,
+        "known_assertion_observed": true
+      },
+      {
+        "target": "pa-cli#test:kitty_release_handoff_e2e",
+        "executed": 2,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "kitty_release_handoff_e2e"
+        ],
+        "exit": 0,
+        "seconds": 3.372
+      },
+      {
+        "target": "pa-cli#test:installer_platform_map",
+        "executed": 19,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "installer_platform_map"
+        ],
+        "exit": 0,
+        "seconds": 0.314
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47119824726/job/144300639991",
+    "conclusion": "success",
+    "job_seconds": 116.0
+  },
+  {
+    "case": "B",
+    "arm": "union",
+    "trial": 2,
+    "head": "aa330c1f4572d866d88db9a9a6c34dd785222773",
+    "setup": [
+      {
+        "cmd": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.98.1",
+          "--profile",
+          "minimal"
+        ],
+        "exit": 0,
+        "seconds": 7.733
+      },
+      {
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "build",
+          "--locked",
+          "--workspace",
+          "--bins"
+        ],
+        "exit": 0,
+        "seconds": 75.647
+      }
+    ],
+    "runs": [
+      {
+        "target": "pa-cli#test:release_workflow",
+        "executed": 11,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "release_workflow"
+        ],
+        "exit": 0,
+        "seconds": 40.402
+      },
+      {
+        "target": "scripts/release/test_fold_changelog.py",
+        "executed": 15,
+        "failed": [
+          "test_the_first_fold_seeds_the_changelog_header (test_fold_changelog.TheFoldContracts.test_the_first_fold_seeds_the_changelog_header)"
+        ],
+        "outcome": "test failure",
+        "cmd": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/release",
+          "-p",
+          "test_fold_changelog.py",
+          "-v"
+        ],
+        "exit": 1,
+        "seconds": 1.016,
+        "known_assertion_observed": true
+      },
+      {
+        "target": "pa-cli#test:kitty_release_handoff_e2e",
+        "executed": 2,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "kitty_release_handoff_e2e"
+        ],
+        "exit": 0,
+        "seconds": 3.524
+      },
+      {
+        "target": "pa-cli#test:installer_platform_map",
+        "executed": 19,
+        "failed": [],
+        "outcome": "pass",
+        "cmd": [
+          "cargo",
+          "+1.98.1",
+          "test",
+          "--locked",
+          "-p",
+          "pa-cli",
+          "--test",
+          "installer_platform_map"
+        ],
+        "exit": 0,
+        "seconds": 0.466
+      }
+    ],
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47119824726/job/144300639846",
+    "conclusion": "success",
+    "job_seconds": 139.0
+  }
+]
