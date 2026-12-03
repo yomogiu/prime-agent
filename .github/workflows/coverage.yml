@@ -1,0 +1,44 @@
+name: Trace changed lines through omitted tests
+on:
+  push:
+    branches: [codex/canceled-crate-replays]
+    paths: ['.github/workflows/coverage.yml', 'coverage.py']
+permissions:
+  contents: read
+jobs:
+  coverage:
+    name: Trace ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ["3677 3685", "3751 3750 3767 3759", "3757 3758 3760", "3752 3754 3761 3785", "3990 3995 3999", "3996 4001"]
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_TEST_DEBUG: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_TERM_COLOR: never
+      RUSTFLAGS: "-C instrument-coverage"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          path: source
+          ref: 21bc7c01e43dda292776e8ed445d1a59d727d3bc
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the upstream compiler and matching LLVM tools
+        run: rustup toolchain install 1.98.1 --profile minimal --component llvm-tools-preview
+      - name: Trace the original test binaries across each patch
+        env:
+          REVISIONS: ${{ matrix.group }}
+        run: python3 coverage.py $REVISIONS
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: coverage-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/coverage-*.json
