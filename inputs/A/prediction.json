@@ -1,0 +1,39 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning": "high",
+  "cli_version": "codex-cli 0.171.0",
+  "input_sha256": "4e502e5c9e00404b73be7dfb5aaf80f91f20262a2ed3c8f6d81bdf03bf67d374",
+  "wall_seconds": 17.274,
+  "usage": {
+    "input_tokens": 62193,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 500,
+    "reasoning_output_tokens": 331
+  },
+  "event_types": [
+    "thread.started",
+    "item.completed",
+    "turn.started",
+    "item.completed",
+    "turn.completed"
+  ],
+  "item_types": [
+    "error",
+    "agent_message"
+  ],
+  "choices": [
+    {
+      "id": "pa-daemon#test:rlm_roster_walk_e2e",
+      "reason": "Checks that stopping a child preserves its inactive roster row and message count in both live updates and a fresh subscription."
+    },
+    {
+      "id": "pa-daemon#lib:pa_daemon",
+      "reason": "Covers ledger liveness, boot and registration seeding, and whether background hydration can overwrite a newer worker row."
+    },
+    {
+      "id": "pa-daemon#test:protocol_breadth_b6_b9",
+      "reason": "Exercises explicit client-owned creation, promotion, completion, and owner-mismatch errors after the ownership assignment change."
+    }
+  ]
+}

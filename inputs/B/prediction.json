@@ -1,0 +1,39 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning": "high",
+  "cli_version": "codex-cli 0.171.0",
+  "input_sha256": "dba9e8d36756ca44fae58c58fff3f8107588ae045b270e3987b1c0301d45dc4a",
+  "wall_seconds": 14.79,
+  "usage": {
+    "input_tokens": 46301,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 491,
+    "reasoning_output_tokens": 337
+  },
+  "event_types": [
+    "thread.started",
+    "item.completed",
+    "turn.started",
+    "item.completed",
+    "turn.completed"
+  ],
+  "item_types": [
+    "error",
+    "agent_message"
+  ],
+  "choices": [
+    {
+      "id": "pa-cli#test:release_workflow",
+      "reason": "Checks that stable releases publish both production installers and beta releases publish only their own installer pair."
+    },
+    {
+      "id": "pa-cli#test:installer_platform_map",
+      "reason": "Checks the Windows PowerShell installer contract and its test harnesses, both touched by the channel-selection change."
+    },
+    {
+      "id": "scripts/release/test_fold_changelog.py",
+      "reason": "Exercises the changelog generator whose seed header now links to the TypeScript history at the v0.9.8 tag."
+    }
+  ]
+}
