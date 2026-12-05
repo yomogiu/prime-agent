@@ -1,91 +1,45 @@
-name: Replay the complete 139-fix cohort
+name: Verify the macOS session-lease and daemon-revival witnesses
 on:
   workflow_dispatch:
-    inputs:
-      prs:
-        description: 'Comma-separated fix PRs, or leave empty to replay all 139'
-        type: string
-        required: false
-      repeat:
-        description: 'Repeat the timing-sensitive tests in fixes 4074 and 4231'
-        type: boolean
-        default: false
 permissions:
   contents: read
 jobs:
-  enumerate:
-    runs-on: ubuntu-24.04
-    outputs:
-      matrix: ${{ steps.cases.outputs.matrix }}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - id: cases
-        env:
-          SELECTED_PRS: ${{ inputs.prs }}
-          REPEAT: ${{ inputs.repeat }}
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import os,pathlib,json
-          rows=[json.loads(p.read_text()) for p in sorted(pathlib.Path('cases').glob('*.json'))]
-          assert len(rows)==len(set(r['pr'] for r in rows))==139
-          requested={int(n.strip()) for n in os.getenv('SELECTED_PRS','').split(',') if n.strip()}
-          if os.getenv('REPEAT')=='true':
-            requested=requested or {4074,4231}
-            assert requested <= {4074,4231}
-          assert requested <= {r['pr'] for r in rows}
-          if requested: rows=[r for r in rows if r['pr'] in requested]
-          print('matrix='+json.dumps({'include':[{'pr':r['pr'],'fix':r['fix'],'os':r['platform']} for r in rows]},separators=(',',':')))
-          PY
-  replay:
-    name: Fix ${{ matrix.pr }}
-    needs: enumerate
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 240
+  witness:
+    name: macOS ${{ matrix.phase }}
+    runs-on: macos-15
+    timeout-minutes: 40
     strategy:
-      max-parallel: 20
       fail-fast: false
-      matrix: ${{ fromJson(needs.enumerate.outputs.matrix) }}
+      matrix:
+        include:
+          - { phase: parent, sha: 5d5d5f211d34af0bf1423197dd687d63cf46b116 }
+          - { phase: submitted, sha: 8148ba8cbaccae5bc3b19722bd9930c17b615a4f }
+          - { phase: integrated, sha: fc013684ebb68daaef36df6e09b4457ec57b537f }
+          - { phase: port, sha: 39bc99a91d102c46474c090fdc7ae7cd5037ffcf }
+          - { phase: repair-parent, sha: aa13637d7d684a241d9c4e46d7c533661a0d74dd }
+          - { phase: fix, sha: 12a5081aca4248e8651f9f24ee4b01c249de6492 }
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          path: experiment
-          persist-credentials: false
+        with: { path: experiment, persist-credentials: false }
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: PrimeIntellect-ai/prime-agent
-          ref: ${{ matrix.fix }}
-          fetch-depth: 2
           path: source
+          ref: ${{ matrix.sha }}
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.11'
-      - name: Install the pinned Rust toolchain and uv
-        shell: bash
+        with: { python-version: '3.11' }
+      - name: Install replay toolchain
         run: |
           rustup toolchain install 1.98.1 --profile minimal
           echo RUSTUP_TOOLCHAIN=1.98.1 >> "$GITHUB_ENV"
-          python -m venv "$RUNNER_TEMP/replay-uv"
-          if [[ "$RUNNER_OS" == Windows ]]; then
-            "$RUNNER_TEMP/replay-uv/Scripts/python.exe" -m pip install --quiet uv==0.8.22
-            echo "$RUNNER_TEMP/replay-uv/Scripts" >> "$GITHUB_PATH"
-          else
-            "$RUNNER_TEMP/replay-uv/bin/python" -m pip install --quiet uv==0.8.22
-            echo "$RUNNER_TEMP/replay-uv/bin" >> "$GITHUB_PATH"
-          fi
-      - name: Replay the repair and eligible introducing revisions
-        if: ${{ !inputs.repeat }}
-        run: python experiment/replay.py ${{ matrix.pr }}
-      - name: Repeat historical race tests
-        if: ${{ inputs.repeat }}
-        run: python experiment/repeat.py ${{ matrix.pr }}
-      - name: Retain outcomes and command logs
+          python -m pip install --quiet uv==0.8.22
+      - name: Verify the named tests on the pinned revision
+        run: python experiment/mac_witness.py "${{ matrix.phase }}" "${{ matrix.sha }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ${{ inputs.repeat && 'repeat' || 'fix' }}-${{ matrix.pr }}
+          name: mac-${{ matrix.phase }}
           path: evidence
           retention-days: 14
-          if-no-files-found: warn
+
