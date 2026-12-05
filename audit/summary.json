@@ -1,0 +1,64 @@
+{
+  "prs": 139,
+  "all_run_ids": 515,
+  "main_run_ids": 253,
+  "counts": {
+    "parent_observed": 73,
+    "fix_observed": 78,
+    "either_observed": 94,
+    "each_observed": 57,
+    "both_pass_prs": 57,
+    "both_pass_instances": 1761,
+    "prs_with_new_tests": 101,
+    "prs_with_origin_lead": 123,
+    "prs_with_named_candidates": 124
+  },
+  "main_conclusions": {
+    "intro": {
+      "success": 88,
+      "cancelled": 16,
+      "missing": 11,
+      "failure": 8
+    },
+    "intro_parent": {
+      "success": 93,
+      "cancelled": 22,
+      "missing": 4,
+      "failure": 4
+    },
+    "parent": {
+      "success": 50,
+      "failure": 15,
+      "cancelled": 73,
+      "missing": 1
+    },
+    "fix": {
+      "cancelled": 68,
+      "success": 56,
+      "failure": 13,
+      "missing": 2
+    }
+  },
+  "possible_signals": [],
+  "local_pr_count": 45,
+  "local_primary_command_statuses": {
+    "scripts_and_syntax_exit_0": 98,
+    "runtime_exit_0": 22,
+    "scripts_and_syntax_exit_1": 14,
+    "locks_exit_0": 8
+  },
+  "local_tests": {
+    "scripts_unittest_executions": 1202,
+    "runtime_named_outcomes": 583
+  },
+  "unfiltered_rust_fail_then_pass": 6,
+  "same_tree_pr_runs": 103,
+  "selections": {
+    "with_named_rust_selections": 276,
+    "with_wave_output": 255,
+    "with_python_failures": 0,
+    "requests": 290,
+    "archives_available": 287,
+    "archives_unavailable": 3
+  }
+}

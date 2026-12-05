@@ -461,7 +461,9 @@
    "fix_body": "20a624872b0cbd92c53378679027ac4b88995664ddefadd0d84c18f6e3efa95d"
   }
  ],
- "jobs": [],
+ "jobs": [
+  "workspace-all-targets"
+ ],
  "platform": "ubuntu-24.04",
  "scope": "targeted historical tests"
 }

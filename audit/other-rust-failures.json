@@ -1,0 +1,131 @@
+[
+  {
+    "pr": 3537,
+    "boundary": "repair_parent",
+    "unit": "pa-core:lib",
+    "name": "refinement::tests::concurrent_update_harness_state_writes_all_land",
+    "base": {},
+    "red": {
+      "FAILED": [
+        38322167088
+      ],
+      "ok": [
+        38320214037
+      ]
+    },
+    "green": {
+      "ok": [
+        38336636793
+      ]
+    },
+    "assessment": "The concurrent harness-state assertion passed on the same parent tree in another run. The fix changed Unicode kernel result clipping.",
+    "failure_job": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/38322167088/job/115052606114"
+  },
+  {
+    "pr": 3576,
+    "boundary": "repair_parent",
+    "unit": "pa-daemon:test:registration_refusal_heal_e2e",
+    "name": "an_owned_stop_kills_a_worker_that_missed_the_shutdown",
+    "base": {},
+    "red": {
+      "FAILED": [
+        39321626893
+      ],
+      "ok": [
+        39316692907
+      ]
+    },
+    "green": {
+      "ok": [
+        39321755971
+      ]
+    },
+    "assessment": "The durable shutdown tombstone assertion passed on the same parent tree in another run. The fix changed roster and agent-observe semantics.",
+    "failure_job": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/39321626893/job/118296987334"
+  },
+  {
+    "pr": 4191,
+    "boundary": "repair_parent",
+    "unit": "pa-cli:test:terminal_state_differential_e2e",
+    "name": "program_status_session_close_drops_pending_retry",
+    "base": {},
+    "red": {
+      "FAILED": [
+        45379882037
+      ]
+    },
+    "green": {
+      "ok": [
+        45386816631,
+        45383322049
+      ]
+    },
+    "assessment": "The harness timed out waiting for a terminal keyboard-mode escape sequence. The fix rebuilt the kernel virtual environment. A causal link remains unverified.",
+    "failure_job": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45379882037/job/138396181151"
+  },
+  {
+    "pr": 3233,
+    "boundary": "repair_parent",
+    "unit": "pa-cli:lib",
+    "name": "subscription_login::tests::the_anthropic_login_stores_the_credential_and_reports_the_ts_status",
+    "base": {},
+    "red": {
+      "FAILED": [
+        36809289135
+      ]
+    },
+    "green": {
+      "ok": [
+        36810480754,
+        36809402977
+      ]
+    },
+    "assessment": "The login fixture could not bind its port because the address was in use. The fix changed workflow toolchain, binary and cache configuration.",
+    "failure_job": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/36809289135/job/110201608376"
+  },
+  {
+    "pr": 4074,
+    "boundary": "repair_parent",
+    "unit": "pa-daemon:lib",
+    "name": "agent_engine::tests::streaming::a_busy_delivery_waits_for_the_run_and_drains_the_parked_row",
+    "base": {},
+    "red": {
+      "FAILED": [
+        44647582994
+      ],
+      "ok": [
+        44645101084
+      ]
+    },
+    "green": {
+      "FAILED": [
+        44652652349
+      ],
+      "ok": [
+        44650116290
+      ]
+    },
+    "assessment": "The parked delivery assertion both passed and failed on each repair boundary. Worker answer capture was the repaired behavior.",
+    "failure_job": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/44647582994/job/135994112185"
+  },
+  {
+    "pr": 4327,
+    "boundary": "repair_parent",
+    "unit": "pa-cli:test:print_daemon_peer_e2e",
+    "name": "a_failed_refine_exits_one_with_the_reason",
+    "base": {},
+    "red": {
+      "FAILED": [
+        46504664885
+      ]
+    },
+    "green": {
+      "ok": [
+        46506547693,
+        46504681047
+      ]
+    },
+    "assessment": "A /refine CLI scenario exited 0 where its fixture expected 1. The fix changed an Anthropic model request parameter. A causal link remains unverified.",
+    "failure_job": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/46504664885/job/142151757580"
+  }
+]

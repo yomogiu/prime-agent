@@ -1,0 +1,591 @@
+{
+ "46055754042": {
+  "used": [
+   [
+    4304,
+    "intro"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 140697743229,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/46055754042/job/140697743229",
+    "conclusion": "failure",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "failure"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "skipped"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 140697814763,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/46055754042/job/140697814763",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "46042083042": {
+  "used": [
+   [
+    4304,
+    "intro_parent"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 140652172162,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/46042083042/job/140652172162",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "success"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "success"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 140652252331,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/46042083042/job/140652252331",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "43306922175": {
+  "used": [
+   [
+    4053,
+    "intro_parent"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 131492615940,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/43306922175/job/131492615940",
+    "conclusion": "cancelled",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "skipped"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "skipped"
+     ]
+    ]
+   }
+  ]
+ },
+ "46065009823": {
+  "used": [
+   [
+    4304,
+    "fix"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 140728126982,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/46065009823/job/140728126982",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "success"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "success"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 140728168011,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/46065009823/job/140728168011",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "45651073533": {
+  "used": [
+   [
+    4260,
+    "intro"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 139335705310,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45651073533/job/139335705310",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "success"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "success"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 139335786247,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45651073533/job/139335786247",
+    "conclusion": "failure",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "45997620272": {
+  "used": [
+   [
+    4304,
+    "introducing PR"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 140500961433,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45997620272/job/140500961433",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "success"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "success"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 140501034804,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45997620272/job/140501034804",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "45650062851": {
+  "used": [
+   [
+    4260,
+    "intro_parent"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 139331869010,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45650062851/job/139331869010",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "success"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "success"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 139331950204,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45650062851/job/139331950204",
+    "conclusion": "cancelled",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "cancelled"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "43306956125": {
+  "used": [
+   [
+    4053,
+    "intro"
+   ],
+   [
+    4053,
+    "parent"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 131492948590,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/43306956125/job/131492948590",
+    "conclusion": "failure",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "failure"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "skipped"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 131493055784,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/43306956125/job/131493055784",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "45680985949": {
+  "used": [
+   [
+    4260,
+    "parent"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 139441175248,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45680985949/job/139441175248",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "success"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "success"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 139441254165,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45680985949/job/139441254165",
+    "conclusion": "failure",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "43305785656": {
+  "used": [
+   [
+    4053,
+    "introducing PR"
+   ]
+  ],
+  "jobs": []
+ },
+ "45683463462": {
+  "used": [
+   [
+    4260,
+    "fix"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 139449825765,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45683463462/job/139449825765",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "success"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "success"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 139449939391,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/45683463462/job/139449939391",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "46063438238": {
+  "used": [
+   [
+    4304,
+    "parent"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 140722989806,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/46063438238/job/140722989806",
+    "conclusion": "failure",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "failure"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "skipped"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 140723033272,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/46063438238/job/140723033272",
+    "conclusion": "failure",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ },
+ "43316184391": {
+  "used": [
+   [
+    4053,
+    "fix"
+   ]
+  ],
+  "jobs": [
+   {
+    "name": "check + clippy (workspace)",
+    "id": 131524750926,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/43316184391/job/131524750926",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Check (workspace, all targets, locked)",
+      "success"
+     ],
+     [
+      "Clippy (workspace, all targets, deny warnings)",
+      "success"
+     ]
+    ]
+   },
+   {
+    "name": "test shard 1/8",
+    "id": 131524809294,
+    "html_url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/43316184391/job/131524809294",
+    "conclusion": "success",
+    "steps": [
+     [
+      "Resolve this shard's selection",
+      "success"
+     ],
+     [
+      "Build the workspace bins (sibling-binary parity for the e2e suites)",
+      "success"
+     ],
+     [
+      "Run this shard's test subset",
+      "success"
+     ],
+     [
+      "Upload the shard manifest (always \u2014 the summary audits it)",
+      "success"
+     ]
+    ]
+   }
+  ]
+ }
+}

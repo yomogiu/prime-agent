@@ -1,0 +1,635 @@
+{
+ "3195": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3233": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3239": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3243": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3247": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3278": {
+  "intro": "ba9c6a9ad2caf55ebc3b49f41c90f5cd2572012f",
+  "intro_parent": "3297c212b7490e2331cfad064fec95cc2fae4e40",
+  "source": "fix description attributes a change"
+ },
+ "3299": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3303": {
+  "intro": "aa96ff158f6ad42573d5bdc4a0c4859036e0d102",
+  "intro_parent": "33315ed7c83cbcc7a5f092a171b6d21631821983",
+  "source": "fix description attributes a change"
+ },
+ "3305": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3309": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3318": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3346": {
+  "intro": "672085e883c25a8a5f10c77ad8e5d3fb38dd6584",
+  "intro_parent": "7a52276cb17310f331f1075f28fa5cf9c4ae0a0a",
+  "source": "fix description attributes a change"
+ },
+ "3369": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3396": {
+  "intro": "d99dd9132bb08a005b90a1594bb29e3376859a8b",
+  "intro_parent": "a302ba1be911f55c8b6cff30aa7074d828fb03f7",
+  "source": "fix description attributes a change"
+ },
+ "3398": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3416": {
+  "intro": "f492609c6f9d8eb2b80ca905dd7140bb44a93f06",
+  "intro_parent": "18a56bf3557063c0cd0be12f99f0bcce2a46da32",
+  "source": "previous historical investigation",
+  "select": [
+   "blocking_client_deadline_then_roundtrip"
+  ]
+ },
+ "3418": {
+  "intro": "f492609c6f9d8eb2b80ca905dd7140bb44a93f06",
+  "intro_parent": "18a56bf3557063c0cd0be12f99f0bcce2a46da32",
+  "source": "previous historical investigation"
+ },
+ "3421": {
+  "intro": "7497e417bf084dd3df62f930a26ef06292a844f1",
+  "intro_parent": "3f0ec332f33ffda317e069ef220e348d1ffe9adc",
+  "source": "previous historical investigation",
+  "select": [
+   "stages_and_revalidates_a_release"
+  ]
+ },
+ "3423": {
+  "intro": "57bd6268169cca6b2300331544d8b01d2c198f5b",
+  "intro_parent": "419777a893e8d32bc752085d10320183ff0b6a10",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3443": {
+  "intro": "c174739ad3b0e020a181596da36f30533ccd74cd",
+  "intro_parent": "2a16de9060fdc8b9b155dde7bbe5633dc4b4df12",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3446": {
+  "intro": "c174739ad3b0e020a181596da36f30533ccd74cd",
+  "intro_parent": "2a16de9060fdc8b9b155dde7bbe5633dc4b4df12",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3452": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3462": {
+  "intro": "b8451e352bce2a29e5e0aa5f5a2544f2dcb60126",
+  "intro_parent": "a3390695e0b9d99f97fad934b9202aaeb2999f52",
+  "source": "fix description attributes a change"
+ },
+ "3468": {
+  "intro": "a3390695e0b9d99f97fad934b9202aaeb2999f52",
+  "intro_parent": "e317c3b915005c05168dbfb73d9619cc4a7de807",
+  "source": "fix description attributes a change"
+ },
+ "3530": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3537": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3544": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3560": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3564": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3571": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3576": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3601": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3602": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3604": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3616": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3621": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3676": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3677": {
+  "intro": "75ec606135c9734feb1f72d04e5beca9c98bf37d",
+  "intro_parent": "1d9daf73b9946d34b8ba9a9f91b0beb899479c33",
+  "source": "fix description attributes a change"
+ },
+ "3704": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "previous historical investigation"
+ },
+ "3716": {
+  "intro": "48dcf9973c292810b4a0a1f798a42e51813a5ffb",
+  "intro_parent": "d9fd4dfb19f46dde9d3922c1db41dc74afe98809",
+  "source": "previous historical investigation",
+  "jobs": [
+   "cold-workspace-lock-refresh"
+  ]
+ },
+ "3737": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3750": {
+  "intro": "100e7053374b2bac188387652397820564cf92df",
+  "intro_parent": "e2229869b719ce1698f67d21947eccab26d2ddaa",
+  "source": "fix description attributes a change"
+ },
+ "3752": {
+  "intro": "5e9505f1ced2355a80b4eb9c6a35268fc52f5a79",
+  "intro_parent": "63bdb5ad0366d5addc15662c2cf912d10ddf4590",
+  "source": "fix description attributes a change"
+ },
+ "3770": {
+  "intro": "f492609c6f9d8eb2b80ca905dd7140bb44a93f06",
+  "intro_parent": "18a56bf3557063c0cd0be12f99f0bcce2a46da32",
+  "source": "previous historical investigation"
+ },
+ "3778": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3848": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3871": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3973": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3984": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3987": {
+  "intro": "fe62c04bc1d78547dd09fbf786ce4ed43a854911",
+  "intro_parent": "5e9505f1ced2355a80b4eb9c6a35268fc52f5a79",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3988": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3989": {
+  "intro": "e7e27c24c0736072684459b18df3e4ce9bb9c0ab",
+  "intro_parent": "cf285dce271fa7684b16f2c91c760654123fbbb1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3991": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "3998": {
+  "intro": "9c4a2eeb515f937cb4760de58dd94b076a78e818",
+  "intro_parent": "46cd1b8af8e2da9d4dd8169b7709d422c59043a8",
+  "source": "fix description attributes a change"
+ },
+ "4002": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4007": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4010": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4015": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4031": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4034": {
+  "intro": "e090862aae43e47ede1155d91ca50b719ecfd223",
+  "intro_parent": "527ba0aa21e6112780e1eacc7e19c8cd6aea72c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4036": {
+  "intro": "fa3327260ae847ffd1ec1e6b5c46867fd99ad678",
+  "intro_parent": "8a459cbaa7cf1e299464c28ef0b127398ccdc74c",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4041": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4053": {
+  "intro": "12a5081aca4248e8651f9f24ee4b01c249de6492",
+  "intro_parent": "aa13637d7d684a241d9c4e46d7c533661a0d74dd",
+  "source": "previous historical investigation",
+  "jobs": [
+   "workspace-all-targets"
+  ]
+ },
+ "4057": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4060": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4066": {
+  "intro": "c1ed27fb02948af2ae8aa83f62d942a582084c7e",
+  "intro_parent": "02193b8790f525a9e154fadf0de3048890410c7d",
+  "source": "previous historical investigation"
+ },
+ "4074": {
+  "intro": "f492609c6f9d8eb2b80ca905dd7140bb44a93f06",
+  "intro_parent": "18a56bf3557063c0cd0be12f99f0bcce2a46da32",
+  "source": "previous historical investigation"
+ },
+ "4082": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4084": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4095": {
+  "intro": "b144261510b985ff12fdac7569630234584a950c",
+  "intro_parent": "61d4b4262aee7bd081375e9086e02d62bba9dd55",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4102": {
+  "intro": "fda67368b183f284fdf3a2813c27e7f6d354be04",
+  "intro_parent": "727a6e795080b7911e87772e8e6f523b8ca1de26",
+  "source": "fix description attributes a change"
+ },
+ "4110": {
+  "intro": "cf91e5d2df35770a34ff9bcbea8a2f169bc759d2",
+  "intro_parent": "82ab7832fc5ce6618c9aa444b2d7690f8b2e0cc8",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4115": {
+  "intro": "6d4d77c56434a05b3b078c6f0b2289d1c138070d",
+  "intro_parent": "75c1fd01c4caf6e75f5d8661fc5d5a70c0f5b3e1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4120": {
+  "intro": "a10c3e2a5e7a1f078fb1cfa53bf7868fa9522eb0",
+  "intro_parent": "c04ef570f82eb03cbc04bbca868da2453cb5e45e",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4122": {
+  "intro": "e7fd2039ac336322e45723003a7da041ec0bcf82",
+  "intro_parent": "0ffe40c9e6028d2c6d579734497051898dbdea47",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4125": {
+  "intro": "e7fd2039ac336322e45723003a7da041ec0bcf82",
+  "intro_parent": "0ffe40c9e6028d2c6d579734497051898dbdea47",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4128": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4139": {
+  "intro": "a63e02b09ac6a450cfbcbce27cdb8da7d06e5d72",
+  "intro_parent": "dad2232cccd8e039b317a6f70976c1691260953c",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4156": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4178": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4188": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4191": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4192": {
+  "intro": "7d4058ba240d2c847a5e158a918e2f8027bf7531",
+  "intro_parent": "aa94b4eb40c3045e04a27f7208de9b00518d51d5",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4193": {
+  "intro": "388dcb5abf947bdcb5f286b0dc2cc3a0129090a0",
+  "intro_parent": "23dab0e5e2d8abefcad31c8caafeb0c3bfe9f192",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4194": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4198": {
+  "intro": "c479055a7bf46132b56faa0c2224de8a1fd068f3",
+  "intro_parent": "bede0c0ed06a54e25f4afb8a28b40a4bcf308520",
+  "source": "previous historical investigation"
+ },
+ "4201": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4202": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4206": {
+  "intro": "76216b27412dc5c5846b44804501b31ddb3f82a8",
+  "intro_parent": "cc23528cb3b6ef6443fa5a6b564fb1750440f088",
+  "source": "fix description attributes a change"
+ },
+ "4207": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4209": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4210": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4218": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4223": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4225": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4227": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4228": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4231": {
+  "intro": "f492609c6f9d8eb2b80ca905dd7140bb44a93f06",
+  "intro_parent": "18a56bf3557063c0cd0be12f99f0bcce2a46da32",
+  "source": "previous historical investigation"
+ },
+ "4252": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4258": {
+  "intro": "223af1e430d472a51f01b762b1ae77d015c04f92",
+  "intro_parent": "f87e5dcc7610cc42fe37625c545e71a22b45d802",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4259": {
+  "intro": "223af1e430d472a51f01b762b1ae77d015c04f92",
+  "intro_parent": "f87e5dcc7610cc42fe37625c545e71a22b45d802",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4260": {
+  "intro": "48246141c6a7d8e9855d0a555024cc9895eb8129",
+  "intro_parent": "45ca05cfbd30d299bef193464ffabbca771c0fbb",
+  "source": "previous historical investigation",
+  "jobs": [
+   "lifecycle:check_factory_navigation.py"
+  ]
+ },
+ "4261": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4269": {
+  "intro": "aa94b4eb40c3045e04a27f7208de9b00518d51d5",
+  "intro_parent": "6e4b69da29d8518f8acde86becd9c70910e7a296",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4271": {
+  "intro": "01eb3ce111bf2eda83f7efe77c126410db2c6988",
+  "intro_parent": "0bce1417be01f5d2395e61f23e9dad7ca55ba2de",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4272": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4293": {
+  "intro": "e44e9ae9dff2f6c410e84edb4a7dce2dea610d54",
+  "intro_parent": "fd1e6a08edcce82f3f0b1492b153c552ea146feb",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4294": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4300": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4301": {
+  "intro": "4bf10f811c6872a57c028513aaefda31386abe7e",
+  "intro_parent": "76216b27412dc5c5846b44804501b31ddb3f82a8",
+  "source": "previous historical investigation"
+ },
+ "4304": {
+  "intro": "98dfc81a451f8c33796ceeaceaebe27ee5f187c7",
+  "intro_parent": "4b347d96dccc774dbf99dfe8373afe9d461a2c4c",
+  "source": "previous historical investigation",
+  "jobs": [
+   "workspace-all-targets"
+  ]
+ },
+ "4314": {
+  "intro": "f492609c6f9d8eb2b80ca905dd7140bb44a93f06",
+  "intro_parent": "18a56bf3557063c0cd0be12f99f0bcce2a46da32",
+  "source": "previous historical investigation"
+ },
+ "4317": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4319": {
+  "intro": "f0c2d328ab7884512dc098f8068fa51568360096",
+  "intro_parent": "a498cbd49321f932e2c8bfe62a8777277f94f489",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4321": {
+  "intro": "a05bcb6951a143cc6f0415ba547c82988ead8b46",
+  "intro_parent": "a3e261c27232591fee999b87d0d61e1954f1a2a5",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4322": {
+  "intro": "8893b31d897aa1ab16473fdff7cb9eb82782632f",
+  "intro_parent": "6b8d5e1c1d8f1879ee83ebe5e6b5904b19e19268",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4326": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4327": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4331": {
+  "intro": "8482a8f33a275ee224a2ae00cfaef5bbe64678dd",
+  "intro_parent": "a4689cfa31c7164152d323f24eb5cc6181d4b9ab",
+  "source": "fix description attributes a change"
+ },
+ "4332": {
+  "intro": "ad320fef670dfa477f822176fc8a658c88c11843",
+  "intro_parent": "8482a8f33a275ee224a2ae00cfaef5bbe64678dd",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4345": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4351": {
+  "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+  "intro_parent": "7d442aafa985f9342134fac16c2ef41f03fb45c1",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ },
+ "4358": {
+  "intro": "df4ba196f0bf096995af8fb9036229da62863055",
+  "intro_parent": "64600b83746a148aea4913204d2f456a40093af4",
+  "source": "highest-ranked removed-line origin; causal attribution unverified"
+ }
+}

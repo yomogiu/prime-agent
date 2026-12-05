@@ -24,7 +24,7 @@ jobs:
     name: Fix ${{ matrix.pr }}
     needs: enumerate
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       max-parallel: 20
       fail-fast: false
@@ -41,6 +41,9 @@ jobs:
           fetch-depth: 2
           path: source
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
       - name: Install the pinned Rust toolchain and uv
         shell: bash
         run: |
@@ -54,7 +57,7 @@ jobs:
             "$RUNNER_TEMP/replay-uv/bin/python" -m pip install --quiet uv==0.8.22
             echo "$RUNNER_TEMP/replay-uv/bin" >> "$GITHUB_PATH"
           fi
-      - name: Replay both sides with their historical source
+      - name: Replay the repair and eligible introducing revisions
         run: python experiment/replay.py ${{ matrix.pr }}
       - name: Retain outcomes and command logs
         if: always()
