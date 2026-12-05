@@ -1,4 +1,4 @@
-"""Replay an unchanged roster-test executable against each historical daemon."""
+"""Replay an unchanged daemon integration-test executable against each historical daemon."""
 import hashlib
 import json
 import os
@@ -15,8 +15,12 @@ src = root / "source"
 frozen = root / "frozen"
 evidence = root / "evidence"
 evidence.mkdir(exist_ok=True)
-test = "roster_subscribe_snapshot_and_live_update_pushes"
-target = "agents_view_roster_e2e"
+targets = {
+    "agents_view_roster_e2e": ["roster_subscribe_snapshot_and_live_update_pushes"],
+    "fd_lifecycle_e2e": ["worker_fd_table_stable_across_client_connection_churn", "supervisor_fd_count_stable_across_session_cycles"],
+}
+target = os.environ.get("REPLAY_TARGET", "agents_view_roster_e2e")
+tests = targets[target]
 source_file = src / "crates/pa-daemon/tests" / (target + ".rs")
 product = src / "target/debug/pa-daemon"
 env = dict(os.environ, CARGO_TERM_COLOR="never", CARGO_INCREMENTAL="0",
@@ -52,7 +56,7 @@ if sys.argv[1] == "freeze":
     assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=src,text=True).strip() == "5d5d5f211d34af0bf1423197dd687d63cf46b116"
     binary, _ = compile_test("freeze-test")
     shutil.copyfile(binary, frozen / "test-binary")
-    meta = dict(test=test, target=target, test_sha256=digest(binary),
+    meta = dict(tests=tests, target=target, test_sha256=digest(binary),
                 test_file_sha256=digest(source_file), daemon_path=str(product))
     (frozen / "manifest.json").write_text(json.dumps(meta))
     sys.exit(0)
@@ -63,7 +67,7 @@ meta = json.loads((frozen / "manifest.json").read_text())
 binary = frozen / "test-binary"
 binary.chmod(0o755)
 assert digest(binary) == meta["test_sha256"] and str(product) == meta["daemon_path"]
-record = {"phase":phase, "sha":sha, "mode":"frozen-roster-binary", "setup":[],
+record = {"phase":phase, "sha":sha, "mode":os.environ.get("REPLAY_MODE", "frozen-roster-binary"), "setup":[],
           "scenarios":{}, "parent_test_executable_sha256":meta["test_sha256"]}
 
 def save():
@@ -91,21 +95,28 @@ with tempfile.TemporaryDirectory(prefix="pa-w-", dir="/tmp") as base:
     if phase in ("repair-parent","fix"):
         native, seconds = compile_test("native-test")
         executables.append(("native-binary",native,digest(source_file),seconds))
+    record["daemon_sha256"] = digest(product)
     for variant, exe, file_hash, build_seconds in executables:
-        for path_kind,directory in [("physical",physical),("symlink",link)]:
-            env["TMPDIR"] = str(directory)
-            label=variant+"-"+path_kind
-            sc={"target":target,"test":test,"source_sha256":file_hash,"build_rc":0,"build_seconds":build_seconds,
-                "test_executable_sha256":digest(exe),"trials":[]}
-            record["scenarios"][label]=sc; save()
-            for trial in range(3):
-                code, output, seconds = run([exe,"--exact",test,"--color","never","--test-threads=1"],
-                                            label+"-"+str(trial),120)
-                verdict=re.search(r"^test "+test+r" \.\.\. (ok|FAILED)",output,re.M)
-                panic=re.search(r"panicked at ([^\n]+)\n([^\n]+)",output)
-                sc["trials"].append(dict(rc=code,seconds=seconds,verdict=verdict[1] if verdict else "no verdict",
-                                         reason=panic[0] if panic else ""))
-                save()
+        available = subprocess.check_output([exe, "--list", "--format", "terse"], cwd=src, text=True)
+        names = [line.removesuffix(": test") for line in available.splitlines() if line.endswith(": test")]
+        for old_name in tests:
+            matches = [n for n in names if n.rsplit("::", 1)[-1] == old_name]
+            assert len(matches) == 1, (old_name, matches)
+            test = matches[0]
+            for path_kind,directory in [("physical",physical),("symlink",link)]:
+                env["TMPDIR"] = str(directory)
+                label=variant+"-"+path_kind+"-"+test
+                sc={"target":target,"test":test,"source_sha256":file_hash,"build_rc":0,"build_seconds":build_seconds,
+                    "test_executable_sha256":digest(exe),"trials":[]}
+                record["scenarios"][label]=sc; save()
+                for trial in range(3):
+                    code, output, seconds = run([exe,"--exact",test,"--color","never","--test-threads=1"],
+                                                label+"-"+str(trial),120)
+                    verdict=re.search(r"^test "+re.escape(test)+r" \.\.\. (ok|FAILED)",output,re.M)
+                    panic=re.search(r"panicked at ([^\n]+)\n([^\n]+)",output)
+                    sc["trials"].append(dict(rc=code,seconds=seconds,verdict=verdict[1] if verdict else "no verdict",
+                                             reason=panic[0] if panic else ""))
+                    save()
 assert digest(product) == record["daemon_sha256"]
 if any(t["verdict"]=="no verdict" for s in record["scenarios"].values() for t in s["trials"]):
     sys.exit(2)
