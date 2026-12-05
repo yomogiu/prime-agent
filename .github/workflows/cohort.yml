@@ -1,5 +1,6 @@
 name: Replay the complete 139-fix cohort
 on:
+  workflow_dispatch:
   push:
     branches: [codex/full-139-fix-replay]
     paths: ['.github/workflows/cohort.yml']
