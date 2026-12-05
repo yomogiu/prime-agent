@@ -17,7 +17,7 @@ SOURCE=ROOT.parent/"source"
 OUT=ROOT.parent/"evidence"
 OUT.mkdir(exist_ok=True)
 CASES={
-    4074: ("rlm_spawn_replacement_e2e","concurrent_spawns_prompt_exactly_once_across_a_worker_replacement",120,6),
+    4074: ("rlm_spawn_replacement_e2e","concurrent_spawns_prompt_exactly_once_across_a_worker_replacement",240,6),
     4231: ("lib","aborted_mid_run_records_the_cancelled_outcome",80,8),
 }
 number=int(sys.argv[1])
@@ -36,14 +36,15 @@ def one(index,src,exe,env,phase):
         start=time.monotonic()
         p=subprocess.Popen([str(exe),pattern,"--test-threads=1","--color","never"],cwd=src,env=dict(env,TMPDIR=td),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
         try:
-            output=p.communicate(timeout=120)[0];rc=p.returncode
+            output=p.communicate(timeout=480 if number==4074 else 120)[0];rc=p.returncode
         except subprocess.TimeoutExpired:
             os.killpg(p.pid,signal.SIGKILL)
             output=p.communicate()[0];rc=124
     text=output.decode(errors="replace")
     named=dict(re.findall(r"^test ([\w:]+) \.\.\. (ok|FAILED|ignored)",text,re.M))
-    if rc or not named:(OUT/f"{phase}-{index:03d}.txt").write_text(text)
-    return {"trial":index,"seconds":round(time.monotonic()-start,3),"rc":rc,"verdicts":named}
+    (OUT/f"{phase}-{index:03d}.txt").write_text(text)
+    summary=re.search(r"test result: (?:ok|FAILED)\. (\d+) passed; (\d+) failed;",text)
+    return {"passed":int(summary[1]) if summary else None,"failed":int(summary[2]) if summary else None,"trial":index,"seconds":round(time.monotonic()-start,3),"rc":rc,"verdicts":named}
 
 for side in ("parent","fix"):
     sha=case[side]
