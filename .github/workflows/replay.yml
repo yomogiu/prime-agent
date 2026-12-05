@@ -1,23 +1,26 @@
-name: Verify the macOS session-lease and daemon-revival witnesses
+name: Isolate the session-lease path regression
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   witness:
-    name: macOS ${{ matrix.phase }}
-    runs-on: macos-15
+    name: ${{ matrix.mode }} ${{ matrix.phase }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { phase: parent, sha: 5d5d5f211d34af0bf1423197dd687d63cf46b116 }
-          - { phase: submitted, sha: 8148ba8cbaccae5bc3b19722bd9930c17b615a4f }
-          - { phase: integrated, sha: fc013684ebb68daaef36df6e09b4457ec57b537f }
-          - { phase: port, sha: 39bc99a91d102c46474c090fdc7ae7cd5037ffcf }
-          - { phase: repair-parent, sha: aa13637d7d684a241d9c4e46d7c533661a0d74dd }
-          - { phase: fix, sha: 12a5081aca4248e8651f9f24ee4b01c249de6492 }
+          - { mode: linux-path-control, os: ubuntu-24.04, phase: parent, sha: 5d5d5f211d34af0bf1423197dd687d63cf46b116 }
+          - { mode: linux-path-control, os: ubuntu-24.04, phase: submitted, sha: 8148ba8cbaccae5bc3b19722bd9930c17b615a4f }
+          - { mode: linux-path-control, os: ubuntu-24.04, phase: integrated, sha: fc013684ebb68daaef36df6e09b4457ec57b537f }
+          - { mode: linux-path-control, os: ubuntu-24.04, phase: port, sha: 39bc99a91d102c46474c090fdc7ae7cd5037ffcf }
+          - { mode: linux-path-control, os: ubuntu-24.04, phase: repair-parent, sha: aa13637d7d684a241d9c4e46d7c533661a0d74dd }
+          - { mode: linux-path-control, os: ubuntu-24.04, phase: fix, sha: 12a5081aca4248e8651f9f24ee4b01c249de6492 }
+          - { mode: mac-compile-control, os: macos-15, phase: parent, sha: 5d5d5f211d34af0bf1423197dd687d63cf46b116 }
+          - { mode: mac-compile-control, os: macos-15, phase: submitted, sha: 8148ba8cbaccae5bc3b19722bd9930c17b615a4f }
+          - { mode: mac-compile-control, os: macos-15, phase: integrated, sha: fc013684ebb68daaef36df6e09b4457ec57b537f }
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with: { path: experiment, persist-credentials: false }
@@ -35,11 +38,11 @@ jobs:
           echo RUSTUP_TOOLCHAIN=1.98.1 >> "$GITHUB_ENV"
           python -m pip install --quiet uv==0.8.22
       - name: Verify the named tests on the pinned revision
-        run: python experiment/mac_witness.py "${{ matrix.phase }}" "${{ matrix.sha }}"
+        run: python experiment/mac_witness.py "${{ matrix.phase }}" "${{ matrix.sha }}" "${{ matrix.mode }}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: mac-${{ matrix.phase }}
+          name: ${{ matrix.mode }}-${{ matrix.phase }}
           path: evidence
           retention-days: 14
 
