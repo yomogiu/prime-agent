@@ -1,6 +1,11 @@
 name: Replay the complete 139-fix cohort
 on:
   workflow_dispatch:
+    inputs:
+      prs:
+        description: 'Comma-separated fix PRs, or leave empty to replay all 139'
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -13,11 +18,16 @@ jobs:
         with:
           persist-credentials: false
       - id: cases
+        env:
+          SELECTED_PRS: ${{ inputs.prs }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import pathlib,json
+          import os,pathlib,json
           rows=[json.loads(p.read_text()) for p in sorted(pathlib.Path('cases').glob('*.json'))]
           assert len(rows)==len(set(r['pr'] for r in rows))==139
+          requested={int(n.strip()) for n in os.getenv('SELECTED_PRS','').split(',') if n.strip()}
+          assert requested <= {r['pr'] for r in rows}
+          if requested: rows=[r for r in rows if r['pr'] in requested]
           print('matrix='+json.dumps({'include':[{'pr':r['pr'],'fix':r['fix'],'os':r['platform']} for r in rows]},separators=(',',':')))
           PY
   replay:
