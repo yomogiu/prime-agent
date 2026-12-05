@@ -1,0 +1,109 @@
+{
+ "pr": 4260,
+ "title": "fix(ci): lifecycle checks follow the machines page",
+ "parent": "76216b27412dc5c5846b44804501b31ddb3f82a8",
+ "fix": "4bf10f811c6872a57c028513aaefda31386abe7e",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4260",
+ "prior_screen": "Cases for merge timing and CI enforcement",
+ "paths": [
+  "scripts/check_factory_navigation.py",
+  "scripts/test_check_factory_navigation.py"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/goaway.rs",
+   "name": "tracks_goaway_across_chunk_boundaries",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "86a65344c113ef610522a9e776be640fe4634fa0baf453d0f79ded01cb78d0db",
+   "fix_body": "86a65344c113ef610522a9e776be640fe4634fa0baf453d0f79ded01cb78d0db"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_same_session_rebind_keeps_the_machines_page",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "654c761a759f09d0b877eb2534a258ab06cb043e3238cdc895fa64cef43c7be9",
+   "fix_body": "654c761a759f09d0b877eb2534a258ab06cb043e3238cdc895fa64cef43c7be9"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "a_paste_on_the_machines_page_stays_out_of_the_hidden_editor",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "5c5dc52638045949e7fe248f699a472d06b83454d1a331ec9e2febee97d74d72",
+   "fix_body": "5c5dc52638045949e7fe248f699a472d06b83454d1a331ec9e2febee97d74d72"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_page_headless.rs",
+   "name": "factory_page_lists_machines_with_runs_drills_in_and_escs_back",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:test:factory_page_headless",
+   "fix_unit": "pa-tui:test:factory_page_headless",
+   "parent_body": "69b8ddb5295af6c18ab8617358d2f81da0af437b22b3d99baecb2bd8cbf0f762",
+   "fix_body": "69b8ddb5295af6c18ab8617358d2f81da0af437b22b3d99baecb2bd8cbf0f762"
+  },
+  {
+   "path": "scripts/test_check_factory_navigation.py",
+   "name": "test_click_targets_the_observed_factory_cells",
+   "reason": "changed test",
+   "parent_unit": "python:scripts/test_check_factory_navigation.py",
+   "fix_unit": null,
+   "parent_body": "fa4275ee1627ef97cdf87489dd3bf6e90fdc60feb2090fed9d4bc844d95530a6",
+   "fix_body": null
+  },
+  {
+   "path": "scripts/test_check_factory_navigation.py",
+   "name": "test_click_targets_the_observed_machines_cells",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_check_factory_navigation.py",
+   "parent_body": null,
+   "fix_body": "4f0392538be8fa9b66f66fc7a3513dd28f892f74ba8131e01477d9c5d32099b1"
+  },
+  {
+   "path": "scripts/test_check_factory_navigation.py",
+   "name": "test_each_factory_action_gets_its_shape_without_suppressing_errors",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_check_factory_navigation.py",
+   "parent_body": null,
+   "fix_body": "30c44152b96859a802ebf1358364d386e3007fccd9f350fd6eafd7649b2bf7d6"
+  },
+  {
+   "path": "scripts/test_check_factory_navigation.py",
+   "name": "test_existing_factory_response_is_replaced_without_suppressing_errors",
+   "reason": "changed test",
+   "parent_unit": "python:scripts/test_check_factory_navigation.py",
+   "fix_unit": null,
+   "parent_body": "8487fe7c2fb1d5ad16d6c8b96e6c00d619711094a3daa6ab8cc9396307bc8dbf",
+   "fix_body": null
+  },
+  {
+   "path": "scripts/test_check_factory_navigation.py",
+   "name": "test_missing_factory_is_not_silently_clicked",
+   "reason": "changed test",
+   "parent_unit": "python:scripts/test_check_factory_navigation.py",
+   "fix_unit": null,
+   "parent_body": "d932e5b0ae004c76a81d05e71d3ce57c0319f66c6863917362fbd05e2836a07e",
+   "fix_body": null
+  },
+  {
+   "path": "scripts/test_check_factory_navigation.py",
+   "name": "test_missing_machines_group_is_not_silently_clicked",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_check_factory_navigation.py",
+   "parent_body": null,
+   "fix_body": "160626d2ecd91641b6ef59bc4e1466a7e415fda391de7f75ff92aa70937c9775"
+  }
+ ],
+ "jobs": [
+  "lifecycle:check_factory_navigation.py"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

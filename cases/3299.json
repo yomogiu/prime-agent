@@ -1,0 +1,34 @@
+{
+ "pr": 3299,
+ "title": "fix a flaky exit timer test",
+ "parent": "069014c2edf4f7fab92e9b262ec89b0508052edd",
+ "fix": "cf2968820a7312b9cd08b1919e86b5f9b274d2f6",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3299",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-tui/src/exit_guard.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-tui/src/exit_guard.rs",
+   "name": "arm_for_exit_arms_from_now",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d72d1df1f8f099943fa77fb8a41def4708c069f4e5dcee6959625c42c7d975da",
+   "fix_body": "3a40077d240853ab643031a206798254771c033d248c7e7b43fc329f5042ec1d"
+  },
+  {
+   "path": "crates/pa-tui/src/exit_guard.rs",
+   "name": "note_exit_progress_stamps_the_last_observation",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "0b9ec4d6359b97612197ca226b4b8ef76e13be80ab44f5851d0a114485274d46",
+   "fix_body": "0b9ec4d6359b97612197ca226b4b8ef76e13be80ab44f5851d0a114485274d46"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

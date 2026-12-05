@@ -1,0 +1,52 @@
+{
+ "pr": 3418,
+ "title": "fix windows login browser launch arguments",
+ "parent": "d0f6d78faa91964f060594d3e518d2c8c0ee1eee",
+ "fix": "6c695aabee6e0ab038c90c9447ca2e90a0805eb6",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3418",
+ "prior_screen": "Controls for missing, changed, or later coverage",
+ "paths": [
+  "crates/pa-core/src/platform/browser.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/auth/prime_traces.rs",
+   "name": "the_browser_login_completes_the_challenge_round_trip",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "7c4963e64472e8541f4a2fb8255e0099026575dac633a40d530e52761cfbc8bd",
+   "fix_body": "7c4963e64472e8541f4a2fb8255e0099026575dac633a40d530e52761cfbc8bd"
+  },
+  {
+   "path": "crates/pa-core/src/platform/browser.rs",
+   "name": "browser_launch_uses_system32_program_and_dll_entrypoint_arguments",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:lib",
+   "parent_body": null,
+   "fix_body": "cbf19b7ca94f729bfac7098d11ec7d9cff833c0dae5162376e765a304b30d976"
+  },
+  {
+   "path": "crates/pa-core/src/platform/browser.rs",
+   "name": "opener_selection",
+   "reason": "historically identified test",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "9dca25c5cbef785a7ecb9b83a82dd2e2c9e84ac2a8df1069797a25e7e14926c8",
+   "fix_body": "9dca25c5cbef785a7ecb9b83a82dd2e2c9e84ac2a8df1069797a25e7e14926c8"
+  },
+  {
+   "path": "crates/pa-tui/src/browser.rs",
+   "name": "the_opener_resolves_an_absolute_path_and_targets_the_url",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "8642e7600228593c9c747ae019b3904feaada79cf162d0c79372472537e7a327",
+   "fix_body": "8642e7600228593c9c747ae019b3904feaada79cf162d0c79372472537e7a327"
+  }
+ ],
+ "jobs": [],
+ "platform": "windows-2022",
+ "scope": "targeted historical tests"
+}

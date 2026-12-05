@@ -1,0 +1,127 @@
+{
+ "pr": 4228,
+ "title": "fix(daemon): the session export waits for the session lock instead of skipping",
+ "parent": "49ac362d3c0e59a3b5a93a8975b43e053f5fdd8c",
+ "fix": "832ace90fdfbbdf3748e2d810750e174c0e0d376",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4228",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/export-tools-lock.md",
+  "crates/pa-daemon/src/agent_engine/session_engine_impl.rs",
+  "crates/pa-daemon/src/engine.rs",
+  "crates/pa-daemon/src/session_export.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-daemon/src/acp/daemon.rs",
+   "name": "eof_waits_for_a_reserved_close_before_taking_the_session",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "05f24bde9b174980d6f577e8083f8b48183f328f2ebdd7ad9fe5f6507e422b4a",
+   "fix_body": "05f24bde9b174980d6f577e8083f8b48183f328f2ebdd7ad9fe5f6507e422b4a"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/model_resolution.rs",
+   "name": "a_model_switch_keeps_the_agent_slot_in_sync_with_the_reported_level",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "5a6426bf9fb41aa983f9d6d493c377c6b9ea4d7503df4d8bf197f29e5652b1af",
+   "fix_body": "5a6426bf9fb41aa983f9d6d493c377c6b9ea4d7503df4d8bf197f29e5652b1af"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/model_resolution.rs",
+   "name": "a_pre_read_saved_context_restores_like_the_file_read",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "16b9254c09d5eac91674b1bfcaf8097b8b7fc0bb10d6b31e1117ac07cc9d5f4d",
+   "fix_body": "16b9254c09d5eac91674b1bfcaf8097b8b7fc0bb10d6b31e1117ac07cc9d5f4d"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/model_resolution.rs",
+   "name": "a_replacement_re_clamps_the_thinking_level_against_the_restored_model",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "3cf555e338ca9942b8c26f961d01b8e03a864e07cbfdd99b8bb969979461ab1b",
+   "fix_body": "3cf555e338ca9942b8c26f961d01b8e03a864e07cbfdd99b8bb969979461ab1b"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/model_resolution.rs",
+   "name": "a_replacement_restores_the_moved_to_sessions_saved_thinking_level",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "515b3a5ae78fdb651a8411e15655811f41599e4fb9c6eb9cedc7b68c16b3a82f",
+   "fix_body": "515b3a5ae78fdb651a8411e15655811f41599e4fb9c6eb9cedc7b68c16b3a82f"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/model_resolution.rs",
+   "name": "configure_model_thinking_clamps_to_the_models_supported_levels",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "809cc05294107ae9dc696315d713cd66cec2c3858be246b25c7da95f2100cd6c",
+   "fix_body": "809cc05294107ae9dc696315d713cd66cec2c3858be246b25c7da95f2100cd6c"
+  },
+  {
+   "path": "crates/pa-daemon/src/compact_autorefine.rs",
+   "name": "refine_session_command_refuses_without_the_daemon",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "91bd00f1f3feb0afe82dcac94dce8032b877ce75f68390ec687d6c0b70f7a9d6",
+   "fix_body": "91bd00f1f3feb0afe82dcac94dce8032b877ce75f68390ec687d6c0b70f7a9d6"
+  },
+  {
+   "path": "crates/pa-daemon/src/session_export.rs",
+   "name": "export_html_writes_the_session_data",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "3d48f7b1ce4436020e2e37ce417767a9f2efaf9af8b143064d19d683cdd3e6f0",
+   "fix_body": "3d48f7b1ce4436020e2e37ce417767a9f2efaf9af8b143064d19d683cdd3e6f0"
+  },
+  {
+   "path": "crates/pa-daemon/src/session_export.rs",
+   "name": "export_jsonl_rechains_the_branch",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "bf812b47539bab8b5dbbc433aba132fed272504f66932d30928bab7b4b02003a",
+   "fix_body": "bf812b47539bab8b5dbbc433aba132fed272504f66932d30928bab7b4b02003a"
+  },
+  {
+   "path": "crates/pa-daemon/src/session_export.rs",
+   "name": "export_requires_the_session_store",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "713fb3bf2b4d6519dc4b8a455b08b0adb130a27a75f9616b18947d67ae5091a5",
+   "fix_body": "713fb3bf2b4d6519dc4b8a455b08b0adb130a27a75f9616b18947d67ae5091a5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_bash.py",
+   "name": "test_a_notice_less_session_is_told_its_await_waits",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_bash.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_bash.py",
+   "parent_body": "bf5175b241a22440bbd73a7d1477a6927d7597015e79a112556b0979ae90a0d4",
+   "fix_body": "bf5175b241a22440bbd73a7d1477a6927d7597015e79a112556b0979ae90a0d4"
+  },
+  {
+   "path": "scripts/test_check_minimum_reasoning.py",
+   "name": "test_torn_utf8_tail_waits_for_a_complete_session_record",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/test_check_minimum_reasoning.py",
+   "fix_unit": "python:scripts/test_check_minimum_reasoning.py",
+   "parent_body": "2069e4b2eccd6cc539e3f99fdc9c5f5444b216afd8673c65d11c2ba197eb0a5f",
+   "fix_body": "2069e4b2eccd6cc539e3f99fdc9c5f5444b216afd8673c65d11c2ba197eb0a5f"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

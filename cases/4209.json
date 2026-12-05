@@ -1,0 +1,107 @@
+{
+ "pr": 4209,
+ "title": "fix(tui): Enter on a stale slash menu submits the typed text",
+ "parent": "5131d4d1d5b96a1810ea8ab2c56a6fc4a0026253",
+ "fix": "075e5961b1396de1d1bcfbe79924a5149c631be4",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4209",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/slash-stale-selection.md",
+  "crates/pa-tui/src/editor/input.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-tui/src/auth_panel/tests.rs",
+   "name": "the_paste_prompt_submits_the_typed_value",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ca018237826c34ad4efed15b6af3aadecb777f8c142045951bebe78da81008c6",
+   "fix_body": "ca018237826c34ad4efed15b6af3aadecb777f8c142045951bebe78da81008c6"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/input.rs",
+   "name": "fast_typing_past_an_open_dropdown_submits_the_typed_command",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "f4513685fb228b6d991686f6d528ab47df9e7b9003b850b25b780243c9a73875"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/input.rs",
+   "name": "jump_mode",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "0d4a344a7de89dd3652347791083eed2342b2356656c89bc9c1d35c93645a96d",
+   "fix_body": "0d4a344a7de89dd3652347791083eed2342b2356656c89bc9c1d35c93645a96d"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/input.rs",
+   "name": "materialized_dropdown_enter_completes_into_args",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f60fe8cf00e244ee72958f126615538217a391163ea91c7dabdfcc08724c9b00",
+   "fix_body": "f60fe8cf00e244ee72958f126615538217a391163ea91c7dabdfcc08724c9b00"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/input.rs",
+   "name": "typed_slash_burst_submits_as_typed",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e9b16a3ef4c22c800db6149fe388a463c07070fe93aa5791ab2191e908df52f1",
+   "fix_body": "853e1d5deff7d65f70e1e371d045f33295b525fe84a010168f43ed524c21e037"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/input.rs",
+   "name": "typed_zwj_family_lands_intact",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "b1b1b10a6d2edc69cfb549e84545e33498727f791266d0667b66d7dfa00bfae1",
+   "fix_body": "b1b1b10a6d2edc69cfb549e84545e33498727f791266d0667b66d7dfa00bfae1"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/mod.rs",
+   "name": "confirming_a_stale_menu_replaces_the_whole_typed_token",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "fef1c666ee2bedb051e2bec6b26bf10d49acb282c6f0dbd7210531e751d786ba",
+   "fix_body": "fef1c666ee2bedb051e2bec6b26bf10d49acb282c6f0dbd7210531e751d786ba"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/paste_tests.rs",
+   "name": "typed_marker_like_text_is_not_atomic",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "573b206f3f44d9e6edc7ad77990535a5f12c8fa73c901ff990bf1d5c74a43e03",
+   "fix_body": "573b206f3f44d9e6edc7ad77990535a5f12c8fa73c901ff990bf1d5c74a43e03"
+  },
+  {
+   "path": "crates/pa-tui/tests/quiet_tick_busy_stream_headless.rs",
+   "name": "a_typed_command_burst_submits_as_typed",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:test:quiet_tick_busy_stream_headless",
+   "fix_unit": "pa-tui:test:quiet_tick_busy_stream_headless",
+   "parent_body": "23bfe92c38363b14a927be7ab3106e440dcd3f725d4e0d11e3a8a216dae613b3",
+   "fix_body": "23bfe92c38363b14a927be7ab3106e440dcd3f725d4e0d11e3a8a216dae613b3"
+  },
+  {
+   "path": "crates/pa-tui/tests/skills_menu_headless.rs",
+   "name": "skill_commands_surface_in_the_slash_menu",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:test:skills_menu_headless",
+   "fix_unit": "pa-tui:test:skills_menu_headless",
+   "parent_body": "601082777ce2d89e791b656329fa7391ef4baa5f9399b2a58595285e6f558895",
+   "fix_body": "601082777ce2d89e791b656329fa7391ef4baa5f9399b2a58595285e6f558895"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

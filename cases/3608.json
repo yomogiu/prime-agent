@@ -1,0 +1,17 @@
+{
+ "pr": 3608,
+ "title": "fix(deps): bump rustls to 0.23.46 for RUSTSEC-2026-0346..0349",
+ "parent": "33da15a2c15c4e903c372f69ae8e1156d77d53da",
+ "fix": "d4b36cc27e039608ad1661186eec2d5e403807e4",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3608",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  "Cargo.lock"
+ ],
+ "tests": [],
+ "jobs": [
+  "cargo-metadata"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

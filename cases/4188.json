@@ -1,0 +1,217 @@
+{
+ "pr": 4188,
+ "title": "fix(kernel): raise the import error when an unavailable skill is used",
+ "parent": "cf91e5d2df35770a34ff9bcbea8a2f169bc759d2",
+ "fix": "2a2f53d1d45ec85eac74e045769e09d961e8e33f",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4188",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/skill-import-error-guard.md",
+  "crates/pa-core/src/kernel/bootstrap/runtime_code.rs",
+  "crates/pa-core/tests/kernel_python_skills_unavailable.rs",
+  "crates/pa-daemon/src/worker/tests/goal_tests.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/runtime_code.rs",
+   "name": "bootstrap_code_imports_skills",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "efe5204ca42a73e46290aae7ee86e4823c30e27c8b5cf1b783fe99b84eef3a06",
+   "fix_body": "efe5204ca42a73e46290aae7ee86e4823c30e27c8b5cf1b783fe99b84eef3a06"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/runtime_code.rs",
+   "name": "bootstrap_code_without_skills_binds_rlm",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "673d3012e68762f65bee3c6fd3c0207fb851667146437356a5bea3196abee1cb",
+   "fix_body": "673d3012e68762f65bee3c6fd3c0207fb851667146437356a5bea3196abee1cb"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/runtime_code.rs",
+   "name": "bootstrap_turns_the_bounded_bash_default_on_only_with_notices",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "8e51c48b048a952de35c81d84aa1e95b8efeeee1bfbc1063449dd444b7640280",
+   "fix_body": "8e51c48b048a952de35c81d84aa1e95b8efeeee1bfbc1063449dd444b7640280"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/runtime_code.rs",
+   "name": "parse_unavailable_python_skills_drops_non_string_and_empty_values",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "5d67cbe54d9b50da8142c76b5c70da53f4391e4849ba98c15d834769c560cb1e",
+   "fix_body": "5d67cbe54d9b50da8142c76b5c70da53f4391e4849ba98c15d834769c560cb1e"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/runtime_code.rs",
+   "name": "parse_unavailable_python_skills_table",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "c42f631bd1acd42aa6faa76882d928d7e41e84605567bb3691a05092ef128c41",
+   "fix_body": "c42f631bd1acd42aa6faa76882d928d7e41e84605567bb3691a05092ef128c41"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/skills_unavailable_notice.rs",
+   "name": "notice_names_each_failed_skill_and_its_error",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "4208db9e7eddeb913720840bfb092f6cf8aa4673e063c4e25c67eecd8b4ef0dc",
+   "fix_body": "4208db9e7eddeb913720840bfb092f6cf8aa4673e063c4e25c67eecd8b4ef0dc"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_lifecycle.rs",
+   "name": "host_requests_round_trip_to_registered_handlers",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_lifecycle",
+   "fix_unit": "pa-core:test:kernel_lifecycle",
+   "parent_body": "6029f68325ae1629fbccae1e0cb1025bae12e989c7120ed7dfbfbe6ba9542598",
+   "fix_body": "6029f68325ae1629fbccae1e0cb1025bae12e989c7120ed7dfbfbe6ba9542598"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_lifecycle.rs",
+   "name": "rlm_bootstrap_injects_the_kernel_surface",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_lifecycle",
+   "fix_unit": "pa-core:test:kernel_lifecycle",
+   "parent_body": "295b125cb85a0186d6f98d18051f135ee65ac87c75549c23f0a052535b2c2e90",
+   "fix_body": "295b125cb85a0186d6f98d18051f135ee65ac87c75549c23f0a052535b2c2e90"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_python_skills_unavailable.rs",
+   "name": "broken_skill_import_reports_and_healthy_skills_stay_silent",
+   "reason": "changed test",
+   "parent_unit": "pa-core:test:kernel_python_skills_unavailable",
+   "fix_unit": "pa-core:test:kernel_python_skills_unavailable",
+   "parent_body": "dbc72e91fe024e30cd1a238b4daf8f0189544748357171085f4224130d8f799c",
+   "fix_body": "2439f12bd9d9c61d3549158e13c5c99d7870e6230e393a0dc0f9a664a7580963"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_python_skills_unavailable.rs",
+   "name": "notice_rides_the_next_turn_as_model_context",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:kernel_python_skills_unavailable",
+   "fix_unit": "pa-core:test:kernel_python_skills_unavailable",
+   "parent_body": "9324a39f1739523dcf13294a8618bd9a7958614e166be068e6516df5c6d5f6a4",
+   "fix_body": "9324a39f1739523dcf13294a8618bd9a7958614e166be068e6516df5c6d5f6a4"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_restore_guards.rs",
+   "name": "post_restore_auto_snapshot_skips_until_a_real_cell_changes_the_namespace",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_restore_guards",
+   "fix_unit": "pa-core:test:kernel_restore_guards",
+   "parent_body": "9dc8d6724b6264d53e405461073a3c2211ac026e836f9403416642311e431fce",
+   "fix_body": "9dc8d6724b6264d53e405461073a3c2211ac026e836f9403416642311e431fce"
+  },
+  {
+   "path": "crates/pa-daemon/src/session_navigation.rs",
+   "name": "import_jsonl_answers_the_ts_file_not_found_error",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "f2be7386fc3bf04a53b548faee1045a76f75b308e39d8adb0d3e4b9cbab93e44",
+   "fix_body": "f2be7386fc3bf04a53b548faee1045a76f75b308e39d8adb0d3e4b9cbab93e44"
+  },
+  {
+   "path": "crates/pa-daemon/src/session_navigation.rs",
+   "name": "import_jsonl_answers_the_ts_missing_cwd_error_info",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "cd7eb4a819c64732dd9a25c245794f45098e59b7a5bad85d9b592683fd837d7e",
+   "fix_body": "cd7eb4a819c64732dd9a25c245794f45098e59b7a5bad85d9b592683fd837d7e"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests/goal_tests.rs",
+   "name": "compact_mint_persists_the_goal_state_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "d497a76003b8e5330307530ae8a794050caf14682754283e9ea16cbfacd10068",
+   "fix_body": "d497a76003b8e5330307530ae8a794050caf14682754283e9ea16cbfacd10068"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests/goal_tests.rs",
+   "name": "compact_with_active_goal_and_parked_work_skips_the_mint",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "b696b099fa96fbf4cda53831af7bb1d6ccaa3948fd1852b66c7067a7e647d659",
+   "fix_body": "b696b099fa96fbf4cda53831af7bb1d6ccaa3948fd1852b66c7067a7e647d659"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests/goal_tests.rs",
+   "name": "compact_with_active_goal_schedules_the_continue",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "5280009fa51da157e45f25eece1dcd4db5e29fa4869825ab8035a9a632f71b59",
+   "fix_body": "5280009fa51da157e45f25eece1dcd4db5e29fa4869825ab8035a9a632f71b59"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests/goal_tests.rs",
+   "name": "compact_with_paused_goal_never_continues",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "421a0965eeb881e726c0aec40944cfe457fa9a3f12b7ccbb916b24d3b1c1a431",
+   "fix_body": "421a0965eeb881e726c0aec40944cfe457fa9a3f12b7ccbb916b24d3b1c1a431"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests/goal_tests.rs",
+   "name": "goal_pause_withdraws_the_queued_continuation",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "eee30cdff1a433c1d3c25ba96b0202dfb6ce9e6bc15ad0b7b78fa20923d85cb8",
+   "fix_body": "eee30cdff1a433c1d3c25ba96b0202dfb6ce9e6bc15ad0b7b78fa20923d85cb8"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests/goal_tests.rs",
+   "name": "goal_turn_end_loop_runs_to_completion",
+   "reason": "changed test",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "736786bb2d3275108252f78dbbe8316426885d8e5b816cec91adf1aa1a9ff746",
+   "fix_body": "1eb678bf6848eca86ae8df678cfcba0ea81988590acd3bb775e9764227b39a53"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests/goal_tests.rs",
+   "name": "goal_update_events_mirror_the_durable_goal_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "bdd6d2be94aad012f233d1b0c0afc02dbed6e9bfe3a7e447ebeb84fb46333212",
+   "fix_body": "bdd6d2be94aad012f233d1b0c0afc02dbed6e9bfe3a7e447ebeb84fb46333212"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_import_rlm_without_env_does_not_raise",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "54e014922d33719b380317af92d50dfd5cd12c902e7d5bc5cc905c2084c38e50",
+   "fix_body": "54e014922d33719b380317af92d50dfd5cd12c902e7d5bc5cc905c2084c38e50"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_static_token_failure_is_the_kernel_unavailable_error",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "80f9b8b0f6be5b1b954df0bd2b4c6bf075457eb635796e2d0d8a15aee15b91a8",
+   "fix_body": "80f9b8b0f6be5b1b954df0bd2b4c6bf075457eb635796e2d0d8a15aee15b91a8"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

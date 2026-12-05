@@ -1,0 +1,252 @@
+{
+ "pr": 3247,
+ "title": "pa-tui: drain the kitty stack past the alt-screen leave at exit (herdr dead Ctrl+C/Ctrl+D fix)",
+ "parent": "e4f2e586b63d5351200a393bd05f5ab248477ce0",
+ "fix": "5784abc2aef523a78d5a8850a0c0be89883388b2",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3247",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-cli/tests/kitty_exit_routes_e2e/main.rs",
+  "crates/pa-tui/src/enhanced_keys.rs",
+  "crates/pa-tui/src/exit_restore.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/tests/interactive_daemon_e2e.rs",
+   "name": "tui_ctrl_s_stashes_and_restores_the_prompt_draft",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:interactive_daemon_e2e",
+   "fix_unit": "pa-cli:test:interactive_daemon_e2e",
+   "parent_body": "b9382ae8b6bae0dbac6a3d88d99fd330f1f2cf60591814ceb9728d4a9de5a04a",
+   "fix_body": "b9382ae8b6bae0dbac6a3d88d99fd330f1f2cf60591814ceb9728d4a9de5a04a"
+  },
+  {
+   "path": "crates/pa-cli/tests/kitty_exit_routes_e2e/main.rs",
+   "name": "every_exit_route_restores_the_kitty_mode",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:kitty_exit_routes_e2e",
+   "fix_unit": "pa-cli:test:kitty_exit_routes_e2e",
+   "parent_body": "2faba1b73167b284cdb6e9b645f07ba884e33ac0bc22b253590166b9385174fc",
+   "fix_body": "2faba1b73167b284cdb6e9b645f07ba884e33ac0bc22b253590166b9385174fc"
+  },
+  {
+   "path": "crates/pa-cli/tests/kitty_exit_routes_e2e/main.rs",
+   "name": "kitty_exit_child_mode",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:kitty_exit_routes_e2e",
+   "fix_unit": "pa-cli:test:kitty_exit_routes_e2e",
+   "parent_body": "2cbc469bd52d6de7ae445e9ffd622745eec73cbb842aa97d62d5aac35cc54c60",
+   "fix_body": "2cbc469bd52d6de7ae445e9ffd622745eec73cbb842aa97d62d5aac35cc54c60"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_click_clears_the_exit_hint_and_the_armed_delete_confirm",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "79ec617e37cf3279912c3bb4c5864c2f5e841e223e26377750d8c2d34a12f4e4",
+   "fix_body": "79ec617e37cf3279912c3bb4c5864c2f5e841e223e26377750d8c2d34a12f4e4"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_click_consumes_the_notice_panel_like_any_key",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3fc620b394aba92f42228f36026fd90f3cd9de7865a40278ecccf2e0e605a97d",
+   "fix_body": "3fc620b394aba92f42228f36026fd90f3cd9de7865a40278ecccf2e0e605a97d"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_dragged_release_never_opens_the_row",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5349eb5a65292158af4b954996188ac8a656366338175a08993636eb6b5b0f9e",
+   "fix_body": "5349eb5a65292158af4b954996188ac8a656366338175a08993636eb6b5b0f9e"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_fresh_press_re_records_the_click_row_after_a_lost_release",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "a224f5380560fb996f829a20f03073918b68ccb6ef762f5161fb1047d435eb16",
+   "fix_body": "a224f5380560fb996f829a20f03073918b68ccb6ef762f5161fb1047d435eb16"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_modified_press_never_opens_the_row",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "7dd46e1916acc9ad9335872f33356187624ac537fbd5d5272bb9f01a32648193",
+   "fix_body": "7dd46e1916acc9ad9335872f33356187624ac537fbd5d5272bb9f01a32648193"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_plain_click_selects_and_opens_the_row_under_it",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "0a3345cbfc329bead36a74f81d2cd70b39597f0f06f68d72ec5d7607e7cbbe17",
+   "fix_body": "0a3345cbfc329bead36a74f81d2cd70b39597f0f06f68d72ec5d7607e7cbbe17"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_release_on_another_row_never_opens",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e5c120267dd753c8f280a0e427cb8fd852d50930ce3b4e9544cbf42170bc870d",
+   "fix_body": "e5c120267dd753c8f280a0e427cb8fd852d50930ce3b4e9544cbf42170bc870d"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/cost_aggregates.rs",
+   "name": "aggregate_survives_the_click_surface_render_path",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d11b4112ef08df30c83a71e12f044d8a4a65d250b71c7755745dab369130616f",
+   "fix_body": "d11b4112ef08df30c83a71e12f044d8a4a65d250b71c7755745dab369130616f"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/entry_anchor.rs",
+   "name": "a_click_cancels_the_anchor_wait_and_opens_the_clicked_row",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f8ef4a978ecfc7ddd0e5a211b2528caea7baa725d27d22fa08013d15bfd86c23",
+   "fix_body": "f8ef4a978ecfc7ddd0e5a211b2528caea7baa725d27d22fa08013d15bfd86c23"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/hover_band.rs",
+   "name": "a_motion_hovers_the_row_under_the_mouse",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6dc299c49db36a2c6adeaae0ec3812525fd2df09b637f0d2a7f5e8ea70e5856a",
+   "fix_body": "6dc299c49db36a2c6adeaae0ec3812525fd2df09b637f0d2a7f5e8ea70e5856a"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/hover_band.rs",
+   "name": "a_motion_over_a_heading_or_hint_never_hovers",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "7b1c9f09673ce064cea1a805a4600a4c8c5e1d8cca2e6fab327a5c96d113004f",
+   "fix_body": "7b1c9f09673ce064cea1a805a4600a4c8c5e1d8cca2e6fab327a5c96d113004f"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/hover_band.rs",
+   "name": "hover_motions_never_disturb_the_click_grammar",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "67c2c04a91a84b004cdb322e821c2246644d676ee9133b8f735ce2940e207a10",
+   "fix_body": "67c2c04a91a84b004cdb322e821c2246644d676ee9133b8f735ce2940e207a10"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/hover_band.rs",
+   "name": "the_hover_and_the_selection_share_the_one_band_color",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "be5bc9449eba7db98f4aaedd735eea6e1613f1091bb1bb907b3e7562208ee71d",
+   "fix_body": "be5bc9449eba7db98f4aaedd735eea6e1613f1091bb1bb907b3e7562208ee71d"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/hover_band.rs",
+   "name": "the_merged_dropdown_rows_hover_like_every_row",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d95c34b690b7cab56f116c846089c89c47affccab634216e3c4925c65e67fb7d",
+   "fix_body": "d95c34b690b7cab56f116c846089c89c47affccab634216e3c4925c65e67fb7d"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/reply.rs",
+   "name": "a_click_off_the_target_disarms_like_a_key_move",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "370e99d9bae9f13de4eb4d93922160bd5c2721edcafc9e022d532d8bf2bf9912",
+   "fix_body": "370e99d9bae9f13de4eb4d93922160bd5c2721edcafc9e022d532d8bf2bf9912"
+  },
+  {
+   "path": "crates/pa-tui/src/config_selector.rs",
+   "name": "a_remapped_cancel_routes_ctrl_c_to_the_exit_binding",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "74675b39ab368a8b94fd935e71dd36c5806adf8d3e3e5911ebd78a321d1fa02e",
+   "fix_body": "74675b39ab368a8b94fd935e71dd36c5806adf8d3e3e5911ebd78a321d1fa02e"
+  },
+  {
+   "path": "crates/pa-tui/src/enhanced_keys.rs",
+   "name": "a_resume_re_applies_the_flags_from_the_recorded_capability",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "b091158054c976c8478ba8db40fde381617cde773c1d24cd02c88ffb29585417",
+   "fix_body": "b091158054c976c8478ba8db40fde381617cde773c1d24cd02c88ffb29585417"
+  },
+  {
+   "path": "crates/pa-tui/src/enhanced_keys.rs",
+   "name": "enable_disable_roundtrip_on_pipes_touches_no_state",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "591db2ab4b5db56d1a59ecf3b7667e6fb4deda6d10954074c4cec52d89d2aaf0",
+   "fix_body": "591db2ab4b5db56d1a59ecf3b7667e6fb4deda6d10954074c4cec52d89d2aaf0"
+  },
+  {
+   "path": "crates/pa-tui/src/enhanced_keys.rs",
+   "name": "release_for_exit_stands_a_late_probe_answer_down",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "a0ecf703527e8baa97debe5088dd8004694542077a15c2adb140d6be39a12c5f",
+   "fix_body": "a0ecf703527e8baa97debe5088dd8004694542077a15c2adb140d6be39a12c5f"
+  },
+  {
+   "path": "crates/pa-tui/src/mouse.rs",
+   "name": "decodes_ctrl_and_alt_modifiers",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "dd8b64de1ad478f94f3067ce68a25991c7772c70684a5cdf2f1b202513da458d",
+   "fix_body": "dd8b64de1ad478f94f3067ce68a25991c7772c70684a5cdf2f1b202513da458d"
+  },
+  {
+   "path": "crates/pa-tui/src/mouse_tracking.rs",
+   "name": "state_roundtrips_without_a_terminal",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "8d7b893603c3ab7ac9ac25748f488d7baf9a0d06d1cc9ed9e83a1c72d33cf001",
+   "fix_body": "8d7b893603c3ab7ac9ac25748f488d7baf9a0d06d1cc9ed9e83a1c72d33cf001"
+  },
+  {
+   "path": "crates/pa-tui/src/sequence_guard/tests.rs",
+   "name": "a_split_alt_ctrl_digit_reconstructs_the_combo",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "bfebfdf095dff1bc85d4a9d71182c976604b745604b52f8d9bb1c5dd4d7390bf",
+   "fix_body": "bfebfdf095dff1bc85d4a9d71182c976604b745604b52f8d9bb1c5dd4d7390bf"
+  },
+  {
+   "path": "crates/pa-tui/src/suspend.rs",
+   "name": "a_suspend_cycle_releases_and_re_applies_mouse_tracking",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "a4ce95324e2a83e8f618517f73b836f7d62ea7e48777a387b1cad77ec95bb4a6",
+   "fix_body": "a4ce95324e2a83e8f618517f73b836f7d62ea7e48777a387b1cad77ec95bb4a6"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

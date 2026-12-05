@@ -1,0 +1,237 @@
+{
+ "pr": 4231,
+ "title": "fix(daemon): set the compaction abort slot before compaction_start goes out",
+ "parent": "337232f308f288a3bed5089163bda02d07c81729",
+ "fix": "324fb57f9928392c4d58e99897cdd76c4be106c2",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4231",
+ "prior_screen": "Cases for choosing execution conditions",
+ "paths": [
+  ".changes/compaction-abort-slot.md",
+  "crates/pa-daemon/src/agent_engine/tests.rs",
+  "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+  "crates/pa-daemon/src/agent_engine/turn/boundary.rs",
+  "crates/pa-daemon/src/auto_compaction.rs",
+  "crates/pa-daemon/src/overflow_compaction.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "a_not_due_recheck_keeps_threshold_checks_armed",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "dece6ed4521a28e4fff544a4193699c64b00bce1ebe651923024e973dc59fc00",
+   "fix_body": "dece6ed4521a28e4fff544a4193699c64b00bce1ebe651923024e973dc59fc00"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "compact_session_command_emits_the_result_on_success",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "1079c47c18e6b192ee031831574fc15bcdef4c5c8de9f8b9bf182871f19dfe13",
+   "fix_body": "1079c47c18e6b192ee031831574fc15bcdef4c5c8de9f8b9bf182871f19dfe13"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "compact_session_command_emits_the_ts_event_pair_on_a_skip",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8763b8620990af7cdba387ee5a5fc3207165be36b5f7a3493f849138017c99da",
+   "fix_body": "8763b8620990af7cdba387ee5a5fc3207165be36b5f7a3493f849138017c99da"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "failed_mid_run_compaction_resumes_without_retrying_each_tool_round",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "e3925b5798cb9e5c77ba969c65ad5edb669ca33c75ed95cabc87d3b46c4a3d03",
+   "fix_body": "e3925b5798cb9e5c77ba969c65ad5edb669ca33c75ed95cabc87d3b46c4a3d03"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "low_custom_percentage_compacts_real_history_once_and_then_makes_progress",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "56048f1e6a46a5e7aa2ca88b220bdee2764dc7cf0c588f5d2a05e56e0acb42f9",
+   "fix_body": "56048f1e6a46a5e7aa2ca88b220bdee2764dc7cf0c588f5d2a05e56e0acb42f9"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "requested_compaction_aborted_mid_run_records_the_cancelled_outcome",
+   "reason": "historically identified test",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "43d638c414efcb95eb30033e3e16f78c6e535965945e4f76f452b5ef73c2de48",
+   "fix_body": "276cd97ef7e6ce7c0c00da14bbb294e5e563f18702c1bed40a4bf59060795020"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "requested_compaction_skip_records_the_durable_outcome_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "a4c4ee29b5d4573bbd966b34a9957a4557e9812a337b940269c2a0eac3c6c3a4",
+   "fix_body": "a4c4ee29b5d4573bbd966b34a9957a4557e9812a337b940269c2a0eac3c6c3a4"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "retire_clears_the_provider_target_for_the_replacement_build",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "f7cd68f3865d7febb4cf3409964ccfaa4fbea0996905778a0676653d560150f5",
+   "fix_body": "f7cd68f3865d7febb4cf3409964ccfaa4fbea0996905778a0676653d560150f5"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "threshold_below_the_headroom_stays_silent",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8b0db26ec42769ea43fe4358541a1889a4d99080aa2bd11b25b82b670e1f44e1",
+   "fix_body": "8b0db26ec42769ea43fe4358541a1889a4d99080aa2bd11b25b82b670e1f44e1"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "threshold_compaction_aborted_mid_run_records_the_cancelled_outcome",
+   "reason": "changed test",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "b2ac4d155e6bb9a43ffd1ce59f2875f6b9639b61bb9de442df06c831a3645635",
+   "fix_body": "31ee9abf3328d91db1e05c478b446cef563c6f9988bcfdc5083822be3563ccfb"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "threshold_compaction_stays_on_the_session_provider_after_a_resolution_drift",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "a1feb72088d526f029c896acdb39f62996384d11dc4861a9f670e337ecf9c797",
+   "fix_body": "a1feb72088d526f029c896acdb39f62996384d11dc4861a9f670e337ecf9c797"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "threshold_crossing_auto_compacts_with_the_event_pair",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "01e9e7363291bfbbebe46497371a0c92da799ac71ccff024525d6c0e3a5e33b1",
+   "fix_body": "01e9e7363291bfbbebe46497371a0c92da799ac71ccff024525d6c0e3a5e33b1"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "threshold_crossing_inside_one_run_compacts_before_the_next_model_turn",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8a1e86d31c14481524e30eb2177958a42b9e740f6953cf791bb1c846dc716dfd",
+   "fix_body": "8a1e86d31c14481524e30eb2177958a42b9e740f6953cf791bb1c846dc716dfd"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "threshold_skip_records_the_durable_outcome_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8d9b9670d3d8f1ff2b3b6c89ce8988a54bc0616c8a76cc8f2752abcc09048468",
+   "fix_body": "8d9b9670d3d8f1ff2b3b6c89ce8988a54bc0616c8a76cc8f2752abcc09048468"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/goal.rs",
+   "name": "recovered_engine_compaction_walk_sees_the_durable_history",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "7b6f47330641b976998321a3ca5457e7f835046525c4e095589900ae0f1b3393",
+   "fix_body": "7b6f47330641b976998321a3ca5457e7f835046525c4e095589900ae0f1b3393"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/turn/boundary.rs",
+   "name": "a_requested_refinement_without_children_refuses_visibly",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "58929a7af345145913bc5607236d3f3e949741bb66dbca6e5c52ecb02ca0a911",
+   "fix_body": "58929a7af345145913bc5607236d3f3e949741bb66dbca6e5c52ecb02ca0a911"
+  },
+  {
+   "path": "crates/pa-daemon/src/compaction_supervision.rs",
+   "name": "a_delayed_start_frame_carries_the_fallback_abort",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "9a271a6a4470e2920cb10216438b8b91dfa0368d16b9bb813b590e9083313a25",
+   "fix_body": "9a271a6a4470e2920cb10216438b8b91dfa0368d16b9bb813b590e9083313a25"
+  },
+  {
+   "path": "crates/pa-daemon/src/overflow_compaction.rs",
+   "name": "overflow_error_with_compaction_disabled_ends_without_recovery",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "89630ab3e05d3222518d4d7788a7e66242613154e51b7a12c71d4f9af34a6e16",
+   "fix_body": "89630ab3e05d3222518d4d7788a7e66242613154e51b7a12c71d4f9af34a6e16"
+  },
+  {
+   "path": "crates/pa-daemon/src/overflow_compaction.rs",
+   "name": "overflow_recovery_aborted_mid_run_records_the_cancelled_outcome",
+   "reason": "changed test",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "3fa34ccb9d18334148076767eb3ff56bcdd300a05577b8351eeac024b9a76f1c",
+   "fix_body": "d3bd1adfd0333b8600d7ef73c4c84ee7c2de6029c5c6a25574be3cc1019d6201"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_auto_compaction_fails_without_flipping_on_a_failed_save",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "adc76422eca58f151e66071fe0457a890f745e2f2d5a1a0c609989c684ab1f44",
+   "fix_body": "adc76422eca58f151e66071fe0457a890f745e2f2d5a1a0c609989c684ab1f44"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_auto_compaction_persists_the_toggle",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "e29fc485a49619ac69b290bd27c06d12736831d64bf9fbe8e76040a7c4c8d918",
+   "fix_body": "e29fc485a49619ac69b290bd27c06d12736831d64bf9fbe8e76040a7c4c8d918"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_auto_compaction_reaches_the_built_session",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "2748a1c0c86c19846596ffa48dcff7f419dba5472a8d191aa34fa5c0c055c73e",
+   "fix_body": "2748a1c0c86c19846596ffa48dcff7f419dba5472a8d191aa34fa5c0c055c73e"
+  },
+  {
+   "path": "crates/pa-daemon/tests/compaction_abort_e2e.rs",
+   "name": "abort_compaction_cancels_a_prompt_route_compact",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:compaction_abort_e2e",
+   "fix_unit": "pa-daemon:test:compaction_abort_e2e",
+   "parent_body": "4c42cdd85be134c36b1e65e6be740927b421da2599d6ae7ab675f20fe4e85157",
+   "fix_body": "4c42cdd85be134c36b1e65e6be740927b421da2599d6ae7ab675f20fe4e85157"
+  },
+  {
+   "path": "crates/pa-daemon/tests/supervisor_e2e/side_questions.rs",
+   "name": "side_questions_start_abort_and_events_scripted",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:supervisor_e2e",
+   "fix_unit": "pa-daemon:test:supervisor_e2e",
+   "parent_body": "53e2b34fb503e27842eb9d4eccbbf0cd58178c8817c0197dc29694908174bb7b",
+   "fix_body": "53e2b34fb503e27842eb9d4eccbbf0cd58178c8817c0197dc29694908174bb7b"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

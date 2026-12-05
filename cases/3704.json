@@ -1,0 +1,19 @@
+{
+ "pr": 3704,
+ "title": "fix: keep a keystroke that lands in the same poll as a resize (vendored crossterm)",
+ "parent": "824da28927b5f1825b46d547cf18b27167ff6963",
+ "fix": "8d58cc8fa205f746988dd81348b448640ee70bfa",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3704",
+ "prior_screen": "Controls for missing, changed, or later coverage",
+ "paths": [
+  "vendor/crossterm/PRIME_AGENT_PATCH.md",
+  "vendor/crossterm/src/event/source/unix/mio.rs"
+ ],
+ "tests": [],
+ "jobs": [
+  "lifecycle:check_private_default_frames.py",
+  "vendor-keystroke-test"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

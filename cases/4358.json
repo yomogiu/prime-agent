@@ -1,0 +1,188 @@
+{
+ "pr": 4358,
+ "title": "fix(models): polish Prime Inference cross-spec join, display names, and reparse retry",
+ "parent": "df4ba196f0bf096995af8fb9036229da62863055",
+ "fix": "7c535beb0a3f8e91d45ab8f475ac2f7551730662",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4358",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/pi-cross-specs-polish.md",
+  "crates/pa-models/src/prime_inference.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "anthropic_entries_get_cache_economics",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "3ea1187665a26bdd91ee26b698342e1583afbbc64b1d8f438da01fbd5079bc13",
+   "fix_body": "3ea1187665a26bdd91ee26b698342e1583afbbc64b1d8f438da01fbd5079bc13"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "build_gates_on_coverage",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "b1b4c24eeea237f103480f3c800329e408ef716eaae05b2ffd2fa5c44cb72e1d",
+   "fix_body": "b1b4c24eeea237f103480f3c800329e408ef716eaae05b2ffd2fa5c44cb72e1d"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "cross_index_matches_dot_version_to_dash_native_with_exact_precedence",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-models:lib",
+   "parent_body": null,
+   "fix_body": "c4ee441ef16d9685d077a1311aaa0b3a0a42f3be9c8a158e49f802e26479a4dc"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "cross_index_prefers_native_provider_id_over_aggregator_full_id",
+   "reason": "changed test",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "0902053fcf1662fc48ece17dfa06ece5d1c717ea99166f8f2f0d11585b8a92b6",
+   "fix_body": "e644165dab861af03908a80e74d11a04609082d55facf1fabd6629872c6f8b4a"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "ensure_current_cross_specs_retries_after_concurrent_overwrite",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-models:lib",
+   "parent_body": null,
+   "fix_body": "b42636aefd8918befc4355e0e53337b4bca576f2ad372d98e5122a43867fafeb"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "gateway_rows_adopt_native_cross_spec_names_but_not_aggregator_names",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-models:lib",
+   "parent_body": null,
+   "fix_body": "4dbbf32fd542f95331d4ff99c7ec624ae513f70f075d649474627d92af11ae98"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "live_declarations_rebuild_reasoning_controls",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "a5ec7b4fbf83493815e06cbb77585916251042273d565738db0a24a9b48ff8c1",
+   "fix_body": "a5ec7b4fbf83493815e06cbb77585916251042273d565738db0a24a9b48ff8c1"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "merge_swaps_the_prime_section",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "fd04d44a3ccfe999e1ba1dfbaa962bc35bd2ea51f6ce260272908cd2f1c42095",
+   "fix_body": "fd04d44a3ccfe999e1ba1dfbaa962bc35bd2ea51f6ce260272908cd2f1c42095"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "null_specs_rows_fall_back_to_templates_and_pass_the_gate",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "785f97e6c2f095cad4bab0c19ef9ba3f42f079843b6340f3090607e619f44623",
+   "fix_body": "785f97e6c2f095cad4bab0c19ef9ba3f42f079843b6340f3090607e619f44623"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "null_specs_rows_without_a_template_adopt_provider_catalog_specs",
+   "reason": "changed test",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "c47202059136d666895d6a7b9980201b79ec50e5a389f5c3a1694d82b75124a9",
+   "fix_body": "393c21e63b75b69777d47ad4098e5b1c9c167b31877b142b156c5ddc1576cad9"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "parse_drops_bad_entries_and_rejects_duplicates",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "c3ef36994473b4ba499e100fa232fa3758d49c86777555535a0ea01e02b58e7b",
+   "fix_body": "c3ef36994473b4ba499e100fa232fa3758d49c86777555535a0ea01e02b58e7b"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "parses_and_sanitizes_live_reasoning_declarations",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "8abff6ef5995b030adfe08dd2c3af8caba8755218327e0fab3e2190d85158276",
+   "fix_body": "8abff6ef5995b030adfe08dd2c3af8caba8755218327e0fab3e2190d85158276"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "serving_class_parses_and_carries_into_the_built_model",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "0bd53587b32e4b761474164d8f76659a6216209d2ca24a56771eea5b32a5ba47",
+   "fix_body": "0bd53587b32e4b761474164d8f76659a6216209d2ca24a56771eea5b32a5ba47"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "the_cross_index_loads_from_the_provider_cache_file",
+   "reason": "changed test",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "adf927e8573011b732573f1e82dce801e066924f8dc24dfb9509af9e00b898ae",
+   "fix_body": "8070e479f776a255ec3dd26756a3e4ed1162dba074ec6fb5a178cc62a738a781"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "the_cross_index_reloads_when_the_provider_cache_file_changes",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "1780c6977f0d04dc491cfdfbba1fc0be6a940448e852cc9c8013d45a855c07a8",
+   "fix_body": "1780c6977f0d04dc491cfdfbba1fc0be6a940448e852cc9c8013d45a855c07a8"
+  },
+  {
+   "path": "crates/pa-models/tests/refresh_compat.rs",
+   "name": "prime_inference_cache_is_scope_keyed_and_isolated",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-models:test:refresh_compat",
+   "fix_unit": "pa-models:test:refresh_compat",
+   "parent_body": "3f6e4596a4abdb3d324917352180b6c0a5e8f69295fd197df954daa6c5792f71",
+   "fix_body": "3f6e4596a4abdb3d324917352180b6c0a5e8f69295fd197df954daa6c5792f71"
+  },
+  {
+   "path": "crates/pa-models/tests/refresh_compat.rs",
+   "name": "prime_inference_get_reparses_when_provider_catalog_updates",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-models:test:refresh_compat",
+   "fix_unit": "pa-models:test:refresh_compat",
+   "parent_body": "3475e5b54a841ccc0395b7943db8e4538df264b1939e30e1ad24c0eff4f8a736",
+   "fix_body": "3475e5b54a841ccc0395b7943db8e4538df264b1939e30e1ad24c0eff4f8a736"
+  },
+  {
+   "path": "crates/pa-models/tests/refresh_compat.rs",
+   "name": "prime_inference_not_modified_refresh_reparses_when_provider_catalog_updates",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-models:test:refresh_compat",
+   "fix_unit": "pa-models:test:refresh_compat",
+   "parent_body": "7eb2aba24db806f48b5fdee53443c06e22223f3a8942f04f0645f5ee80a82337",
+   "fix_body": "7eb2aba24db806f48b5fdee53443c06e22223f3a8942f04f0645f5ee80a82337"
+  },
+  {
+   "path": "crates/pa-models/tests/refresh_compat.rs",
+   "name": "unauthorized_prime_inference_clears_only_that_scope",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-models:test:refresh_compat",
+   "fix_unit": "pa-models:test:refresh_compat",
+   "parent_body": "dc063b5efd00353988d7f7582d724e220ec69a1e3e881f432d36c81f24895f0c",
+   "fix_body": "dc063b5efd00353988d7f7582d724e220ec69a1e3e881f432d36c81f24895f0c"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

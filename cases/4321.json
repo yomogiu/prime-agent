@@ -1,0 +1,213 @@
+{
+ "pr": 4321,
+ "title": "fix(daemon): carry the transport setting onto every request that did not pin one",
+ "parent": "a4689cfa31c7164152d323f24eb5cc6181d4b9ab",
+ "fix": "8482a8f33a275ee224a2ae00cfaef5bbe64678dd",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4321",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/transport-reaches-requests.md",
+  "crates/pa-core/src/settings/types.rs",
+  "crates/pa-daemon/src/agent_engine.rs",
+  "crates/pa-daemon/src/agent_engine/lifecycle.rs",
+  "crates/pa-daemon/src/agent_engine/session_engine_impl.rs",
+  "crates/pa-daemon/src/agent_engine/tests.rs",
+  "crates/pa-daemon/src/agent_engine/tests/transport.rs",
+  "crates/pa-daemon/src/engine.rs",
+  "crates/pa-daemon/src/setting_switches.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/auth/prime_inference.rs",
+   "name": "the_reqwest_transport_sends_the_ts_request",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "e7fb94d52c32b732d0466a00105a333510ce2a815185878c52326a6c93c3c79e",
+   "fix_body": "e7fb94d52c32b732d0466a00105a333510ce2a815185878c52326a6c93c3c79e"
+  },
+  {
+   "path": "crates/pa-daemon/src/acp/mod.rs",
+   "name": "transport_failures_carry_the_model_transport_contract",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "78143c4ef581bd8339f07412614d97d2d03383f8554f0812c84d1aa3aff9827c",
+   "fix_body": "78143c4ef581bd8339f07412614d97d2d03383f8554f0812c84d1aa3aff9827c"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_corrupt_auth_store_keeps_serving_the_last_read_credential",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "6d2fffa897f7602fba64543ff0d0a12731920e30295cb31099e1e7cb6fdaccc6",
+   "fix_body": "6d2fffa897f7602fba64543ff0d0a12731920e30295cb31099e1e7cb6fdaccc6"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_create_config_key_keeps_serving_while_the_store_read_fails",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "a393f2d8a5666fda2bfd70dd3e5f6d046c19e60681880e4bd91ec7df2ba326e0",
+   "fix_body": "a393f2d8a5666fda2bfd70dd3e5f6d046c19e60681880e4bd91ec7df2ba326e0"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_failed_prime_command_key_never_runs_for_another_providers_call",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "0b5c7c19ffe6b4e421b7f3041d53c1f2d9091816c135b31241195350065f02ef",
+   "fix_body": "0b5c7c19ffe6b4e421b7f3041d53c1f2d9091816c135b31241195350065f02ef"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_failed_refresh_makes_one_attempt_per_resolution",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "a7912273c30fa019ed34ad411e22cfc6b1d062dd04c3acea3388838811fcbed7",
+   "fix_body": "a7912273c30fa019ed34ad411e22cfc6b1d062dd04c3acea3388838811fcbed7"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_failed_serving_command_key_resolves_once_per_call",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "abde9fd048a4966ec5927a2476884d91e0d6f46e25b55c1c8d71cccd8464abc9",
+   "fix_body": "abde9fd048a4966ec5927a2476884d91e0d6f46e25b55c1c8d71cccd8464abc9"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_held_document_lock_keeps_serving_the_last_read_credential",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "0fd433ace4b9457dc3f5483720f811539c9a206f7ce29cd961240f7748e88db4",
+   "fix_body": "0fd433ace4b9457dc3f5483720f811539c9a206f7ce29cd961240f7748e88db4"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_logout_serves_the_fallback_key_never_the_captured_pair",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "e71f4078a2f9e73e4eb4046dcd68f402f2238389dc7629bc633d208fe94afe13",
+   "fix_body": "e71f4078a2f9e73e4eb4046dcd68f402f2238389dc7629bc633d208fe94afe13"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_mid_session_xai_login_never_switches_a_create_config_key_session",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "5c957b34f36e162cad79013723374443b25c31eccebac1b96a673d208b16e68d",
+   "fix_body": "5c957b34f36e162cad79013723374443b25c31eccebac1b96a673d208b16e68d"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_mid_session_xai_login_switches_the_request_model_live",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "f2a4a9b8f7eaa72ae72117cbe46554bd0bdd3d325e2aa4f3204130b9546597cd",
+   "fix_body": "f2a4a9b8f7eaa72ae72117cbe46554bd0bdd3d325e2aa4f3204130b9546597cd"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_mid_session_xai_logout_serves_the_api_key_shape_never_the_captured_token",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "72bdb75155a5f57e5aaeca51d7221526fed1b2a6d2b8cf255474046c2f9aa2bb",
+   "fix_body": "72bdb75155a5f57e5aaeca51d7221526fed1b2a6d2b8cf255474046c2f9aa2bb"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_prime_command_key_never_runs_for_another_providers_call",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "d0f59df2bca69aa46c96015e5aa05430db48c74645722541295444bea47ac078",
+   "fix_body": "d0f59df2bca69aa46c96015e5aa05430db48c74645722541295444bea47ac078"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_stored_command_key_resolves_once_and_never_re_runs_per_call",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "56f528781098cc7347fd473d5ce76807928d116bb9b3ecda1213dcaf6bf410e2",
+   "fix_body": "56f528781098cc7347fd473d5ce76807928d116bb9b3ecda1213dcaf6bf410e2"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "an_expired_credential_refreshes_and_serves_the_live_session",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "432179f642f861dbdd8f837296d8e9dc967098b1dd42757b0afb80cfaf655146",
+   "fix_body": "432179f642f861dbdd8f837296d8e9dc967098b1dd42757b0afb80cfaf655146"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "an_expired_credential_without_a_refresh_path_serves_the_fallback_key",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8ebbb306f49228aeb5e65b88b20d0a419342687e2740e8038de49afa12fff219",
+   "fix_body": "8ebbb306f49228aeb5e65b88b20d0a419342687e2740e8038de49afa12fff219"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "the_built_sessions_stream_picks_up_an_external_reauth_per_call",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "d63da2c2608a7f11ea608e68a266d651dd9771dc0738f98ce879c1a32a70aafc",
+   "fix_body": "d63da2c2608a7f11ea608e68a266d651dd9771dc0738f98ce879c1a32a70aafc"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "the_create_config_key_override_never_store_swaps",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "fad0467161606f65b1fc74de4cebed6a846781a8786d369e0e5639582f2ba8b5",
+   "fix_body": "fad0467161606f65b1fc74de4cebed6a846781a8786d369e0e5639582f2ba8b5"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/transport.rs",
+   "name": "unpinned_requests_carry_the_transport_setting_and_follow_a_live_switch",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "db4dba17312d23b96eadd1e3dc4024654cb2240c8ea461e2a6346cfe4498e102"
+  },
+  {
+   "path": "crates/pa-daemon/src/decision_engine.rs",
+   "name": "the_kickoff_replies_ready_and_every_request_answers",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "94afd1e0038ee5aaba4f9fcd9eb2140759c92239b25e91f3ac6752d2b61c572c",
+   "fix_body": "94afd1e0038ee5aaba4f9fcd9eb2140759c92239b25e91f3ac6752d2b61c572c"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_transport_persists_the_setting",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "808618e947c5683bef95b8ac9053cb16a6cb092d94c6a44ebb36f273815e0514",
+   "fix_body": "808618e947c5683bef95b8ac9053cb16a6cb092d94c6a44ebb36f273815e0514"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

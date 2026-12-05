@@ -1,0 +1,281 @@
+{
+ "pr": 3750,
+ "title": "bedrock: fix credential_process profiles, sigv4 signing, empty streams and claude 5 caching",
+ "parent": "e2229869b719ce1698f67d21947eccab26d2ddaa",
+ "fix": "100e7053374b2bac188387652397820564cf92df",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3750",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-ai/src/providers/bedrock/auth.rs",
+  "crates/pa-ai/src/providers/bedrock/convert.rs",
+  "crates/pa-ai/src/providers/bedrock/credential_process.rs",
+  "crates/pa-ai/src/providers/bedrock/events.rs",
+  "crates/pa-ai/src/providers/bedrock/mod.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/auth.rs",
+   "name": "canonical_request_has_an_empty_query_line_and_double_encodes_the_path",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "068f628a5ceda69885e013212f69812e0109a8d7692aa1aa14ab71a6e8a162d7"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/auth.rs",
+   "name": "file_overrides_apply_with_or_without_a_home_directory",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "ea10732d47bc0d7b2d3c1093ca345305bc634646a9c856da82e739af49a4edee"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/auth.rs",
+   "name": "signature_matches_the_aws_sdk_for_a_converse_stream_request",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "de57c4d81a2e7f810979c08577563425b18f2a2916b29427b397cae01d9b068b"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/auth.rs",
+   "name": "signature_matches_the_aws_sdk_with_a_session_token_and_metadata_header",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "43bb74493ee64b9c8b9b0b327de4baccb8e294870bfdb533a5646b42bcadd6bf"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/auth.rs",
+   "name": "the_profile_region_comes_from_the_config_file_override_without_a_home_directory",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "f3670777746c01070bb1e84df8c460bcddde41af004d0fb0f81fb3b64386f9fa"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/convert.rs",
+   "name": "bedrock_always_on_models_reject_sampling_params",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "e1b61776268c795cc3b1d6eda8e9cda4b30902ca7b43ee7593a375ea14e29de2",
+   "fix_body": "e1b61776268c795cc3b1d6eda8e9cda4b30902ca7b43ee7593a375ea14e29de2"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/convert.rs",
+   "name": "bedrock_haiku_5_uses_adaptive_thinking",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "54aa9d11a45c75e8af91474ac170b140f7a88405a708c22bfdb8c15751103167",
+   "fix_body": "54aa9d11a45c75e8af91474ac170b140f7a88405a708c22bfdb8c15751103167"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/convert.rs",
+   "name": "bedrock_optional_thinking_models_keep_sampling_params",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "3fdb13743f190d561e769ddbb85178f634046d0048e6cca3301e1e66bd043da3",
+   "fix_body": "3fdb13743f190d561e769ddbb85178f634046d0048e6cca3301e1e66bd043da3"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/convert.rs",
+   "name": "claude_5_and_later_get_cache_points_like_the_4_family",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "aae5d50c7e09da8b64d5cd94ed3b5e6c5031cbf4854a17203ddc224c80534a35"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/convert.rs",
+   "name": "older_claude_ids_still_do_not",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "6ce1765d49fa92a853e6695ab6bd86c641a146ee417efe140eccfaf088369fcc"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/credential_process.rs",
+   "name": "a_changed_command_does_not_reuse_the_old_commands_credentials",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "7008cf743e12bf46df57a9e4f3eac5f37653734edd1c271feabf1a6ae1b4bc7b"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/credential_process.rs",
+   "name": "a_credential_process_profile_runs_its_stub_script_once",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "f446025593fc343040ac20fc3f66344c1539a8474d806056bd60e45e6be0dfc5"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/credential_process.rs",
+   "name": "a_failing_or_malformed_process_yields_no_credentials",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "536963f9991602dd4b8d503f0e282a1a86f8f5c8e856ed8c5349942ed653cd59"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/credential_process.rs",
+   "name": "a_quoted_windows_command_path_and_argument_run",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "19411c676dad6e2def9493cf09d883aff7419eae60df1687861420714f140ca0"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/credential_process.rs",
+   "name": "dropping_a_stalled_resolution_kills_the_process",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "2246ab9d1f3dc85ec53fb16e1cb1547b588799013d259515cdc75c68b423f0a1"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/credential_process.rs",
+   "name": "expiring_process_credentials_are_refreshed",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "1491ca5d06c9d0c028b99cb4f135e4d97375b7cbc9a12dbf745f1a6b20438272"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/credential_process.rs",
+   "name": "finds_the_command_for_the_named_profile_only",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "be9c0458587d0138b8952769107a55c22da35317d72d9d5f3995c4fae1bb8e4c"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/credential_process.rs",
+   "name": "parses_rfc3339_timestamps",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "6d3cb4629b6da29f12c4de4b1cba8a5c4a825e05e60b29d3065c6a763e50ffcc"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/events.rs",
+   "name": "a_metadata_only_wire_stream_still_records_usage",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "541068b628e5d5ac02ff7d9ec224354b9d62b7e3067a354d71c17526cc4c2669"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/events.rs",
+   "name": "bare_wire_payloads_produce_text_usage_and_stop_reason",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "2c13f077e9ced51baf2c46329898df6766287fb44582f3daa00294a4dd279f84"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/events.rs",
+   "name": "event_payloads_are_wrapped_and_exception_and_headerless_payloads_pass_through",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "e29eae5bfbbf78953f47ffdedfa662300d28d3cbc1440bbc7534345a75213a9d"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/events.rs",
+   "name": "metadata_usage_total_tokens_explicit_zero_falls_back_to_sum",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "b41eb7a469a1d081ab9e36d2f51f79c3ea7fed95a37af28af8f283edc7962aba",
+   "fix_body": "b41eb7a469a1d081ab9e36d2f51f79c3ea7fed95a37af28af8f283edc7962aba"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/mod.rs",
+   "name": "bedrock_connection_error_text",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "8fdb914ca169c8e0094ef528c8079fb3c1afe78cf9dd3077aa5223e70071b8cb",
+   "fix_body": "8fdb914ca169c8e0094ef528c8079fb3c1afe78cf9dd3077aa5223e70071b8cb"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/mod.rs",
+   "name": "bedrock_exception_message_shape",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "c432428a7eb4c2e458fd7812d820e526cfc7dbcb8fb1bc9adbe933330ff9d1f4",
+   "fix_body": "c432428a7eb4c2e458fd7812d820e526cfc7dbcb8fb1bc9adbe933330ff9d1f4"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/mod.rs",
+   "name": "bedrock_http_error_generic_fallback",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "85b343603462e974641bb2670aa486226d847636a82c26f7e2dad24d4eb2dea7",
+   "fix_body": "85b343603462e974641bb2670aa486226d847636a82c26f7e2dad24d4eb2dea7"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/mod.rs",
+   "name": "bedrock_http_error_prefix_shape",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "7db1989bba9cd984b8b9810a25c9d70ed7abfde62e551df15f754d6ea3cfb4a9",
+   "fix_body": "7db1989bba9cd984b8b9810a25c9d70ed7abfde62e551df15f754d6ea3cfb4a9"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/mod.rs",
+   "name": "bedrock_throttling_error_classifies",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "f052d9bb6364589cbd374c5f375589eafe397eb6355799bf0745ecabd0155a22",
+   "fix_body": "f052d9bb6364589cbd374c5f375589eafe397eb6355799bf0745ecabd0155a22"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/manager/events.rs",
+   "name": "background_work_settlement_fires_once_and_ignores_malformed_releases",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d666847e0f334972bddebd3b954713cb29681eca78250b176570311bc7b9026e",
+   "fix_body": "d666847e0f334972bddebd3b954713cb29681eca78250b176570311bc7b9026e"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/orphan_journal.rs",
+   "name": "civil_conversion_known_dates",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "74e50690d228c3c11fc6e2b234c6b3f28a1a564188925b5bba070887b036b4e5",
+   "fix_body": "74e50690d228c3c11fc6e2b234c6b3f28a1a564188925b5bba070887b036b4e5"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

@@ -1,0 +1,30 @@
+{
+ "pr": 4157,
+ "title": "fix(auth): an explicit --api-key serves only its own provider, and a 401 on it hints at a stored subscription",
+ "parent": "c83ae783a4c3baf575c9220457652f9c4fe6e00e",
+ "fix": "6e4b69da29d8518f8acde86becd9c70910e7a296",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4157",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  ".changes/fix-auth-reload-on-401-20261122.md",
+  "crates/pa-core/src/auth/manager.rs",
+  "crates/pa-core/src/auth/manager/lookup.rs",
+  "crates/pa-core/src/auth/manager/tests.rs",
+  "crates/pa-core/src/auth/mod.rs",
+  "crates/pa-core/src/session_engine/auto_retry/tests.rs",
+  "crates/pa-daemon/src/agent_engine.rs",
+  "crates/pa-daemon/src/agent_engine/lifecycle.rs",
+  "crates/pa-daemon/src/agent_engine/model.rs",
+  "crates/pa-daemon/src/agent_engine/session_engine_impl.rs",
+  "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+  "crates/pa-daemon/src/agent_engine/turn/model.rs",
+  "crates/pa-daemon/src/image_route.rs"
+ ],
+ "tests": [],
+ "jobs": [
+  "cargo-check:pa-core",
+  "cargo-check:pa-daemon"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

@@ -1,0 +1,241 @@
+{
+ "pr": 3520,
+ "title": "fix the telemetry test race in ci",
+ "parent": "8fd44c25b31be27ad1db39304191f45fbcf0ff29",
+ "fix": "f14db8553a3852c22dbcfcdc0392616b37127ee5",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3520",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-core/src/session_engine/telemetry/tests.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "a_cancelled_retry_never_absorbs_the_next_turn",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "a526266ba406f016f491219a27e6bd2ae58e9654342330400eb6bb2a1df35da5",
+   "fix_body": "a526266ba406f016f491219a27e6bd2ae58e9654342330400eb6bb2a1df35da5"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "a_disable_lands_even_when_the_telemetry_state_is_unusable",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "a8afd3f9d8e3fa5c1546bcb8f984c845be0bc6100c8cd265d5e8408254278062",
+   "fix_body": "a8afd3f9d8e3fa5c1546bcb8f984c845be0bc6100c8cd265d5e8408254278062"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "a_disable_on_a_fresh_install_never_mints_the_install_id",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "619cc896ebb3451e52344240a19a14da4abe14de2f87ab19f711d7bf1122865b",
+   "fix_body": "619cc896ebb3451e52344240a19a14da4abe14de2f87ab19f711d7bf1122865b"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "a_run_active_when_telemetry_turns_off_is_severed_not_merged",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "83e829a204534828bcac7f7dbb4555ac3be2512b15033281e4376d5057b2f805",
+   "fix_body": "83e829a204534828bcac7f7dbb4555ac3be2512b15033281e4376d5057b2f805"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "bot_edges_the_trigger_lands_and_terminal_outcome_maps",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "f9b992962a8e4c986a64e4e422e42a0942b92ce681315aec217c14f9dca2b604",
+   "fix_body": "f9b992962a8e4c986a64e4e422e42a0942b92ce681315aec217c14f9dca2b604"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "build_client_reuses_the_ts_installation_id_and_mirrors",
+   "reason": "changed test",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b87b38860be8794806e39af49b453d4428b1285a8115d600d5df8731e06a7710",
+   "fix_body": "2ee13257c2ccd892cf962930716cc8ede094a989e99d54dd2898eb739c2da904"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "compaction_between_runs_is_not_counted",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "1dc0e4cc98d0dadd1c91b351f13cfdc0d6c643254108f663481750210da70fd8",
+   "fix_body": "1dc0e4cc98d0dadd1c91b351f13cfdc0d6c643254108f663481750210da70fd8"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "continuation_run_reports_continuation_trigger",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "7c9abcb244d95a24916b63104f759d090e76b6415a9d303c031b492cabe7179a",
+   "fix_body": "7c9abcb244d95a24916b63104f759d090e76b6415a9d303c031b492cabe7179a"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "emits_aggregate_metrics_without_content",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "1ddd668e3e5fa81e8d9b60ecbbd93b0d49db804147ac5fb41db5229af112994e",
+   "fix_body": "1ddd668e3e5fa81e8d9b60ecbbd93b0d49db804147ac5fb41db5229af112994e"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "error_and_aborted_outcomes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "75adbbf8fbb8082c54990a0d2127d1d95cb8c0b00a45197ea12b262a161c19ad",
+   "fix_body": "75adbbf8fbb8082c54990a0d2127d1d95cb8c0b00a45197ea12b262a161c19ad"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "error_categories",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "e5845a867f7e6c2a596620f962ec00068df2e13a43a177dafc911f60c396fc42",
+   "fix_body": "e5845a867f7e6c2a596620f962ec00068df2e13a43a177dafc911f60c396fc42"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "exhausted_retries_are_one_failed_run",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "10ce11a8556daa06875ba4c496d39ea96227dc7580e17de1202e7bafcd55691e",
+   "fix_body": "10ce11a8556daa06875ba4c496d39ea96227dc7580e17de1202e7bafcd55691e"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "legacy_events_reach_the_analytics_endpoint_in_the_ts_shape",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "64300ad83f8deae86c2e1849f90a6ef5cf254646935ecef5083543156b64872c",
+   "fix_body": "64300ad83f8deae86c2e1849f90a6ef5cf254646935ecef5083543156b64872c"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "multiple_runs_merge_into_session_totals",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "344fb105d770ab534b0f5f9e98c6eaa51367b61932c40be88ad82a4cbaecf854",
+   "fix_body": "344fb105d770ab534b0f5f9e98c6eaa51367b61932c40be88ad82a4cbaecf854"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "off_period_run_facts_never_send",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "3f188342161d67f74150a2433f458319e902d07ec128d0c36fea6c05469522e9",
+   "fix_body": "3f188342161d67f74150a2433f458319e902d07ec128d0c36fea6c05469522e9"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "off_period_session_counters_never_count",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "cb4446717447e7cfe54f34380a53886a07a1476ee4191f536e11df1a3d64afae",
+   "fix_body": "cb4446717447e7cfe54f34380a53886a07a1476ee4191f536e11df1a3d64afae"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "post_run_compaction_counts_into_the_open_run",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "4d45a3d870abb9ecafdefc0f3e3405d7c8826ff7c7b2b55e2f336267b41020e2",
+   "fix_body": "4d45a3d870abb9ecafdefc0f3e3405d7c8826ff7c7b2b55e2f336267b41020e2"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "provider_and_model_categories",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "982e82c0aaf863c885cc373d59048bae60a738c98aafb19a2a6ffb878c47ec6e",
+   "fix_body": "982e82c0aaf863c885cc373d59048bae60a738c98aafb19a2a6ffb878c47ec6e"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "recording_switch_flips_immediately_with_the_settings",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b1571789525524689631fed2ddfa7747de0bfb07e13da7e3c1eed9eae36fbd05",
+   "fix_body": "b1571789525524689631fed2ddfa7747de0bfb07e13da7e3c1eed9eae36fbd05"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "retries_fold_into_one_run_that_succeeds",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "27ce890948bd288e4632c412d00ef6bd1e7965ed077cf8b91216bfe48d7cff22",
+   "fix_body": "27ce890948bd288e4632c412d00ef6bd1e7965ed077cf8b91216bfe48d7cff22"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "run_completed_v2_enrichment",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "aad30bf73b32b78700073015cf9064fae01b6a6f0d870d4402eed89e0cdc2a73",
+   "fix_body": "aad30bf73b32b78700073015cf9064fae01b6a6f0d870d4402eed89e0cdc2a73"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "session_counters_ride_session_ended",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "137e4334c6e3225da75a5e393d4d865282827d07304c107406c0e961f6892473",
+   "fix_body": "137e4334c6e3225da75a5e393d4d865282827d07304c107406c0e961f6892473"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "stream_gap_tracks_the_largest_quiet_stretch",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "9813156e37c2b07e5cd1e485dafb1b2b42bc2898456856569ebccba46f35aaec",
+   "fix_body": "9813156e37c2b07e5cd1e485dafb1b2b42bc2898456856569ebccba46f35aaec"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "the_prompt_trigger_and_run_index_ride_the_completed_run",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "013f6362f29108c66ce04255fd16134335edbda1c379e3ff110e8bf505565d50",
+   "fix_body": "013f6362f29108c66ce04255fd16134335edbda1c379e3ff110e8bf505565d50"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "tool_calls_fold_into_run_aggregates",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "5100f2209b542ea8fb6e440dc2ecf8ff864d48e8341e0b5c3e4e7b45693395d6",
+   "fix_body": "5100f2209b542ea8fb6e440dc2ecf8ff864d48e8341e0b5c3e4e7b45693395d6"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

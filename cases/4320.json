@@ -1,0 +1,21 @@
+{
+ "pr": 4320,
+ "title": "fix(update): refuse an insecure update URL",
+ "parent": "dadffb7842bd93287a3a31b12784bf10b60d77b4",
+ "fix": "a4689cfa31c7164152d323f24eb5cc6181d4b9ab",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4320",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  ".changes/update-url-https.md",
+  "crates/pa-core/src/update/download.rs",
+  "crates/pa-core/src/update/installer.rs",
+  "crates/pa-core/src/update/mod.rs",
+  "crates/pa-core/src/update/release.rs"
+ ],
+ "tests": [],
+ "jobs": [
+  "cargo-check:pa-core"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

@@ -1,0 +1,218 @@
+{
+ "pr": 4300,
+ "title": "fix(pa-ai): treat an error chunk in a streamed response as a provider error",
+ "parent": "503f0bf14b41b1e5c4634de254450b004d544d91",
+ "fix": "546aacfa3ed50e89bea6bd535909b74f2eb2d189",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4300",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/stream-chunk-error.md",
+  "crates/pa-ai/src/providers/openai_completions/errors.rs",
+  "crates/pa-ai/src/providers/openai_completions/stream.rs",
+  "crates/pa-ai/src/providers/openai_completions/stream_drop.rs",
+  "crates/pa-daemon/tests/provider_failure_e2e.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/oauth/openai_codex.rs",
+   "name": "a_malformed_success_response_never_leaks_the_token_into_the_error",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "4b72252e124d9fc938fc1a7e5eaa6ac2c68b36a45f31e52dfe8b6f2a90a3dffc",
+   "fix_body": "4b72252e124d9fc938fc1a7e5eaa6ac2c68b36a45f31e52dfe8b6f2a90a3dffc"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/errors.rs",
+   "name": "http_error_carries_structured_pieces",
+   "reason": "changed test",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "fa20973f8efcc012748121a2e98128084454bdb611187a0cd5a139b65ed9541e",
+   "fix_body": "7d189d54eb47e80f3bae24a6f5a5a285bad5fbccda67af6451045b4ae506d8a0"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/stream.rs",
+   "name": "openai_priority_tier_captured_from_earlier_chunk",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "a765e9375c7ecaf3d2ce811e1b18cc6e51250c510a3069fcdae698dfad257b8f",
+   "fix_body": "a765e9375c7ecaf3d2ce811e1b18cc6e51250c510a3069fcdae698dfad257b8f"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/stream_drop.rs",
+   "name": "a_finish_reason_or_done_marker_completes",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "f0e2c6658840d388c43ba7c952ecfe9ec75fe5c757ae434d985d9a112510d3d1",
+   "fix_body": "f0e2c6658840d388c43ba7c952ecfe9ec75fe5c757ae434d985d9a112510d3d1"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/stream_drop.rs",
+   "name": "an_in_stream_error_chunk_fails_the_request_with_its_code",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "1528ae610fd6db5bdd0e11aaddca78515a96f8c8b629076fd0854dccde399176"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_responses_stream.rs",
+   "name": "completed_reasoning_is_preserved_for_replay",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "cd83320e742dc36f86b28a37b80a927e102fd5e2527b23bcaae6ffd5ab36b3e4",
+   "fix_body": "cd83320e742dc36f86b28a37b80a927e102fd5e2527b23bcaae6ffd5ab36b3e4"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_responses_stream.rs",
+   "name": "function_call_done_keeps_accumulated_arguments",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "f062e17c77fcab9587e44462d0c7ac3b491b087431c0d5feb173158475a149b2",
+   "fix_body": "f062e17c77fcab9587e44462d0c7ac3b491b087431c0d5feb173158475a149b2"
+  },
+  {
+   "path": "crates/pa-ai/src/utils_inner/stream_failure/tests.rs",
+   "name": "classifies_provider_error_types",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "fc4f7f1411327e2afe67a4d1f817f9c87a751192337d7b8f38c3aa3bfcc5ea58",
+   "fix_body": "fc4f7f1411327e2afe67a4d1f817f9c87a751192337d7b8f38c3aa3bfcc5ea58"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/manager/events.rs",
+   "name": "background_work_settlement_fires_once_and_ignores_malformed_releases",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d666847e0f334972bddebd3b954713cb29681eca78250b176570311bc7b9026e",
+   "fix_body": "d666847e0f334972bddebd3b954713cb29681eca78250b176570311bc7b9026e"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/manager/events.rs",
+   "name": "inbox_message_displays_collect_into_the_owning_cell",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "13f00924cd2a94b68e558d7bbf07eb5209ed1c435c8a0d077424ae075ead3309",
+   "fix_body": "13f00924cd2a94b68e558d7bbf07eb5209ed1c435c8a0d077424ae075ead3309"
+  },
+  {
+   "path": "crates/pa-daemon/src/model_switch.rs",
+   "name": "set_model_refuses_an_unsigned_in_provider_with_the_typed_sign_in_error",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "c214a0a8648f0c9b6052beff1245c0c99014044da525764ef4fe464e4a9b8544",
+   "fix_body": "c214a0a8648f0c9b6052beff1245c0c99014044da525764ef4fe464e4a9b8544"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failover_e2e.rs",
+   "name": "every_provider_failing_surfaces_the_final_error",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:provider_failover_e2e",
+   "fix_unit": "pa-daemon:test:provider_failover_e2e",
+   "parent_body": "f25fd67d7130adc26ca63c98fe59772f2c27ae06e88c25cabbfc8e60a8b94cc7",
+   "fix_body": "f25fd67d7130adc26ca63c98fe59772f2c27ae06e88c25cabbfc8e60a8b94cc7"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+   "name": "goal_continuation_refuses_after_the_402_corpse",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:provider_failure_e2e",
+   "fix_unit": "pa-daemon:test:provider_failure_e2e",
+   "parent_body": "7fd29d1863893a21162f81204e49f1bae32b5ca3ae010c0948f2a8452d4e0c62",
+   "fix_body": "7fd29d1863893a21162f81204e49f1bae32b5ca3ae010c0948f2a8452d4e0c62"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+   "name": "in_stream_rate_limit_is_retried_then_recovers",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:test:provider_failure_e2e",
+   "parent_body": null,
+   "fix_body": "d840ae4a9799e8cc85a673ea780a6ee2fe06a111d30ba6cee2ed7880dcd6ff74"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+   "name": "payment_402_settles_once_with_the_disclosure",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:provider_failure_e2e",
+   "fix_unit": "pa-daemon:test:provider_failure_e2e",
+   "parent_body": "89edad0b25ac17d56143b47bd7830305d2e9e35be2e5cae5350d690adde06a1e",
+   "fix_body": "89edad0b25ac17d56143b47bd7830305d2e9e35be2e5cae5350d690adde06a1e"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+   "name": "provider_failure_is_retried_then_surfaced_to_attached_clients",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:provider_failure_e2e",
+   "fix_unit": "pa-daemon:test:provider_failure_e2e",
+   "parent_body": "3563b8220dd8297afbeb659584301cfd24a6cf81c6aacfdcbf1421a325bcb7df",
+   "fix_body": "3563b8220dd8297afbeb659584301cfd24a6cf81c6aacfdcbf1421a325bcb7df"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+   "name": "provider_failure_recovered_by_retry_settles_the_turn",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:provider_failure_e2e",
+   "fix_unit": "pa-daemon:test:provider_failure_e2e",
+   "parent_body": "00ab7c2d77446852c01700b8bbf1454bc14ae46e18c3448d892aebb7800cb86c",
+   "fix_body": "00ab7c2d77446852c01700b8bbf1454bc14ae46e18c3448d892aebb7800cb86c"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+   "name": "provider_failure_surfaces_on_the_direct_transport_path",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:provider_failure_e2e",
+   "fix_unit": "pa-daemon:test:provider_failure_e2e",
+   "parent_body": "b637b76ef5c8f034b521523394974076467462b64af6ca355866740127fcfd45",
+   "fix_body": "b637b76ef5c8f034b521523394974076467462b64af6ca355866740127fcfd45"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+   "name": "readiness_reports_child_exit_instead_of_waiting_on_a_stale_socket",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:provider_failure_e2e",
+   "fix_unit": "pa-daemon:test:provider_failure_e2e",
+   "parent_body": "018abccebc899757f6512786e139807530e7c2bfb6286a0bfb68c6dddcbf5d1a",
+   "fix_body": "018abccebc899757f6512786e139807530e7c2bfb6286a0bfb68c6dddcbf5d1a"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+   "name": "socket_presence_is_not_readiness_until_listen_succeeds",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:provider_failure_e2e",
+   "fix_unit": "pa-daemon:test:provider_failure_e2e",
+   "parent_body": "1d57ae54dd8743ec30061f9eb8b4c2b9a786a41e83eeb4f58496cf5fffcd1ce6",
+   "fix_body": "1d57ae54dd8743ec30061f9eb8b4c2b9a786a41e83eeb4f58496cf5fffcd1ce6"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+   "name": "storm_429_caps_requests_honors_retry_after_and_leaves_one_outcome_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:provider_failure_e2e",
+   "fix_unit": "pa-daemon:test:provider_failure_e2e",
+   "parent_body": "6c8725b69dd6dae3062177028424ca4461661f630b0880887274cdd57a48dfe0",
+   "fix_body": "6c8725b69dd6dae3062177028424ca4461661f630b0880887274cdd57a48dfe0"
+  },
+  {
+   "path": "scripts/test_check_agent_bounce.py",
+   "name": "test_provider_observes_actual_request_before_releasing_response",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/test_check_agent_bounce.py",
+   "fix_unit": "python:scripts/test_check_agent_bounce.py",
+   "parent_body": "6517df447d1fe6627ba6f4bb3f7e53e4a282fa48e248a919e923c2e38e0f824e",
+   "fix_body": "6517df447d1fe6627ba6f4bb3f7e53e4a282fa48e248a919e923c2e38e0f824e"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

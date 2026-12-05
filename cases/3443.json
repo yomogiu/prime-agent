@@ -1,0 +1,62 @@
+{
+ "pr": 3443,
+ "title": "fix legacy update request identity after reconnect",
+ "parent": "846656dc63c0f1218ca815ef03e71f57fd822838",
+ "fix": "11eabc798ec4544f0a892e0130429cc346303d8f",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3443",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-cli/src/update_flow/legacy_restart.rs",
+  "docs/legacy-upgrade-evidence.md"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/src/update_flow/legacy_restart.rs",
+   "name": "legacy_caller_without_a_staged_status_receives_a_ts_terminal_record",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "f3f5dbb2dc534ec21ed73ea21be0d8dbab46545e16d91c5a595a629dec8e706c",
+   "fix_body": "f3f5dbb2dc534ec21ed73ea21be0d8dbab46545e16d91c5a595a629dec8e706c"
+  },
+  {
+   "path": "crates/pa-cli/src/update_flow/legacy_restart.rs",
+   "name": "lost_prepare_reply_adopts_durable_manifest_before_shutdown",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "1f9efe35197e6b15d88454fa4f4c71c3615ff589da8a53071102cb26445effd3",
+   "fix_body": "ffae523b22b46425d53e9daf27fd46b9f5aa72bf3efc66d03df49359e0444b33"
+  },
+  {
+   "path": "crates/pa-daemon/tests/readoption_wake_e2e.rs",
+   "name": "a_boot_fires_the_adopted_worker_due_job_and_never_resurrects_the_killed_sibling",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:readoption_wake_e2e",
+   "fix_unit": "pa-daemon:test:readoption_wake_e2e",
+   "parent_body": "0390d9cf2a7cec05e20c65d752fa22877f5d5b1b970bc99adbaa9c07f1c9b00f",
+   "fix_body": "0390d9cf2a7cec05e20c65d752fa22877f5d5b1b970bc99adbaa9c07f1c9b00f"
+  },
+  {
+   "path": "crates/pa-daemon/tests/readoption_wake_e2e.rs",
+   "name": "a_heartbeat_keeps_firing_across_a_supervisor_restart",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:readoption_wake_e2e",
+   "fix_unit": "pa-daemon:test:readoption_wake_e2e",
+   "parent_body": "cbbe40c911f373b1825c981ac081730dd56adbc4a760987150362c83e8e40a1b",
+   "fix_body": "cbbe40c911f373b1825c981ac081730dd56adbc4a760987150362c83e8e40a1b"
+  },
+  {
+   "path": "crates/pa-daemon/tests/supervisor_restart_e2e/restart.rs",
+   "name": "supervisor_kill9_restart_sessions_re_register_and_survive",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:supervisor_restart_e2e",
+   "fix_unit": "pa-daemon:test:supervisor_restart_e2e",
+   "parent_body": "4e64f382f7cb5696b34db4a459a1c1484be21a362c8f9b76567f69d21393ef11",
+   "fix_body": "4e64f382f7cb5696b34db4a459a1c1484be21a362c8f9b76567f69d21393ef11"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

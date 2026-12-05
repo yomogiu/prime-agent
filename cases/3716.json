@@ -1,0 +1,73 @@
+{
+ "pr": 3716,
+ "title": "fix release-prepare: member-row lock refresh needs the registry index",
+ "parent": "d3a11eecce7bd3767b0a5d7c0607d7a6fd800eca",
+ "fix": "2efd2d6ff4907baa3c3bad1a759ffd904f97c7fe",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3716",
+ "prior_screen": "A workflow-only case",
+ "paths": [
+  ".github/workflows/release-prepare.yml"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/tests/release_workflow.rs",
+   "name": "the_channel_manifest_refuses_a_release_missing_the_windows_row",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:release_workflow",
+   "fix_unit": "pa-cli:test:release_workflow",
+   "parent_body": "ae0d1596ad7aa6a841b8f7e7f57821dbc74329f3f49b45f34f61f563f0a764c8",
+   "fix_body": "ae0d1596ad7aa6a841b8f7e7f57821dbc74329f3f49b45f34f61f563f0a764c8"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_dragged_release_never_opens_the_row",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f588565aa10fa567938e7c240d85fc3dad0ad3417b43cfcc1f1ccfbc48bb3194",
+   "fix_body": "f588565aa10fa567938e7c240d85fc3dad0ad3417b43cfcc1f1ccfbc48bb3194"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_fresh_press_re_records_the_click_row_after_a_lost_release",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6cd4963a3f278212718894abe1f4c8ba925398d1fa54b0c949680a9c4a1a2b8e",
+   "fix_body": "6cd4963a3f278212718894abe1f4c8ba925398d1fa54b0c949680a9c4a1a2b8e"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_release_on_another_row_never_opens",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "4f0358f6f8d772e666b4c7a13cebf441ea9191996cd95425a37b160a7dae3dd6",
+   "fix_body": "4f0358f6f8d772e666b4c7a13cebf441ea9191996cd95425a37b160a7dae3dd6"
+  },
+  {
+   "path": "crates/pa-tui/tests/agents_view_click_headless.rs",
+   "name": "a_dragged_release_never_opens_the_row",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:test:agents_view_click_headless",
+   "fix_unit": "pa-tui:test:agents_view_click_headless",
+   "parent_body": "519f632852956c8c468f2b15a26fd78cf34b308250e77f17d30e141f4d3e7b1f",
+   "fix_body": "519f632852956c8c468f2b15a26fd78cf34b308250e77f17d30e141f4d3e7b1f"
+  },
+  {
+   "path": "scripts/release/test_release_publication.py",
+   "name": "test_witnessless_release_heals_when_this_refresh_is_newest",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_release_publication.py",
+   "fix_unit": "python:scripts/release/test_release_publication.py",
+   "parent_body": "44de16cd6255db4bcbc6451120bf7db578d37c8b935e28d339eabd033e1f30ee",
+   "fix_body": "44de16cd6255db4bcbc6451120bf7db578d37c8b935e28d339eabd033e1f30ee"
+  }
+ ],
+ "jobs": [
+  "workflow-syntax:.github/workflows/release-prepare.yml",
+  "cold-workspace-lock-refresh"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

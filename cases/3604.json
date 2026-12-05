@@ -1,0 +1,564 @@
+{
+ "pr": 3604,
+ "title": "fix: list a directory's children as soon as an @ token ends in /, rank @ completions by match, visibility and length",
+ "parent": "d356a1c69b6f4cf1145b48cb21b14ec65510737a",
+ "fix": "03be543173f56c33f9240067bedfabee26c6603a",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3604",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".github/workflows/ci.yml",
+  "crates/pa-tui/src/autocomplete.rs",
+  "crates/pa-tui/src/autocomplete/fuzzy_file_search.rs",
+  "crates/pa-tui/src/autocomplete/tests.rs",
+  "crates/pa-tui/src/editor/autocomplete.rs",
+  "crates/pa-tui/src/editor/input.rs",
+  "crates/pa-tui/src/editor/mod.rs",
+  "scripts/review_at_completion_parity.py",
+  "scripts/test_review_at_completion_parity.py"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/tests/daemon_commands_e2e.rs",
+   "name": "ts_daemon_differential_cli_output",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:test:daemon_commands_e2e",
+   "fix_unit": "pa-cli:test:daemon_commands_e2e",
+   "parent_body": "ffb7965c03a2b54111a864bc5aac95b5964bec0e6cb77df0bf2ea36f2157e8e7",
+   "fix_body": "ffb7965c03a2b54111a864bc5aac95b5964bec0e6cb77df0bf2ea36f2157e8e7"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view_search.rs",
+   "name": "every_token_must_match_and_phrases_stay_contiguous",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "c8094483f35f2fac6c8cabd7d2095cf2f361eefabae73c5741a7d74e8aed2134",
+   "fix_body": "c8094483f35f2fac6c8cabd7d2095cf2f361eefabae73c5741a7d74e8aed2134"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "at_directory_scope_lists_its_children",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "8834a9e6f57a3f6916e05163253c8c79289fbfd02848935bcf97df74eac3baf5"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "at_index_matches_the_walk_on_random_trees",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6331e64d81bcf68a9d651486a020e812e069b380c557541e866e2d71fd89d76c",
+   "fix_body": "6331e64d81bcf68a9d651486a020e812e069b380c557541e866e2d71fd89d76c"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "at_index_matches_the_walk_suggestions",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "18187d324672d64c140891b22e0a07e92ac50a12eb0c80103072838999f81ddd",
+   "fix_body": "18187d324672d64c140891b22e0a07e92ac50a12eb0c80103072838999f81ddd"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "at_index_tracks_watcher_events",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6e5bf8a9f96210789d6d47781cd983470cb5312dffcd301f0eb887df6d3f9476",
+   "fix_body": "6e5bf8a9f96210789d6d47781cd983470cb5312dffcd301f0eb887df6d3f9476"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "at_prefix_lists_nested_fuzzy_matches",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "4e1c039db51353b633efe17afd7a3b17bdf4b62b9190ecbce09f57eb98d96cf1",
+   "fix_body": "daf2c8a026f24fa4847133ee0b61095f7c2976e2a22b04e022b84e41c6528f9d"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "at_ranking_orders_by_class_hidden_and_length",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "acf905feaab5b9166c99b43ab4a81c7ea7614818eba2741d02ec3d9910efa103"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "best_match_prefers_exact_then_prefix",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ba8c9037f23d767a0455b31af5fda606d4204f609a04528fe78484c4e87bddfb",
+   "fix_body": "ba8c9037f23d767a0455b31af5fda606d4204f609a04528fe78484c4e87bddfb"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "command_catalog_parse_keeps_skills_and_source_labels",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "86f472c2ee513968a8dc904d589e06b29571b046b1fbd7c472619bdcad3797bf",
+   "fix_body": "86f472c2ee513968a8dc904d589e06b29571b046b1fbd7c472619bdcad3797bf"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "dotfiles_list_only_for_a_dot_prefix_anchor",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "95752d4299aa955e2dd08f4078a22f59f2c288005941416b971681f797ce8524",
+   "fix_body": "95752d4299aa955e2dd08f4078a22f59f2c288005941416b971681f797ce8524"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "empty_items_render_the_shared_no_match_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f3179a42d77feb7c55730bbdaf4f407230901163a3152b45c2e834763dec1697",
+   "fix_body": "f3179a42d77feb7c55730bbdaf4f407230901163a3152b45c2e834763dec1697"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "hidden_commands_drop_rows_from_the_menu",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "fb7cb7aeb67cc225eb6a36a424bfdfbad19acede640f739efdca6511a6af7093",
+   "fix_body": "fb7cb7aeb67cc225eb6a36a424bfdfbad19acede640f739efdca6511a6af7093"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "narrow_renders_never_exceed_the_frame_width",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "8854bb5e56bc050ec1a0b04410f226d8683193f813a883163bc26ecbe036d868",
+   "fix_body": "8854bb5e56bc050ec1a0b04410f226d8683193f813a883163bc26ecbe036d868"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "path_completion_lists_directories_first",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "142fd6af1c6bd8f8901c4daf7fb46a73cf0443830c09b6fab032540262afbb82",
+   "fix_body": "142fd6af1c6bd8f8901c4daf7fb46a73cf0443830c09b6fab032540262afbb82"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "render_shows_the_source_tag_as_a_trailing_segment",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "27ccd82a38d3b42f994b9510056dbc6554dca0a66b081b469a7f5270e360358e",
+   "fix_body": "27ccd82a38d3b42f994b9510056dbc6554dca0a66b081b469a7f5270e360358e"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "render_uses_the_menu_panel_grammar",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5a7367f7c488315ceceaef48654adde481a7cb30b18edc61c2a662c9e737ca1e",
+   "fix_body": "5a7367f7c488315ceceaef48654adde481a7cb30b18edc61c2a662c9e737ca1e"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "should_trigger_file_completion_skips_slash_names",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "4b3673ae166edf6a805f5b92f1145f9bf82df42c3d655156610674f543c6bf38",
+   "fix_body": "4b3673ae166edf6a805f5b92f1145f9bf82df42c3d655156610674f543c6bf38"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "skill_command_completes_into_the_argument_position",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "595d8408fdc7377f89cfb79e563568a4257c1555a78cf879504dff3d21beaeeb",
+   "fix_body": "595d8408fdc7377f89cfb79e563568a4257c1555a78cf879504dff3d21beaeeb"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "skill_commands_list_after_the_builtins",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "79a39d5769da7ede3c73c66d92a258d374f93797329bfa577dd82dc89d63feac",
+   "fix_body": "79a39d5769da7ede3c73c66d92a258d374f93797329bfa577dd82dc89d63feac"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "skill_commands_suggest_for_the_typed_prefix_and_inline_references",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6ad3f91694c50a16a8bfe0b36e9652444be6081e2d9c9cf0ff30fd7ab43167cd",
+   "fix_body": "6ad3f91694c50a16a8bfe0b36e9652444be6081e2d9c9cf0ff30fd7ab43167cd"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "skill_completions_apply_through_the_slash_path",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "881b5d1912a01fb390a70aa2d004f60337400be1b6a172d9bbe8e769951181a4",
+   "fix_body": "881b5d1912a01fb390a70aa2d004f60337400be1b6a172d9bbe8e769951181a4"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "slash_completion_applies_separator_by_argument",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3d0d83abc09781ce218454451c673bfbf24fe0d7720bd8b39dff3f31df89700e",
+   "fix_body": "3d0d83abc09781ce218454451c673bfbf24fe0d7720bd8b39dff3f31df89700e"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "slash_context_matches_ts_positions",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "7a8ccf99db73c661912317fc5bf959b20c0f2ecfb61c070d0c89c61814988d36",
+   "fix_body": "7a8ccf99db73c661912317fc5bf959b20c0f2ecfb61c070d0c89c61814988d36"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "slash_suggestions_filter_fuzzily",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "89bfd9f50d5593fea368913590d40eaf02d88c4841c89a983ba7a5047f9f69b0",
+   "fix_body": "89bfd9f50d5593fea368913590d40eaf02d88c4841c89a983ba7a5047f9f69b0"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "source_tag_ladder_matches_ts",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e1657d7a414dcaf7864c399a09bf4b88eb6ea505abafd9697aaa569e8b13061d",
+   "fix_body": "e1657d7a414dcaf7864c399a09bf4b88eb6ea505abafd9697aaa569e8b13061d"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "tier_argument_completions_list_filter_and_mark_current",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "027a40234483fa9009ede11ddd8414a60fa1c59f6ce0cd812414f69c6f70540f",
+   "fix_body": "027a40234483fa9009ede11ddd8414a60fa1c59f6ce0cd812414f69c6f70540f"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "update_lists_in_the_menu_under_every_hidden_set",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "aec764e69847f50874057cb2a4c7d0e9bdc26ae93301eb3a93d32e88fc583896",
+   "fix_body": "aec764e69847f50874057cb2a4c7d0e9bdc26ae93301eb3a93d32e88fc583896"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/mod.rs",
+   "name": "a_slash_typed_while_the_search_runs_lists_the_children",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "25a1326f3ab855207c8595f5824eea0c8df29bbacc6a912d7ea6f57ed87bee54"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/mod.rs",
+   "name": "applying_a_directory_completion_lists_its_children",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "b3c5730672a19ef5eecceeafb82fb0ec6545d2e62145dd91822f8b80c7f632a7"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/mod.rs",
+   "name": "cancel_clears_a_parked_request_before_it_opens",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5d540396afc4c1a8daa4c6ae6c7508a311fd33fac3e4293bee594f49439b1373",
+   "fix_body": "5d540396afc4c1a8daa4c6ae6c7508a311fd33fac3e4293bee594f49439b1373"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/mod.rs",
+   "name": "deleting_in_a_quoted_directory_retriggers_the_closed_menu",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "a5f3893caadefbcd93129d421cd782b6dd2863ac3b6d895fd1e711e917d507f0"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/mod.rs",
+   "name": "quoted_directory_completions_list_children_on_tab_and_enter",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "2330e38bcc9a02fba69cd8f5a26fdc7c4ac5e046153c4c08f14d7bc5bd105b30"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/mod.rs",
+   "name": "slash_in_a_quoted_directory_refreshes_the_running_search",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "db0f2b4fac1f74fb644bf66ba3ee940d30626d8e7280a9b54eb7d74eafed3818"
+  },
+  {
+   "path": "crates/pa-tui/src/editor/mod.rs",
+   "name": "tab_on_an_empty_prompt_is_a_noop",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "766ae552892d61ecabc3642001fd350f4f30ec0470dc1261ef858fd68e121af1",
+   "fix_body": "766ae552892d61ecabc3642001fd350f4f30ec0470dc1261ef858fd68e121af1"
+  },
+  {
+   "path": "crates/pa-types/src/platform/dirs.rs",
+   "name": "home_dir_empty_is_none",
+   "reason": "calls affected function",
+   "parent_unit": "pa-types:lib",
+   "fix_unit": "pa-types:lib",
+   "parent_body": "c7ecad1ba32e204568dca19fac1a645676f593d8b48b962b67959baedcce3321",
+   "fix_body": "c7ecad1ba32e204568dca19fac1a645676f593d8b48b962b67959baedcce3321"
+  },
+  {
+   "path": "crates/pa-types/src/platform/dirs.rs",
+   "name": "home_dir_falls_back_to_homedrive_homepath",
+   "reason": "calls affected function",
+   "parent_unit": "pa-types:lib",
+   "fix_unit": "pa-types:lib",
+   "parent_body": "0e7b9ffc553e82ecfbefbc5cc70b38fe3b4492952da96b89e6f2266b2d485a6d",
+   "fix_body": "0e7b9ffc553e82ecfbefbc5cc70b38fe3b4492952da96b89e6f2266b2d485a6d"
+  },
+  {
+   "path": "crates/pa-types/src/platform/dirs.rs",
+   "name": "home_dir_falls_back_to_userprofile",
+   "reason": "calls affected function",
+   "parent_unit": "pa-types:lib",
+   "fix_unit": "pa-types:lib",
+   "parent_body": "9a0075d22612586c51dad2b8b2ec80fa71de5f3a74d1687d01acde88c672fa22",
+   "fix_body": "9a0075d22612586c51dad2b8b2ec80fa71de5f3a74d1687d01acde88c672fa22"
+  },
+  {
+   "path": "crates/pa-types/src/platform/dirs.rs",
+   "name": "home_dir_follows_home",
+   "reason": "calls affected function",
+   "parent_unit": "pa-types:lib",
+   "fix_unit": "pa-types:lib",
+   "parent_body": "e47c64c87dcd2de6596095b4ce5767129d465d88343f6eee8b57d28a94fa766c",
+   "fix_body": "e47c64c87dcd2de6596095b4ce5767129d465d88343f6eee8b57d28a94fa766c"
+  },
+  {
+   "path": "crates/pa-types/src/platform/dirs.rs",
+   "name": "home_dir_prefers_home_over_userprofile",
+   "reason": "calls affected function",
+   "parent_unit": "pa-types:lib",
+   "fix_unit": "pa-types:lib",
+   "parent_body": "cb46236c0b41d9766f7f26aec3c4c9962dbdce4895f18673a13e05b143ec6c3a",
+   "fix_body": "cb46236c0b41d9766f7f26aec3c4c9962dbdce4895f18673a13e05b143ec6c3a"
+  },
+  {
+   "path": "crates/pa-types/src/platform/dirs.rs",
+   "name": "home_dir_unset_is_none",
+   "reason": "calls affected function",
+   "parent_unit": "pa-types:lib",
+   "fix_unit": "pa-types:lib",
+   "parent_body": "db97148f7c070974f06474631e19061b6dca06eb6d2526bb039f97ea24645810",
+   "fix_body": "db97148f7c070974f06474631e19061b6dca06eb6d2526bb039f97ea24645810"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_actual_menu_row_counts_beside_quoted_editor",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "d17bdd93f51c3d2580c5616a5df4814175034ffd0bd98a37d4e2f131dce51a89"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_caught_case_error_cannot_pass",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "634bc1fbf78cf1ebe3bcfe7a8fdce36495b1338d1ec0edcec8f7e6320a8aab1a"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_cleanup_fallback_remains_red_and_joins_peer",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "3b8d9b989ae1dde9c23ee0165475315bb191fd722eeb71d5fff6955bd77eb6ac"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_constructor_failure_still_discovers_and_rejects_live_owned_processes",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "7948ce15575c7a4ab2df7bc67ad590425eb4edd54805d5d299ea1d209f10904b"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_constructor_recovery_requires_exact_tag_and_argv",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "4feb7404dd14ee4d9bbf6cdab7a7db70fb07c4785afe2ee5d47aa7f79f77586c"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_different_keys_cannot_claim_comparison",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "85e44139f63121745c20ba1fd1b23f16d60cb032ba564ccab0e73ae7c0eb38d2"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_directory_row_alone_is_not_a_child",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "854fa9c1e3f9128f0cc08fded8d082da1186cd13b2520eb984dbaa6387b50308"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_editor_token_does_not_count_as_a_child_menu",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "9fd12f6cf56ab3106ac4a55a0dd6011add0831626b0dce998dd5495fdd1b6b4c"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_failed_cleanup_cannot_pass",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "b57065a138db4f4721e59b045e0c083a386ae2f9d70b15e32a2adbfe972021b7"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_intended_ts_closed_menu_is_reported_without_normalization",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "dce60c7a199428072cfb02136c833c9a4922a42b2c3f4527c92578aa43f704aa"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_missing_rust_children_fails_even_when_other_phases_pass",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "11f5c15b02b32a11f3effc957b0c68c18c20904f4d6861fb15f81392599a9ae2"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_peer_still_joins_when_pty_close_fails",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "181e85f3c7862bd472dfb74725b6e6411d789699ce53c10f2298e3a706707452"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_reused_identity_is_rejected_after_constructor_recovery",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "e8a751b5a13e3d9257bd928118b7ba878a4d8e0a9a5f9faa8f05ea3af4c40924"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_unexecuted_case_cannot_pass",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "0b5f1ec88fe646b5f3699863880fe444a5c967dd1cfe554e12f64fcdc3b2577b"
+  },
+  {
+   "path": "scripts/test_review_at_completion_parity.py",
+   "name": "test_unknown_terminal_geometry_cannot_pass_frame_evidence",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_at_completion_parity.py",
+   "parent_body": null,
+   "fix_body": "268e90b57104a4d686532bdc5ce4b3a90790f0be395f7be9ecb85d565f4282d3"
+  },
+  {
+   "path": "scripts/test_review_client_write_cleanup_parity.py",
+   "name": "test_primary_failure_survives_a_shutdown_failure",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/test_review_client_write_cleanup_parity.py",
+   "fix_unit": "python:scripts/test_review_client_write_cleanup_parity.py",
+   "parent_body": "d42fd683b62745cf7c0238171dc88c600c9956eca169b61ca80858ea13237a9b",
+   "fix_body": "d42fd683b62745cf7c0238171dc88c600c9956eca169b61ca80858ea13237a9b"
+  },
+  {
+   "path": "scripts/test_review_dock_events_parity.py",
+   "name": "test_server_closes_when_terminal_cleanup_raises",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/test_review_dock_events_parity.py",
+   "fix_unit": "python:scripts/test_review_dock_events_parity.py",
+   "parent_body": "c77fd318f6724c3414bd22fd87af9bfc01799fe737d541126fff092331bc064f",
+   "fix_body": "c77fd318f6724c3414bd22fd87af9bfc01799fe737d541126fff092331bc064f"
+  },
+  {
+   "path": "scripts/test_review_model_facts_parity.py",
+   "name": "test_backup_wire_cannot_mask_differing_session_facts",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/test_review_model_facts_parity.py",
+   "fix_unit": "python:scripts/test_review_model_facts_parity.py",
+   "parent_body": "01291d72757567cc3644c3b131790430fb73180380d522979d98e7bd1eb17ed2",
+   "fix_body": "01291d72757567cc3644c3b131790430fb73180380d522979d98e7bd1eb17ed2"
+  },
+  {
+   "path": "scripts/test_review_model_facts_parity.py",
+   "name": "test_usage_differences_are_retained_and_disclosed",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/test_review_model_facts_parity.py",
+   "fix_unit": "python:scripts/test_review_model_facts_parity.py",
+   "parent_body": "00ccc58acb26394f28593a8a80c0b59e05b0c5a0c3ad0024de7e6a9c5f780787",
+   "fix_body": "00ccc58acb26394f28593a8a80c0b59e05b0c5a0c3ad0024de7e6a9c5f780787"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

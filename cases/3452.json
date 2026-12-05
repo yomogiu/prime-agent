@@ -1,0 +1,54 @@
+{
+ "pr": 3452,
+ "title": "fix beta channel version ordering",
+ "parent": "1b2d2bbf6b6f48572a290536d98a620d8c5929bc",
+ "fix": "2e10018f88c103dd3a3cd1a3eb453cba8b294f59",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3452",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".github/workflows/ci.yml",
+  ".github/workflows/release.yml",
+  "scripts/release/test_channel_version.py"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/src/installer_update.rs",
+   "name": "the_channel_resolves_flag_then_saved_then_marker_then_version",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "b0444a1e3d921dcd49de58a74b2efd8f9bfdcc8fc2b0a05be0aac7436245bff8",
+   "fix_body": "b0444a1e3d921dcd49de58a74b2efd8f9bfdcc8fc2b0a05be0aac7436245bff8"
+  },
+  {
+   "path": "crates/pa-cli/src/installer_update.rs",
+   "name": "the_nightly_channel_runs_the_installer_on_beta",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "64b7fe213692cc3d3087ef4e4206567292418b917d21d52daa61d8ba3ac69a8f",
+   "fix_body": "64b7fe213692cc3d3087ef4e4206567292418b917d21d52daa61d8ba3ac69a8f"
+  },
+  {
+   "path": "scripts/release/test_channel_version.py",
+   "name": "test_channel_version_ordering",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/release/test_channel_version.py",
+   "parent_body": null,
+   "fix_body": "ae136704efe1789a9e0607de64efcbb028e629f68770a4b2f9a4a5a682ed49eb"
+  },
+  {
+   "path": "scripts/release/test_restamp.py",
+   "name": "test_the_beta_version_lands_end_to_end",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_restamp.py",
+   "fix_unit": "python:scripts/release/test_restamp.py",
+   "parent_body": "e5a5fb49af3eba43dde54526aa359e5a2006d328027a921eb373d70ca2904739",
+   "fix_body": "e5a5fb49af3eba43dde54526aa359e5a2006d328027a921eb373d70ca2904739"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

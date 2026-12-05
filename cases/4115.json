@@ -1,0 +1,232 @@
+{
+ "pr": 4115,
+ "title": "fix(daemon): time out wait_for_idle so abandoned waits stop blocking the worker",
+ "parent": "f09c6538e8aaec34a8883466c98a9ac3dc6f4cef",
+ "fix": "f4d6df49cc9eb6d349ddd8d904252764451efcd1",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4115",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/wait-for-idle-permit-bound-2026-11-18.md",
+  "crates/pa-daemon/src/acp/daemon.rs",
+  "crates/pa-daemon/src/backpressure.rs",
+  "crates/pa-daemon/src/rlm_children.rs",
+  "crates/pa-daemon/src/rlm_children/lifecycle.rs",
+  "crates/pa-daemon/src/supervisor/routing.rs",
+  "crates/pa-daemon/src/worker/lifecycle.rs",
+  "crates/pa-daemon/src/worker/tests.rs",
+  "crates/pa-daemon/tests/rlm_quiescence_barrier_e2e.rs",
+  "crates/pa-types/src/daemon/command.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-daemon/src/acp/daemon.rs",
+   "name": "a_cancel_while_a_stop_runs_never_arms_a_second_stop",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "3d1aee4cac7c4fba55765be9bce8471f9cb17089b77a54fb7b168b7204785065",
+   "fix_body": "3d1aee4cac7c4fba55765be9bce8471f9cb17089b77a54fb7b168b7204785065"
+  },
+  {
+   "path": "crates/pa-daemon/src/acp/daemon.rs",
+   "name": "arm_cancel_arms_a_running_turn_a_stop_retry_or_nothing",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "1c8ca7adc22f3578bc1430869e310dadc43e1965facfc9222e634f77cc7f2308",
+   "fix_body": "1c8ca7adc22f3578bc1430869e310dadc43e1965facfc9222e634f77cc7f2308"
+  },
+  {
+   "path": "crates/pa-daemon/src/acp/daemon.rs",
+   "name": "cancel_waits_while_steering_holds_its_gate",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "4dad8fcb41bca2f6c5baf805a7f4076da22719ce9b4a16969da192c7a10712d8",
+   "fix_body": "4dad8fcb41bca2f6c5baf805a7f4076da22719ce9b4a16969da192c7a10712d8"
+  },
+  {
+   "path": "crates/pa-daemon/src/acp/daemon.rs",
+   "name": "eof_waits_for_a_reserved_close_before_taking_the_session",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "05f24bde9b174980d6f577e8083f8b48183f328f2ebdd7ad9fe5f6507e422b4a",
+   "fix_body": "05f24bde9b174980d6f577e8083f8b48183f328f2ebdd7ad9fe5f6507e422b4a"
+  },
+  {
+   "path": "crates/pa-daemon/src/backpressure.rs",
+   "name": "a_retired_worker_admits_no_client_request",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "c08caead9dd7fa19e903de136638fd20dd26caf9b622f8136d6f4ebbfab77816",
+   "fix_body": "c08caead9dd7fa19e903de136638fd20dd26caf9b622f8136d6f4ebbfab77816"
+  },
+  {
+   "path": "crates/pa-daemon/src/backpressure.rs",
+   "name": "a_saturated_worker_answers_client_requests_with_the_typed_overload_refusal",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "3f787729436fbb9d3cff9bd92887651df2c15012d0f93170dbbf11617774bcba",
+   "fix_body": "3f787729436fbb9d3cff9bd92887651df2c15012d0f93170dbbf11617774bcba"
+  },
+  {
+   "path": "crates/pa-daemon/src/backpressure.rs",
+   "name": "abandoned_idle_slices_release_permits_and_pending_slots",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "4720b52e94f9488d9b9d17b3d2c8a74013d656ab1ee7f3f37ec6501260062943"
+  },
+  {
+   "path": "crates/pa-daemon/src/backpressure.rs",
+   "name": "omitted_and_long_explicit_idle_budgets_survive_a_virtual_hour",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "cc9ef0159adf6edc022203300f858277ae56e485e2a25987ede21a22191155fc"
+  },
+  {
+   "path": "crates/pa-daemon/src/rlm_children/lifecycle.rs",
+   "name": "the_final_turn_reader_reports_how_the_run_ended",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "fa7a45e2ed766dcff0cde9c832f0033922d25c1371029b5fefa21238b3cf8881",
+   "fix_body": "fa7a45e2ed766dcff0cde9c832f0033922d25c1371029b5fefa21238b3cf8881"
+  },
+  {
+   "path": "crates/pa-daemon/src/rlm_children/lifecycle.rs",
+   "name": "wait_for_child_sends_the_bounded_idle_slice",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "a2f82f5937723a9af12ad507995cc196715f85b441315a61b9d04830cd486edf"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/tests.rs",
+   "name": "idle_passivation_requires_the_worker_token",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "be04c851885238fa14de4a69305e54af09ce07a34ffcda0a4ff8cb298e7d3685",
+   "fix_body": "be04c851885238fa14de4a69305e54af09ce07a34ffcda0a4ff8cb298e7d3685"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests.rs",
+   "name": "a_bill_made_before_a_session_replace_never_lands_in_the_replacement",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "fa6385370f42260853b0ccd50eb92964e5391fbeb7c70a8ddf1d1b8c9bf8c2ba",
+   "fix_body": "fa6385370f42260853b0ccd50eb92964e5391fbeb7c70a8ddf1d1b8c9bf8c2ba"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests.rs",
+   "name": "background_refinement_event_is_fenced_to_its_review_session",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "662321266195379e8a61206027e549559d331cd675008517c4f09795a70e8b3a",
+   "fix_body": "662321266195379e8a61206027e549559d331cd675008517c4f09795a70e8b3a"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests.rs",
+   "name": "the_worker_store_reports_each_billed_row_once",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "1088d5a0b80484e4c9f6361bdebfdd03f92dbb9c7642c983dceb52b9065b044d",
+   "fix_body": "1088d5a0b80484e4c9f6361bdebfdd03f92dbb9c7642c983dceb52b9065b044d"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/tests.rs",
+   "name": "wait_for_idle_bounds_one_busy_slice_without_stopping_work",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "e6d2f60f57a9e751649dbf1e72c061e51904ee14a2fbbaf5bd83069216dca3e2"
+  },
+  {
+   "path": "crates/pa-daemon/tests/registration_refusal_heal_e2e.rs",
+   "name": "an_owned_stop_kills_a_worker_that_missed_the_shutdown",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:registration_refusal_heal_e2e",
+   "fix_unit": "pa-daemon:test:registration_refusal_heal_e2e",
+   "parent_body": "6b76ada56d07340b30b5e57be2b622eba47cf7ea877548ab4d4c68fd5de580e0",
+   "fix_body": "6b76ada56d07340b30b5e57be2b622eba47cf7ea877548ab4d4c68fd5de580e0"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_quiescence_barrier_e2e.rs",
+   "name": "headless_completion_holds_through_the_settle_window",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_quiescence_barrier_e2e",
+   "fix_unit": "pa-daemon:test:rlm_quiescence_barrier_e2e",
+   "parent_body": "9af53927a30272c20d936f999d71c1d03e3e3edb4747d8841af61891e0e4a97b",
+   "fix_body": "9af53927a30272c20d936f999d71c1d03e3e3edb4747d8841af61891e0e4a97b"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_quiescence_barrier_e2e.rs",
+   "name": "headless_completion_waits_for_rlm_quiescence",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_quiescence_barrier_e2e",
+   "fix_unit": "pa-daemon:test:rlm_quiescence_barrier_e2e",
+   "parent_body": "1e7d47ff24670653a4d459dfb774212bead6ef53281cc4aad99d01abffd37a7f",
+   "fix_body": "1e7d47ff24670653a4d459dfb774212bead6ef53281cc4aad99d01abffd37a7f"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_quiescence_barrier_e2e.rs",
+   "name": "wait_for_idle_waits_for_rlm_quiescence",
+   "reason": "changed test",
+   "parent_unit": "pa-daemon:test:rlm_quiescence_barrier_e2e",
+   "fix_unit": "pa-daemon:test:rlm_quiescence_barrier_e2e",
+   "parent_body": "cd6433652109943f62df7ad7df69b4c7700f40a5d846ec818f81af4dd0b2fad9",
+   "fix_body": "204cc0a648cf7ab625c9d3347120b55acecebe00585bf72601852344a4dec5c7"
+  },
+  {
+   "path": "crates/pa-daemon/tests/stop_escalation_e2e.rs",
+   "name": "a_well_behaved_worker_keeps_the_clean_stop",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:stop_escalation_e2e",
+   "fix_unit": "pa-daemon:test:stop_escalation_e2e",
+   "parent_body": "53fb1cfce49faf28ecbb041da32ca6aa4cb4be92c80ea6f9767a2e1efef4f441",
+   "fix_body": "53fb1cfce49faf28ecbb041da32ca6aa4cb4be92c80ea6f9767a2e1efef4f441"
+  },
+  {
+   "path": "crates/pa-daemon/tests/worker_orphan_exit_e2e.rs",
+   "name": "an_orphaned_worker_waits_for_a_running_user_bash",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:worker_orphan_exit_e2e",
+   "fix_unit": "pa-daemon:test:worker_orphan_exit_e2e",
+   "parent_body": "3ca4b380bcec4cd78f4065d96cb6d8e3036af7843337027e6cae9c482bd62df7",
+   "fix_body": "3ca4b380bcec4cd78f4065d96cb6d8e3036af7843337027e6cae9c482bd62df7"
+  },
+  {
+   "path": "crates/pa-types/src/daemon/command.rs",
+   "name": "worker_register_roundtrip",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-types:lib",
+   "fix_unit": "pa-types:lib",
+   "parent_body": "2dd4be29d1bb3d5c0f2f6f33863450947f2016c84c80d8e7e26aba5e767d6ea0",
+   "fix_body": "2dd4be29d1bb3d5c0f2f6f33863450947f2016c84c80d8e7e26aba5e767d6ea0"
+  },
+  {
+   "path": "scripts/test_check_minimum_reasoning.py",
+   "name": "test_turn_idle_does_not_end_wait_before_continuation_probe",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/test_check_minimum_reasoning.py",
+   "fix_unit": "python:scripts/test_check_minimum_reasoning.py",
+   "parent_body": "82385107cf6401e2f736564999c57d4b2277d84b1327c9d1cc4fa1c2b0b4cb23",
+   "fix_body": "82385107cf6401e2f736564999c57d4b2277d84b1327c9d1cc4fa1c2b0b4cb23"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

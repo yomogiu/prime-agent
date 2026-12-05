@@ -1,0 +1,100 @@
+{
+ "pr": 4194,
+ "title": "fix(cli): prime-agent machine ... fails fast instead of starting an agent turn",
+ "parent": "84ca9d018c3da5b64ca3be937f1efe13cc47c41c",
+ "fix": "444169f5a5ccc12557745038b35625ddef0d54cd",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4194",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-t0134-machine-command.md",
+  "crates/pa-cli/src/command_registry.rs",
+  "crates/pa-cli/src/public_command.rs",
+  "crates/pa-cli/tests/factory_python_env_e2e.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/src/prompt_command.rs",
+   "name": "an_unknown_model_fails_like_the_cli_flag",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "404884a8e376e2d32ba32e2338d12850e454115ef490dfa525d44c823ef44daa",
+   "fix_body": "404884a8e376e2d32ba32e2338d12850e454115ef490dfa525d44c823ef44daa"
+  },
+  {
+   "path": "crates/pa-cli/tests/factory_python_env_e2e.rs",
+   "name": "factory_dispatch_and_probes_drop_project_python_paths",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:factory_python_env_e2e",
+   "fix_unit": "pa-cli:test:factory_python_env_e2e",
+   "parent_body": "e49f6bddfadb3f6d08e866394a3723a2d0ee7701d5095fcdcb39eaa314b9c215",
+   "fix_body": "e49f6bddfadb3f6d08e866394a3723a2d0ee7701d5095fcdcb39eaa314b9c215"
+  },
+  {
+   "path": "crates/pa-cli/tests/factory_python_env_e2e.rs",
+   "name": "missing_home_reports_agent_directory_requirement_without_a_panic",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:factory_python_env_e2e",
+   "fix_unit": "pa-cli:test:factory_python_env_e2e",
+   "parent_body": "455687d2039cb5cc7d4f658c44e2bee532af1033c1f8e87287531d4c1ca63497",
+   "fix_body": "455687d2039cb5cc7d4f658c44e2bee532af1033c1f8e87287531d4c1ca63497"
+  },
+  {
+   "path": "crates/pa-cli/tests/factory_python_env_e2e.rs",
+   "name": "the_machine_command_hint_names_a_real_factory_command",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:test:factory_python_env_e2e",
+   "parent_body": null,
+   "fix_body": "0b9b8fca451d28569167a43fd1c10905ddcc1459faab168e06a62e189c89f451"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_self_loop_reenters_until_guard_fails",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "00e66d9f2728658837afd0e6dee4c6307e157e8e31d67714f3db5a260217bb22",
+   "fix_body": "00e66d9f2728658837afd0e6dee4c6307e157e8e31d67714f3db5a260217bb22"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_stall_fails_with_the_pending_entry_reason",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5da7e59dc0558f7f32e60391e8709cd76ea51788d062cfae38919743a967890a",
+   "fix_body": "5da7e59dc0558f7f32e60391e8709cd76ea51788d062cfae38919743a967890a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_in_flight_stall_fails_the_run_instead_of_wedging",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a711e2e5ac9708f8c294808096b5926d73d73e497c675f624542bc1770ff381d",
+   "fix_body": "a711e2e5ac9708f8c294808096b5926d73d73e497c675f624542bc1770ff381d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_saturated_cap_fails_the_run_instead_of_wedging",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "824e7e09b66d9fb4d5b7e77587d95e8ffbd976414cdf4aef0c10e094f9c0b508",
+   "fix_body": "824e7e09b66d9fb4d5b7e77587d95e8ffbd976414cdf4aef0c10e094f9c0b508"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_uncaptured_output_fails_the_producing_entry_instead_of_the_dependent",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3164333c9e2317572cc67a49af2c0b1cea014b1d260b57d4f7d052a62c282c09",
+   "fix_body": "3164333c9e2317572cc67a49af2c0b1cea014b1d260b57d4f7d052a62c282c09"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

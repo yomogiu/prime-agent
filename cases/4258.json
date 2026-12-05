@@ -1,0 +1,705 @@
+{
+ "pr": 4258,
+ "title": "fix(tui): machines page and node view state fixes",
+ "parent": "10b857711739a6c5b0aded70d931506f98f730fb",
+ "fix": "82c758142ec6aaac9b8aaf639b73fa5d1c40fa2f",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4258",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/machines-page-state-fixes.md",
+  "crates/pa-tui/src/factory_view/blocks.rs",
+  "crates/pa-tui/src/factory_view/tests.rs",
+  "crates/pa-tui/src/session_ui/factory.rs",
+  "crates/pa-tui/src/session_ui/library.rs",
+  "crates/pa-tui/src/session_ui/lifecycle.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-tui/src/factory_view/blocks/tests.rs",
+   "name": "a_join_fans_in_and_a_long_edge_runs_through_the_skipped_layers",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d58dab9db8982be67ae5ee72785814e665eebf223e4edfb41ef40e0418139daf",
+   "fix_body": "d58dab9db8982be67ae5ee72785814e665eebf223e4edfb41ef40e0418139daf"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/blocks/tests.rs",
+   "name": "a_self_loop_label_leaves_room_for_the_next_box",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "59861a7033b26d350add6cb26b4e5a03c23f1ec7dfc6779d58bfadd125287ecd",
+   "fix_body": "59861a7033b26d350add6cb26b4e5a03c23f1ec7dfc6779d58bfadd125287ecd"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/blocks/tests.rs",
+   "name": "back_edge_guards_clear_forward_wires_on_their_departure_row",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "2b035a2b877f4ec22102e1e48a260d26c29f9806950ab13be31c0403b4685ca9",
+   "fix_body": "2b035a2b877f4ec22102e1e48a260d26c29f9806950ab13be31c0403b4685ca9"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/blocks/tests.rs",
+   "name": "dense_diagrams_do_not_allocate_an_unbounded_canvas",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "8c6c2a10b2de22572ae72edccf2196ccc709f6ea6c7201bc5b23c2fc6adab1e4",
+   "fix_body": "8c6c2a10b2de22572ae72edccf2196ccc709f6ea6c7201bc5b23c2fc6adab1e4"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/blocks/tests.rs",
+   "name": "draws_boxes_forward_edges_back_edges_and_labels",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ec48e5d0536f8b9af2ce1a933b3c6506a32e7e863cc806290cd0d7b04e534a17",
+   "fix_body": "ec48e5d0536f8b9af2ce1a933b3c6506a32e7e863cc806290cd0d7b04e534a17"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/blocks/tests.rs",
+   "name": "long_back_edge_guards_stay_complete_before_the_gutter",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ec3213a98f681826fad6d2f19dd11d66c72be540ef9e5f055c6bb4607a2f07cf",
+   "fix_body": "ec3213a98f681826fad6d2f19dd11d66c72be540ef9e5f055c6bb4607a2f07cf"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_back_edge_label_stays_unlit_when_only_a_forward_edge_fired",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "46f170fb7f24b15b2ad3e7fb17dd01e588c8479aa19269c21516ddde70e42b3f",
+   "fix_body": "46f170fb7f24b15b2ad3e7fb17dd01e588c8479aa19269c21516ddde70e42b3f"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_complex_machine_renders_its_whole_shape",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "a03f36f98408764223127f913ccea3abb1492d463bd9ca2daeebec09e3e44a2e",
+   "fix_body": "a03f36f98408764223127f913ccea3abb1492d463bd9ca2daeebec09e3e44a2e"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_fired_join_lights_whatever_its_source_order",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "8a68d2c68e2266fa9bd15a11b26a5cb06ef659a00e5748e606c51cafa797e85e",
+   "fix_body": "8a68d2c68e2266fa9bd15a11b26a5cb06ef659a00e5748e606c51cafa797e85e"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_fired_self_loop_lights_its_label",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "2a85347c0a71d24199a054d2c0f250b8db37ae227364a91c5e045b189960b6b4"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_fold_keeps_the_selection_on_the_same_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "cd82612df622ac59b9bb743d068b2383fdbf7fc0a32098b74c4ef30b7249bf37",
+   "fix_body": "cd82612df622ac59b9bb743d068b2383fdbf7fc0a32098b74c4ef30b7249bf37"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_graph_reply_counts_stored_specs_and_live_runs",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "4e50f197d2cb6135bd4d961330b2d6c8e8246e69fecd24aa622d29369a0e1966",
+   "fix_body": "4e50f197d2cb6135bd4d961330b2d6c8e8246e69fecd24aa622d29369a0e1966"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_late_node_reply_does_not_replace_the_newer_instance_document",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6f55e3d09fc80c22ea7736f9649b08ecb7af1d519026285d0bb5aef672765195",
+   "fix_body": "6f55e3d09fc80c22ea7736f9649b08ecb7af1d519026285d0bb5aef672765195"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_later_zero_item_node_entry_keeps_its_settle_without_selecting_history",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6a8c5447ad160d4d9b0d0eed9df009ca560fa0e4d7569bca9654a6d459bffb5d",
+   "fix_body": "6a8c5447ad160d4d9b0d0eed9df009ca560fa0e4d7569bca9654a6d459bffb5d"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_malformed_cached_reply_mounts_with_the_error_not_a_silent_empty",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "538c99e06b36d343c8f6541613097a5cdb1d42915af39633f85a8a689e85c2d7",
+   "fix_body": "538c99e06b36d343c8f6541613097a5cdb1d42915af39633f85a8a689e85c2d7"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_mermaid_block_without_states_renders_nothing",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5d5a4b5e3c4cd916a05a1f1efcec1b7e7253fa1088a2e5ed320bda1eaa6c63d7",
+   "fix_body": "5d5a4b5e3c4cd916a05a1f1efcec1b7e7253fa1088a2e5ed320bda1eaa6c63d7"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_multi_entry_state_with_an_in_flight_entry_stays_bright",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "8e58157ef6a3fd1989ccf535393f31193567fe8a08743033e128a60515ec8c3d",
+   "fix_body": "8e58157ef6a3fd1989ccf535393f31193567fe8a08743033e128a60515ec8c3d"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_never_entered_node_state_renders_without_fabricating_an_entry",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "229c3f3e8a52bbccd1fbe1a7ddebfd06ca5af0b20141d517c1a1484eba3cc5d9",
+   "fix_body": "229c3f3e8a52bbccd1fbe1a7ddebfd06ca5af0b20141d517c1a1484eba3cc5d9"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_python_state_renders_its_callable",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "4a98f0c34a28097c10e32331371fbfb9ad4d83c88e583dd0ba7f00692938ce1d",
+   "fix_body": "4a98f0c34a28097c10e32331371fbfb9ad4d83c88e583dd0ba7f00692938ce1d"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_reply_without_the_runs_list_is_malformed_not_empty",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "431d18320648259e6875da25c7893db187b0b70dbd792d8e890fa17737c1ff94",
+   "fix_body": "431d18320648259e6875da25c7893db187b0b70dbd792d8e890fa17737c1ff94"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_selected_run_missing_from_the_batch_shows_loading",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "2d785a66ed1eaa29eb2fe805bc962702b586543331f050ecc61a7387a3fb0fd4",
+   "fix_body": "2d785a66ed1eaa29eb2fe805bc962702b586543331f050ecc61a7387a3fb0fd4"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_terminal_entry_with_running_instances_stays_bright",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "36bd8238356a5c6456e6013e4b249309886cfc5d8312196dbb1c25ff99776c9a",
+   "fix_body": "36bd8238356a5c6456e6013e4b249309886cfc5d8312196dbb1c25ff99776c9a"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "a_zero_item_node_entry_keeps_its_settle_without_an_instance",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "9eb55e3697cd9ba4c8b2557f3b050b82abc80be1cfff8b8e7beba4b8f4691305",
+   "fix_body": "9eb55e3697cd9ba4c8b2557f3b050b82abc80be1cfff8b8e7beba4b8f4691305"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "active_nodes_paint_bright_and_pending_paints_dim",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f87114222fe6f8021957dee9238f5fd2459c8603da09412142416f892b92b3e3",
+   "fix_body": "f87114222fe6f8021957dee9238f5fd2459c8603da09412142416f892b92b3e3"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "an_oversized_run_keeps_its_notice_with_a_state_selected",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d09c93762fe4c00de536a5dd2380ab096f87e394588a7b2c8e2e544ef20d0b36",
+   "fix_body": "d09c93762fe4c00de536a5dd2380ab096f87e394588a7b2c8e2e544ef20d0b36"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "an_unguarded_self_loop_stays_unlit_when_a_guarded_sibling_fired",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "7af3f0a747fd4648ac7590efe3f79cfe22b73cdfc2128e3ab6a491033ff5941c"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "apply_runs_fires_the_repaint_signal_only_on_notice_worthy_changes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d1ef05f37e5239e491ed344d3903cce8961e15ed3958cffdd8a3937436d951e0",
+   "fix_body": "d1ef05f37e5239e491ed344d3903cce8961e15ed3958cffdd8a3937436d951e0"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "compound_flowchart_shapes_keep_only_their_label",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d2f799b0a9d8975ef687dc453ec376f9da5d13fffddb3b1cafbbae0fd796f718",
+   "fix_body": "d2f799b0a9d8975ef687dc453ec376f9da5d13fffddb3b1cafbbae0fd796f718"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "daemon_text_never_carries_terminal_control_sequences",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "b1ef6cdeb8c2421805452a033b913826fd65ceec0ff9436c76af5b2c2ecac4b1",
+   "fix_body": "b1ef6cdeb8c2421805452a033b913826fd65ceec0ff9436c76af5b2c2ecac4b1"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "each_instance_of_a_state_nests_with_its_own_label",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e66909fe730506e6ab7aeb61eff4e45cc8ec86c2d61d4e13d3047cd2defc15a7",
+   "fix_body": "e66909fe730506e6ab7aeb61eff4e45cc8ec86c2d61d4e13d3047cd2defc15a7"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "enter_opens_the_node_view_and_o_opens_the_latest_child",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "802680155fd1021b6f07b34a7681924629f0ce3ae08fed833c1cbb43e85afb79",
+   "fix_body": "802680155fd1021b6f07b34a7681924629f0ce3ae08fed833c1cbb43e85afb79"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "fifteen_panels_window_to_the_focus_on_a_small_viewport",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "714a148ccb65c3c22a0801b15aa5d0e7c20ed5022ca78cfd5ea835b86f0f3860",
+   "fix_body": "714a148ccb65c3c22a0801b15aa5d0e7c20ed5022ca78cfd5ea835b86f0f3860"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "left_and_escape_close_the_page",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "78fde47e99993f5914cea649d86dbeddce412979fd6a6f6495aeb15f931b7439",
+   "fix_body": "78fde47e99993f5914cea649d86dbeddce412979fd6a6f6495aeb15f931b7439"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "narrow_file_markdown_scroll_uses_the_rendered_width",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "cdb3e039c2ad7cf473315424a7d7a2f8fea65fbd2596887b13609ba58c6c466e",
+   "fix_body": "cdb3e039c2ad7cf473315424a7d7a2f8fea65fbd2596887b13609ba58c6c466e"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "narrow_node_markdown_wrap_and_scroll_preserve_the_full_paragraph",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "bb421f92e10f7ad0640a36c39b24f10f416a9558d48c5200a40cf3c6344c8b40",
+   "fix_body": "bb421f92e10f7ad0640a36c39b24f10f416a9558d48c5200a40cf3c6344c8b40"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "navigation_never_stops_or_resumes_a_run",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "a3a71f2d5c6d89611fc0bdae367034c3cdc228e951675b2533e2c735c5c36516",
+   "fix_body": "a3a71f2d5c6d89611fc0bdae367034c3cdc228e951675b2533e2c735c5c36516"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "node_and_files_errors_clear_only_with_their_matching_success",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3578eeaa4f5b5764d61d84728af117ad44396dce0ede0f236e119423cf3481d2",
+   "fix_body": "3578eeaa4f5b5764d61d84728af117ad44396dce0ede0f236e119423cf3481d2"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "node_errors_keep_the_footer_within_short_viewports",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6fd26bc237da8fe70dceeb7dd77f4e9f75dd13e7aa5da73e5785bde81614b2a7",
+   "fix_body": "6fd26bc237da8fe70dceeb7dd77f4e9f75dd13e7aa5da73e5785bde81614b2a7"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "node_panels_show_factory_errors_in_documents_and_files",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "92c6b15af027152a6c9b37c3bcf1b44ac7c4d7ba18d2c2e03e7646ed845401c0",
+   "fix_body": "92c6b15af027152a6c9b37c3bcf1b44ac7c4d7ba18d2c2e03e7646ed845401c0"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "only_the_fired_self_loop_lights_among_siblings",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "ba43db51d9a3039a00d651d2e7f332c570f5d045207d8b6f90429f87649ea969"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "orchestration_targets_the_focused_run_among_many",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e187e73dd0e7f150bfa0860323d340067111cf38139baf711b67f9294e71e49a",
+   "fix_body": "e187e73dd0e7f150bfa0860323d340067111cf38139baf711b67f9294e71e49a"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "parsing_fuses_structure_and_live_state",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "4701d355b1a0af0d62af78b5ba60d263210617d312bf55ef5c957061b66bd5a8",
+   "fix_body": "4701d355b1a0af0d62af78b5ba60d263210617d312bf55ef5c957061b66bd5a8"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "parsing_tolerates_both_wire_spellings",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "7eae989583bf65090d38684f6b13f36c8fc73c22b933df69430d733ab32a76bc",
+   "fix_body": "7eae989583bf65090d38684f6b13f36c8fc73c22b933df69430d733ab32a76bc"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "r_resumes_only_a_paused_run",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "685f4a7e64766b087ba61985806bbb6ddc9f45cc94ffab79e604f2c9067fe304",
+   "fix_body": "685f4a7e64766b087ba61985806bbb6ddc9f45cc94ffab79e604f2c9067fe304"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "rapid_churn_keeps_the_folded_page_coherent",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "042e15d13fe4750744f00b98ed6ae9c4642571d9d4629497bc8202371a40a830",
+   "fix_body": "042e15d13fe4750744f00b98ed6ae9c4642571d9d4629497bc8202371a40a830"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "selection_stays_on_the_same_run_across_a_many_run_churn",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "dd49a76252b4f39bda7628f45e9c0e494a88d41fb4541ca19dc6b55bce682657",
+   "fix_body": "dd49a76252b4f39bda7628f45e9c0e494a88d41fb4541ca19dc6b55bce682657"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_arrows_walk_headers_and_session_states_across_panels",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ce6e3a195a1c79db4451b00088758cd4ed298da6f638ead5e2300ad3b23c7f17",
+   "fix_body": "ce6e3a195a1c79db4451b00088758cd4ed298da6f638ead5e2300ad3b23c7f17"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_budget_window_keeps_the_hint_and_the_selected_panel",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e6069cb9f7cfc5e65c7a3a703863fb3769850a2a8aa78ec384972adfdf3fb4cd",
+   "fix_body": "e6069cb9f7cfc5e65c7a3a703863fb3769850a2a8aa78ec384972adfdf3fb4cd"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_degenerate_budget_still_honors_the_viewport",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f8dd68cccb92412c3b34bd6e32961d666cc85d507cfb51a065c2f00853b89cea",
+   "fix_body": "f8dd68cccb92412c3b34bd6e32961d666cc85d507cfb51a065c2f00853b89cea"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_diagram_renders_per_stage_agent_occupancy",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "48a22f7c5d3e45cff349055f2748ccfe10e77dc2a54f65cf9f4b410548f8a86e",
+   "fix_body": "48a22f7c5d3e45cff349055f2748ccfe10e77dc2a54f65cf9f4b410548f8a86e"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_diagram_renders_states_edges_and_the_fired_marker",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e9b43121a7a663dc59538222737deedbeac6526eac823dffdfb270b60ebf9e4b",
+   "fix_body": "e9b43121a7a663dc59538222737deedbeac6526eac823dffdfb270b60ebf9e4b"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_dock_count_reads_one_liveness_rule_across_many_runs",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "9b8c5046e7050383da5c508fc98b043dd11c376cedc9c6ff10368de9021a78b8",
+   "fix_body": "9b8c5046e7050383da5c508fc98b043dd11c376cedc9c6ff10368de9021a78b8"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_dock_factory_items_list_live_runs_paused_first",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "c07a8b5e9ac60dd7dc540da1ecdca0f694b50a746894662f1d7efc0dcf186da8",
+   "fix_body": "c07a8b5e9ac60dd7dc540da1ecdca0f694b50a746894662f1d7efc0dcf186da8"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_empty_state_names_the_surface",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "39abf2d2ea03d963f4c9c445d1fd470f4facb667cbf6a904daaa58429c3197e8",
+   "fix_body": "39abf2d2ea03d963f4c9c445d1fd470f4facb667cbf6a904daaa58429c3197e8"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_fired_edge_identity_includes_the_guard",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "261a0baab334fe516cb155e972d3767c80bc1125cad62a191e63ebb3c8301a96",
+   "fix_body": "261a0baab334fe516cb155e972d3767c80bc1125cad62a191e63ebb3c8301a96"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_machine_and_run_diagrams_share_one_layout",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "645f0b2b2d2e38b7a8d571e7256cea87530067154ad6b3c1205f6ee6e861a3a9",
+   "fix_body": "645f0b2b2d2e38b7a8d571e7256cea87530067154ad6b3c1205f6ee6e861a3a9"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_node_view_flags_a_bounded_output_preview",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "bb6fdef51fbd49ebc40c17ef4ed252587cc8eca2fd2e0c34fea5ee2d6bc90247",
+   "fix_body": "bb6fdef51fbd49ebc40c17ef4ed252587cc8eca2fd2e0c34fea5ee2d6bc90247"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_node_view_flags_truncated_output_error_details_without_renaming_ports",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d31c6d2ed0da4c147b19a84f7b8148e7fc5578e3f6f0e678cabf0eaa48e67c3d",
+   "fix_body": "d31c6d2ed0da4c147b19a84f7b8148e7fc5578e3f6f0e678cabf0eaa48e67c3d"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_node_view_honors_rebound_confirm_before_literal_shortcuts",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6b4c7abe9bad88ef8536596d32a7da7c80f94e65b9e30f015a36993078eb57dc",
+   "fix_body": "6b4c7abe9bad88ef8536596d32a7da7c80f94e65b9e30f015a36993078eb57dc"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_node_view_merge_keeps_the_files_and_fixes_the_selection",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e5a5220eb8567c59ca160aae400fba8626c9319fa2088be7fe39ac583b5dc71b",
+   "fix_body": "e5a5220eb8567c59ca160aae400fba8626c9319fa2088be7fe39ac583b5dc71b"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_node_view_parses_the_node_wire_reply",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ae4df2ec9be47c74c6b0c4723ae41ec37061ec2d7087ab5f13f54576c2eb8fb4",
+   "fix_body": "ae4df2ec9be47c74c6b0c4723ae41ec37061ec2d7087ab5f13f54576c2eb8fb4"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_node_view_renders_markdown_and_toggles_the_files",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ff3fcbdf7d1c2747ce725dc35e5b56c24706fe5f1e2896978f79183a3660300b",
+   "fix_body": "ff3fcbdf7d1c2747ce725dc35e5b56c24706fe5f1e2896978f79183a3660300b"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_refresh_tick_lights_only_notice_worthy_changes_across_many_runs",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5868ea097ee924ebc9e1dd782a1923bcc5d8409349717a73c7b6b5d21ed33279",
+   "fix_body": "5868ea097ee924ebc9e1dd782a1923bcc5d8409349717a73c7b6b5d21ed33279"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_runs_list_reads_newest_first_and_opens_on_the_newest_run",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "8d0008cd8ce2c1e5e9ca7b141e2b3e9e86745b00e10535db80126f9bdcb5e7de",
+   "fix_body": "8d0008cd8ce2c1e5e9ca7b141e2b3e9e86745b00e10535db80126f9bdcb5e7de"
+  },
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "the_stop_key_arms_then_stops_the_selected_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "dbae2523e4c6096118966ddccca7a25738a18a66e4b20036a3caf566f4c4ea1e",
+   "fix_body": "dbae2523e4c6096118966ddccca7a25738a18a66e4b20036a3caf566f4c4ea1e"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_cold_cache_node_mount_keeps_its_files_fetch_pending",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "0b4c48a6a6e12f49342119349e5a0cb1a137d8a3a73ae5bf324d695ab411bba8"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_drill_in_reply_behind_the_run_page_drops",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "efefdb91763f1abd0bdc79d8649204c097258d980f65cd28c1bab4f2b6be82f3"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_node_reply_for_a_replaced_active_id_settles_its_request",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d34886c1623eac51b1c92d35f19072ed75e18db93c0e2611d9033fd7a3787271",
+   "fix_body": "d34886c1623eac51b1c92d35f19072ed75e18db93c0e2611d9033fd7a3787271"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_rebind_drops_the_agents_view_panel_return",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f62199ebc4351345bf5f7d47e88b3a1c8ce523a4fa1414284a143576940a1d23",
+   "fix_body": "f62199ebc4351345bf5f7d47e88b3a1c8ce523a4fa1414284a143576940a1d23"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_same_session_rebind_keeps_the_machines_page",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "654c761a759f09d0b877eb2534a258ab06cb043e3238cdc895fa64cef43c7be9",
+   "fix_body": "654c761a759f09d0b877eb2534a258ab06cb043e3238cdc895fa64cef43c7be9"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_same_session_rebind_keeps_the_requested_node_instance",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "bfed0a0980e3e5c77faf9daa4dd15c6b346dadc963578015d9e9252a07668184",
+   "fix_body": "bfed0a0980e3e5c77faf9daa4dd15c6b346dadc963578015d9e9252a07668184"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_same_session_rebind_refetches_the_node_files_in_flight",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ea33e356cc31e3b04051523f986a0e8fa64931eb32bae0b8406d39ca33b0d914",
+   "fix_body": "ea33e356cc31e3b04051523f986a0e8fa64931eb32bae0b8406d39ca33b0d914"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "an_agents_view_shell_open_selects_its_shell",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "2604baacf6b2f5bbbfec039a90878457506268951077baf5ababecd396389c3b",
+   "fix_body": "2604baacf6b2f5bbbfec039a90878457506268951077baf5ababecd396389c3b"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "the_countdown_tick_repaints_the_open_heartbeats_view",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6c6195ac9df46d9ad128300848530538f10ad4770c5243aca1f196333e2afaa3",
+   "fix_body": "6c6195ac9df46d9ad128300848530538f10ad4770c5243aca1f196333e2afaa3"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/window.rs",
+   "name": "a_page_up_owed_to_the_older_page_moves_the_view_one_page",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e227db7a64d16c45c5ad007e0e8ba73eacc758710b26d826b7baa671d71eeab0",
+   "fix_body": "e227db7a64d16c45c5ad007e0e8ba73eacc758710b26d826b7baa671d71eeab0"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_never_entered_node_state_reports_no_entry",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b3a85fd7cce46a8f9b454eaedf2ed3d7f772dce6d32725d672b04d24ec3af126",
+   "fix_body": "b3a85fd7cce46a8f9b454eaedf2ed3d7f772dce6d32725d672b04d24ec3af126"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

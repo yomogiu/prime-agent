@@ -1,0 +1,162 @@
+{
+ "pr": 4326,
+ "title": "fix(daemon): rlm.spawn works from a client-owned parent with no session file",
+ "parent": "d485fb56fe2d0ad942ac7b8a4999512ad818c5c2",
+ "fix": "bbad02bd456fade9f579e8d97eef4b19257428cb",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4326",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/spawn-no-session-file.md",
+  "crates/pa-daemon/src/supervisor/adoption.rs",
+  "crates/pa-daemon/tests/rlm_children_e2e.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-daemon/src/agent_messaging/controller_tests.rs",
+   "name": "family_resolves_a_moved_parent_by_the_session_file_alias",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "601032a8ac935cf1db893df99c8bc9b962cacc8fe0c3a9493b167437f5fbddda",
+   "fix_body": "601032a8ac935cf1db893df99c8bc9b962cacc8fe0c3a9493b167437f5fbddda"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_messaging/controller_tests.rs",
+   "name": "family_resolves_the_parent_by_session_id",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "edee43f3c993cc9143483e37f60ebc7b0e143abeae19d474a5c70d9876c61f59",
+   "fix_body": "edee43f3c993cc9143483e37f60ebc7b0e143abeae19d474a5c70d9876c61f59"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_roster.rs",
+   "name": "session_file_ownership_converges",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "da9c6df2078112a336933a81e3cfcaae58d4e77f54519deb8b2e685dc7af6c49",
+   "fix_body": "da9c6df2078112a336933a81e3cfcaae58d4e77f54519deb8b2e685dc7af6c49"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/adoption.rs",
+   "name": "unobservable_start_id_keeps_live_tombstone_owned_by_recorded_pid",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "ecf1909252424da523b3fb3955dc08d43daa3390c04f8c42c0ead48f0d1f42b1",
+   "fix_body": "ecf1909252424da523b3fb3955dc08d43daa3390c04f8c42c0ead48f0d1f42b1"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/turn_stream_tests.rs",
+   "name": "model_transitions_reach_the_worker_owned_session_file",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "21a6d99b91b9586854bb2ddac02c84b53be6f723e867e233e2236f0d84b6c866",
+   "fix_body": "21a6d99b91b9586854bb2ddac02c84b53be6f723e867e233e2236f0d84b6c866"
+  },
+  {
+   "path": "crates/pa-daemon/tests/launch_env_e2e.rs",
+   "name": "an_rlm_spawn_child_inherits_the_parent_worker_env",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:launch_env_e2e",
+   "fix_unit": "pa-daemon:test:launch_env_e2e",
+   "parent_body": "ec495051c4c41d492f45b9efec35f10ae3a2de3a08ba50b8c031da62647ef6c4",
+   "fix_body": "ec495051c4c41d492f45b9efec35f10ae3a2de3a08ba50b8c031da62647ef6c4"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+   "name": "a_decision_child_spawn_runs_the_decision_engine_end_to_end",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_children_e2e",
+   "fix_unit": "pa-daemon:test:rlm_children_e2e",
+   "parent_body": "a6216453b193ff5a620ccc79ee8b21d4c099a30ec575291a5eb893662b1ac698",
+   "fix_body": "a6216453b193ff5a620ccc79ee8b21d4c099a30ec575291a5eb893662b1ac698"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+   "name": "a_passivated_decision_child_revives_as_a_decision_child_and_answers",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_children_e2e",
+   "fix_unit": "pa-daemon:test:rlm_children_e2e",
+   "parent_body": "91ed0f597b182086056f12ac75b0e3e76df4f25e9c2fed9f04b343d700eaf79e",
+   "fix_body": "91ed0f597b182086056f12ac75b0e3e76df4f25e9c2fed9f04b343d700eaf79e"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+   "name": "blocking_collect_releases_only_its_selected_task_prompt",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_children_e2e",
+   "fix_unit": "pa-daemon:test:rlm_children_e2e",
+   "parent_body": "bfba9093f8af9d06bbe09cacd4c07e5f5cf86569bd24c686ff508e480c69fc89",
+   "fix_body": "bfba9093f8af9d06bbe09cacd4c07e5f5cf86569bd24c686ff508e480c69fc89"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+   "name": "parallel_same_name_subagent_creates_admit_exactly_one",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_children_e2e",
+   "fix_unit": "pa-daemon:test:rlm_children_e2e",
+   "parent_body": "d7c45a20400a3465fef39e46e21506f127fc0dbaec73a3f37596313b5e2649f7",
+   "fix_body": "d7c45a20400a3465fef39e46e21506f127fc0dbaec73a3f37596313b5e2649f7"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+   "name": "rlm_children_spawn_roster_collect_delete_end_to_end",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_children_e2e",
+   "fix_unit": "pa-daemon:test:rlm_children_e2e",
+   "parent_body": "99d8bafba508b8f53fd76f5ab3081444121cbf0910a3051df14a7207f8fa4102",
+   "fix_body": "99d8bafba508b8f53fd76f5ab3081444121cbf0910a3051df14a7207f8fa4102"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+   "name": "rlm_create_session_spawns_a_prompted_depth_zero_session",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_children_e2e",
+   "fix_unit": "pa-daemon:test:rlm_children_e2e",
+   "parent_body": "453bc687c5164da258ef385bd8dd6516698764ee8f0e4f89d58e8efe3ef09b7e",
+   "fix_body": "453bc687c5164da258ef385bd8dd6516698764ee8f0e4f89d58e8efe3ef09b7e"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+   "name": "rlm_recursion_bound_is_enforced",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_children_e2e",
+   "fix_unit": "pa-daemon:test:rlm_children_e2e",
+   "parent_body": "1289d173b48a529fc460940b422c34a3292fe92f4d0a11d07392327473de467c",
+   "fix_body": "1289d173b48a529fc460940b422c34a3292fe92f4d0a11d07392327473de467c"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+   "name": "rlm_spawn_cwd_starts_the_child_in_that_directory",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:rlm_children_e2e",
+   "fix_unit": "pa-daemon:test:rlm_children_e2e",
+   "parent_body": "429435f85d30f8ee458f9917c71f21497bf102831023a36cc600bab8fbe403ff",
+   "fix_body": "429435f85d30f8ee458f9917c71f21497bf102831023a36cc600bab8fbe403ff"
+  },
+  {
+   "path": "crates/pa-daemon/tests/rlm_children_e2e.rs",
+   "name": "rlm_spawn_from_a_client_owned_parent_without_a_session_file_runs_the_child",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:test:rlm_children_e2e",
+   "parent_body": null,
+   "fix_body": "b832d0c8ac3269a41dc20e1480998feb5fb45a11de7140ed6632a0e93f3a675b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp_base.py",
+   "name": "test_open_session_uses_http_client_signature",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp_base.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp_base.py",
+   "parent_body": "2dbd8939e9ba6279d6c3bf47419438f6d32180ce2cf22c77ef16d15f2ea10f21",
+   "fix_body": "2dbd8939e9ba6279d6c3bf47419438f6d32180ce2cf22c77ef16d15f2ea10f21"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

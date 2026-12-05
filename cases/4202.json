@@ -1,0 +1,107 @@
+{
+ "pr": 4202,
+ "title": "fix(daemon): a half-received client command survives a cancelled read",
+ "parent": "10ea0d799e9e0585ba96695347c115bf016d3890",
+ "fix": "84ca9d018c3da5b64ca3be937f1efe13cc47c41c",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4202",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-daemon-client-partial-command.md",
+  "crates/pa-daemon/src/supervisor/clients.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-daemon/src/rlm_children/watch_tests.rs",
+   "name": "a_cancelled_rows_settle_survives_the_watcher_grace_recheck",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "97e9eddbd4d72c2f1d358ba8ce54066ee6e3a04250bc2241dc17e6f0ca3535a8",
+   "fix_body": "97e9eddbd4d72c2f1d358ba8ce54066ee6e3a04250bc2241dc17e6f0ca3535a8"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_client_owned_worker_stops_after_its_owner_s_last_connection_closes",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "04553ec0fcd0ae2e33676e3dd3fb960baa76c4c96d67de65c75e91424e02441b",
+   "fix_body": "04553ec0fcd0ae2e33676e3dd3fb960baa76c4c96d67de65c75e91424e02441b"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_half_received_command_survives_a_response_between_its_reads",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "67e3c21a41ab959fa26a9af850a3fd1723755fef306b9ecf549e03db73f11e13"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_half_received_last_command_runs_at_end_of_stream",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "e81ed5c19963bae84e70d15a1a9f993dee30b24c00b395c52a5f324434ad92e6"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_lagged_client_event_stream_is_logged",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8a166da4043ace3fef51428d40cd78cd4b16655baa05900c0d4540944654cf93",
+   "fix_body": "8a166da4043ace3fef51428d40cd78cd4b16655baa05900c0d4540944654cf93"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_late_shutdown_cannot_send_into_a_retired_client_queue",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "e4c9f0d090f70c054b27b4ef33b1dff3b1f6427e9bd7147dea44af62dfcef2f0",
+   "fix_body": "e4c9f0d090f70c054b27b4ef33b1dff3b1f6427e9bd7147dea44af62dfcef2f0"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_shutdown_request_logs_its_client",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8f241201125d20064465ca0586fd9dedc1580eefac1c7a26de1415ab5d28e2ad",
+   "fix_body": "8f241201125d20064465ca0586fd9dedc1580eefac1c7a26de1415ab5d28e2ad"
+  },
+  {
+   "path": "crates/pa-daemon/src/worker/turn_stream_tests/interleave.rs",
+   "name": "a_shared_client_id_survives_one_connection_close_while_the_other_holds",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "abec10ad56528ce3b9286905400b6fcbf2aec74e99481e48df9591f57ac74a34",
+   "fix_body": "abec10ad56528ce3b9286905400b6fcbf2aec74e99481e48df9591f57ac74a34"
+  },
+  {
+   "path": "crates/pa-daemon/tests/persistent_shells_e2e.rs",
+   "name": "persistent_shell_survives_daemon_shutdown_is_reattached_and_outlives_session_delete",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:persistent_shells_e2e",
+   "fix_unit": "pa-daemon:test:persistent_shells_e2e",
+   "parent_body": "c2cd2470771ab91a896084598abcbb7e379f470e9f65979f2015695762cd6c38",
+   "fix_body": "c2cd2470771ab91a896084598abcbb7e379f470e9f65979f2015695762cd6c38"
+  },
+  {
+   "path": "scripts/test_check_agent_bounce.py",
+   "name": "test_client_skips_events_but_checks_correlated_command_failure",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/test_check_agent_bounce.py",
+   "fix_unit": "python:scripts/test_check_agent_bounce.py",
+   "parent_body": "52361eda9cf9a81305d3a0f5458a5d37e09d743591b8789a49e801ce5912aa7d",
+   "fix_body": "52361eda9cf9a81305d3a0f5458a5d37e09d743591b8789a49e801ce5912aa7d"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

@@ -1,0 +1,71 @@
+{
+ "pr": 3446,
+ "title": "fix stable release source packaging checks",
+ "parent": "6808008ac29aae178b172a7cae517dfcaef28f3b",
+ "fix": "763094e1b6a7c17450ee8399b06cda1853847ca5",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3446",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".github/workflows/release.yml",
+  "scripts/release/test_native_compat.py"
+ ],
+ "tests": [
+  {
+   "path": "scripts/release/test_native_compat.py",
+   "name": "test_continuous_stamp_survives_compatibility_packaging",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/release/test_native_compat.py",
+   "fix_unit": "python:scripts/release/test_native_compat.py",
+   "parent_body": "035094b0f6dbc7daa825c771f681106981b53e460f954a8d81c6dca66e07b08a",
+   "fix_body": "035094b0f6dbc7daa825c771f681106981b53e460f954a8d81c6dca66e07b08a"
+  },
+  {
+   "path": "scripts/release/test_native_compat.py",
+   "name": "test_missing_legacy_file_rejects_archive",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/release/test_native_compat.py",
+   "fix_unit": "python:scripts/release/test_native_compat.py",
+   "parent_body": "bbcd1e00100df79c52fc7400ac953f669a83ee58f00e30151f30ebaba6a73eec",
+   "fix_body": "bbcd1e00100df79c52fc7400ac953f669a83ee58f00e30151f30ebaba6a73eec"
+  },
+  {
+   "path": "scripts/release/test_native_compat.py",
+   "name": "test_placeholder_wasm_rejects_archive",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/release/test_native_compat.py",
+   "fix_unit": "python:scripts/release/test_native_compat.py",
+   "parent_body": "e55963ed435d71a54a00cbe8dcec63149a8d76a15f2c8645033fa8de227591d1",
+   "fix_body": "e55963ed435d71a54a00cbe8dcec63149a8d76a15f2c8645033fa8de227591d1"
+  },
+  {
+   "path": "scripts/release/test_native_compat.py",
+   "name": "test_promotion_validates_native_archives_beside_source_distribution",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/release/test_native_compat.py",
+   "parent_body": null,
+   "fix_body": "dd6cbec90b552ad512cb84b9a3d63258dfdac2b73abf3a902ae1bff63ffdde86"
+  },
+  {
+   "path": "scripts/release/test_native_compat.py",
+   "name": "test_stable_archive_satisfies_old_installer_contract",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/release/test_native_compat.py",
+   "fix_unit": "python:scripts/release/test_native_compat.py",
+   "parent_body": "eff7a0640f48858f26c169d37c64589e7deeae0aff73b87e9cc3676a97d6ed4f",
+   "fix_body": "eff7a0640f48858f26c169d37c64589e7deeae0aff73b87e9cc3676a97d6ed4f"
+  },
+  {
+   "path": "scripts/release/test_native_compat.py",
+   "name": "test_windows_retains_common_metadata_without_posix_legacy_assets",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/release/test_native_compat.py",
+   "fix_unit": "python:scripts/release/test_native_compat.py",
+   "parent_body": "96adbeb530bb097055be0bedf627de6e9b0ae6eceaa995bb5d88bf4fd04762be",
+   "fix_body": "96adbeb530bb097055be0bedf627de6e9b0ae6eceaa995bb5d88bf4fd04762be"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

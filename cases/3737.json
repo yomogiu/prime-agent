@@ -1,0 +1,53 @@
+{
+ "pr": 3737,
+ "title": "fix(google): send systemInstruction as a Content object",
+ "parent": "623e8ff062938ec24ee86e5ef19c6e92eab6f992",
+ "fix": "fce76223036e20dd6ddb750f37a6952b7ee3a505",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3737",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-ai/src/providers/google.rs",
+  "crates/pa-ai/src/providers/google_vertex.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/providers/azure_openai_responses.rs",
+   "name": "a_map_addressable_model_sends_the_reasoning_effort_without_the_flag",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "d2b4848865eaedfea8021f73245d0122036c0db90a91e5685d1711eeaec3bb8a",
+   "fix_body": "d2b4848865eaedfea8021f73245d0122036c0db90a91e5685d1711eeaec3bb8a"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/azure_openai_responses.rs",
+   "name": "pins_store_false_and_gates_prompt_cache_key_on_cache_retention",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "f53b23ace33f976b1f40803ef59d1639b2a0db4b68c41d5b565a14a4fc54a2e6",
+   "fix_body": "f53b23ace33f976b1f40803ef59d1639b2a0db4b68c41d5b565a14a4fc54a2e6"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/google_vertex.rs",
+   "name": "gemma4_reasoning_uses_thinking_levels_not_budgets",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "08869576d9b0898ea95344af4d6670dd00b60f9ad99b0f174ffcdf9386a97e38",
+   "fix_body": "08869576d9b0898ea95344af4d6670dd00b60f9ad99b0f174ffcdf9386a97e38"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_responses.rs",
+   "name": "a_map_addressable_model_sends_the_reasoning_effort_without_the_flag",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "ea7f6be422e989a53e332f7084c297b16150d51025c569bdfd8ea69ea1c677f5",
+   "fix_body": "ea7f6be422e989a53e332f7084c297b16150d51025c569bdfd8ea69ea1c677f5"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

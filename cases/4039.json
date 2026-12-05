@@ -1,0 +1,18 @@
+{
+ "pr": 4039,
+ "title": "fix: escape the read tool line range in session HTML exports",
+ "parent": "498da23793a8f8292a131eafe6773c6ad7a7c363",
+ "fix": "e77e2dbcc843e7e6e0217d3dea7de95e1cde79b3",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4039",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  ".changes/html-export-escape.md",
+  "crates/pa-core/assets/export-html/template.js"
+ ],
+ "tests": [],
+ "jobs": [
+  "js-check:crates/pa-core/assets/export-html/template.js"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

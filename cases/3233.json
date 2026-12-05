@@ -1,0 +1,22 @@
+{
+ "pr": 3233,
+ "title": "fix the toolchain pin, build only the shipped binary, dedupe the shard caches",
+ "parent": "a2fa2d8ea60d391056cb99e795524829ec2ac39b",
+ "fix": "3358e0016bce7cf34a195af58bbd91a26e17d694",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3233",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".github/workflows/ci.yml",
+  ".github/workflows/continuous.yml",
+  ".github/workflows/release.yml"
+ ],
+ "tests": [],
+ "jobs": [
+  "workflow-syntax:.github/workflows/ci.yml",
+  "workflow-syntax:.github/workflows/continuous.yml",
+  "workflow-syntax:.github/workflows/release.yml",
+  "build-shipped-cli"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "build or workflow checks"
+}

@@ -1,0 +1,591 @@
+{
+ "pr": 4206,
+ "title": "fix(print): run print mode through the daemon client when a daemon is running",
+ "parent": "cc23528cb3b6ef6443fa5a6b564fb1750440f088",
+ "fix": "76216b27412dc5c5846b44804501b31ddb3f82a8",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4206",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-t0016-print-via-daemon.md",
+  "crates/pa-cli/src/headless_autonomous.rs",
+  "crates/pa-cli/src/interactive_mode.rs",
+  "crates/pa-cli/src/interactive_mode/daemon.rs",
+  "crates/pa-cli/src/lib.rs",
+  "crates/pa-cli/src/print_daemon.rs",
+  "crates/pa-cli/src/print_runtime.rs",
+  "crates/pa-cli/tests/print_daemon_peer_e2e.rs",
+  "crates/pa-daemon/src/create_reuse.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/src/daemon_client.rs",
+   "name": "read_line_keeps_bytes_across_poll_timeouts",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "962ca789544fb0759fb725727a728cc840a840806cb6a556cffb64a1429d146e",
+   "fix_body": "962ca789544fb0759fb725727a728cc840a840806cb6a556cffb64a1429d146e"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_client.rs",
+   "name": "request_matches_response_by_id",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "997443ed38d8a6303ebd5a970e7ccf254495541e122337ab7032ec9bc26774ab",
+   "fix_body": "997443ed38d8a6303ebd5a970e7ccf254495541e122337ab7032ec9bc26774ab"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_client.rs",
+   "name": "socket_close_reports_daemon_closing_reason",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "fa5c4a78de7c0f3e3e91d7b14b74124df12fd3db96a33dac93c01edd9d8b12b2",
+   "fix_body": "fa5c4a78de7c0f3e3e91d7b14b74124df12fd3db96a33dac93c01edd9d8b12b2"
+  },
+  {
+   "path": "crates/pa-cli/src/print_boundary/tests.rs",
+   "name": "autonomous_continuation_turns_cross_the_boundary_arms",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "4f88361eaac19cffa04b0ee2dd29ad60ecda384e97f1a7d1dd002929261380ed",
+   "fix_body": "4f88361eaac19cffa04b0ee2dd29ad60ecda384e97f1a7d1dd002929261380ed"
+  },
+  {
+   "path": "crates/pa-cli/src/print_runtime.rs",
+   "name": "headless_image_router_settle_preserves_a_mid_run_model_switch",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "915892196a76ca080b9101940a7caf196107c7e82e073b0b9181fd34928d1c75",
+   "fix_body": "915892196a76ca080b9101940a7caf196107c7e82e073b0b9181fd34928d1c75"
+  },
+  {
+   "path": "crates/pa-cli/src/print_runtime.rs",
+   "name": "print_lease_outlives_runtime_writers_on_every_return_path",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "68e504e088e9024e6f8e1b8603107689eb154bac1d46acf9978828265430d7a0",
+   "fix_body": "68e504e088e9024e6f8e1b8603107689eb154bac1d46acf9978828265430d7a0"
+  },
+  {
+   "path": "crates/pa-cli/src/print_runtime.rs",
+   "name": "print_mode_mcp_manager_resolves_declared_catalog_sources",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "8fe36103dc2c11fbcba15168ad3515da4ff320b6172d427e078cd7be8c8a1cbf",
+   "fix_body": "8fe36103dc2c11fbcba15168ad3515da4ff320b6172d427e078cd7be8c8a1cbf"
+  },
+  {
+   "path": "crates/pa-cli/src/print_runtime.rs",
+   "name": "print_mode_mcp_manager_serves_settings_servers_and_resolves_live",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "b39335fbb671b95856921625b43b2ffce329f867c9d1ad19267413b13f30694f",
+   "fix_body": "b39335fbb671b95856921625b43b2ffce329f867c9d1ad19267413b13f30694f"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_discovery_e2e.rs",
+   "name": "a_daemon_launched_with_an_inherited_worker_env_comes_up_as_a_supervisor",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:test:daemon_discovery_e2e",
+   "fix_unit": "pa-cli:test:daemon_discovery_e2e",
+   "parent_body": "30f2a77e0f7d59819c2eafc4767cb10566eed5402bdf1dbb5094257be99041df",
+   "fix_body": "30f2a77e0f7d59819c2eafc4767cb10566eed5402bdf1dbb5094257be99041df"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_discovery_e2e.rs",
+   "name": "interactive_launcher_detaches_supervisor_from_client_session",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:test:daemon_discovery_e2e",
+   "fix_unit": "pa-cli:test:daemon_discovery_e2e",
+   "parent_body": "beb52790411c97121c3b13a263e18d6082c5b5a8644f00375c88c82ef11b523d",
+   "fix_body": "beb52790411c97121c3b13a263e18d6082c5b5a8644f00375c88c82ef11b523d"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_discovery_e2e.rs",
+   "name": "launcher_client_child_mode",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:daemon_discovery_e2e",
+   "fix_unit": "pa-cli:test:daemon_discovery_e2e",
+   "parent_body": "4869dc5c4ea1930852685e873a0cbe7e491e5d3be0a922508433187bb37b4e0c",
+   "fix_body": "4869dc5c4ea1930852685e873a0cbe7e491e5d3be0a922508433187bb37b4e0c"
+  },
+  {
+   "path": "crates/pa-cli/tests/inbox_notice_admission_headless_e2e.rs",
+   "name": "admitted_notices_render_as_their_own_rows_never_user_messages",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:test:inbox_notice_admission_headless_e2e",
+   "fix_unit": "pa-cli:test:inbox_notice_admission_headless_e2e",
+   "parent_body": "fd752d3472b95c500e99ead65a60ab1a0144a15e5251027a5bcda56f0c10b86b",
+   "fix_body": "fd752d3472b95c500e99ead65a60ab1a0144a15e5251027a5bcda56f0c10b86b"
+  },
+  {
+   "path": "crates/pa-cli/tests/installer_update_e2e.rs",
+   "name": "an_installer_run_restarts_the_running_daemon",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:installer_update_e2e",
+   "fix_unit": "pa-cli:test:installer_update_e2e",
+   "parent_body": "a141d2ac6a60f06024fd776065b9420c75a2928e3fa9cebd0fdf9845d32e83c7",
+   "fix_body": "a141d2ac6a60f06024fd776065b9420c75a2928e3fa9cebd0fdf9845d32e83c7"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_daemon_peer_e2e.rs",
+   "name": "a_goal_capped_during_the_run_exits_one_with_the_reason",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:test:print_daemon_peer_e2e",
+   "parent_body": null,
+   "fix_body": "9896fb6156094d986fc88a74e1af6d52e5053ad3505d428df92e564f51ac4bf7"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_daemon_peer_e2e.rs",
+   "name": "a_peer_message_reaches_a_resumed_print_session_mid_turn",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:test:print_daemon_peer_e2e",
+   "parent_body": null,
+   "fix_body": "3594eb047815db3a5ab156f552f89e814129ca48794d143e50fcc8d0c0c5ed27"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_daemon_peer_e2e.rs",
+   "name": "a_session_opened_between_list_and_create_keeps_one_owner",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:test:print_daemon_peer_e2e",
+   "parent_body": null,
+   "fix_body": "5a25bdd48139dc261829403ffb02a4a3f4c28ab9970581a4788c82a8293e3335"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_daemon_peer_e2e.rs",
+   "name": "ctrl_c_stops_the_daemon_side_turn",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:test:print_daemon_peer_e2e",
+   "parent_body": null,
+   "fix_body": "df003af70b51651584ad66756b6bdb8226f3735cbe00230a547f3e081c45b6a0"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_runtime_e2e.rs",
+   "name": "print_mode_json_streams_ts_shaped_events",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:print_runtime_e2e",
+   "fix_unit": "pa-cli:test:print_runtime_e2e",
+   "parent_body": "9e00fa14ea7b9333d1da5077210df52b3cd5ba44346e5335fe296e1eac8c1469",
+   "fix_body": "9e00fa14ea7b9333d1da5077210df52b3cd5ba44346e5335fe296e1eac8c1469"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_runtime_e2e.rs",
+   "name": "print_mode_no_session_writes_nothing",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:print_runtime_e2e",
+   "fix_unit": "pa-cli:test:print_runtime_e2e",
+   "parent_body": "9c8316be9a17e64fdcab105f88b811b199d4e938375c4ca557c151dab3fb3e67",
+   "fix_body": "9c8316be9a17e64fdcab105f88b811b199d4e938375c4ca557c151dab3fb3e67"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_runtime_e2e.rs",
+   "name": "print_mode_releases_the_session_lease_when_the_run_ends",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:print_runtime_e2e",
+   "fix_unit": "pa-cli:test:print_runtime_e2e",
+   "parent_body": "9ee096ca7ca476bdb3ec43748fe64c0ef6f1088fc2fdc763b442eea539d19600",
+   "fix_body": "9ee096ca7ca476bdb3ec43748fe64c0ef6f1088fc2fdc763b442eea539d19600"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/autonomous.rs",
+   "name": "autonomous_limit_stops_the_run_without_a_row",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "ddb28085a910f68e8009202dbc974a5727f561140923bbf256a06606c6545fdf",
+   "fix_body": "ddb28085a910f68e8009202dbc974a5727f561140923bbf256a06606c6545fdf"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/autonomous.rs",
+   "name": "autonomous_on_enables_the_driver_loop",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "63e597579692e736ceae33e53eeff4a7effde023fb099f6406e2d4900fe27c5a",
+   "fix_body": "63e597579692e736ceae33e53eeff4a7effde023fb099f6406e2d4900fe27c5a"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "compact_session_command_emits_the_result_on_success",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "1079c47c18e6b192ee031831574fc15bcdef4c5c8de9f8b9bf182871f19dfe13",
+   "fix_body": "1079c47c18e6b192ee031831574fc15bcdef4c5c8de9f8b9bf182871f19dfe13"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/compaction.rs",
+   "name": "compact_session_command_emits_the_ts_event_pair_on_a_skip",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8763b8620990af7cdba387ee5a5fc3207165be36b5f7a3493f849138017c99da",
+   "fix_body": "8763b8620990af7cdba387ee5a5fc3207165be36b5f7a3493f849138017c99da"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/session.rs",
+   "name": "live_branch_rebuild_reloads_the_goal_state_from_the_moved_branch",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "88950902f4ad3841fcc3f847fc180c60fdf324c5b296192e6632a9138085ed7d",
+   "fix_body": "88950902f4ad3841fcc3f847fc180c60fdf324c5b296192e6632a9138085ed7d"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/session.rs",
+   "name": "replacement_teardown_retires_the_session_and_the_funnel_adopts_the_branch",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "94c3f262b3c5a49e95549ee1f6bed3b6a22af44f2d3878c4427b352d91976367",
+   "fix_body": "94c3f262b3c5a49e95549ee1f6bed3b6a22af44f2d3878c4427b352d91976367"
+  },
+  {
+   "path": "crates/pa-daemon/src/create_reuse.rs",
+   "name": "a_client_owned_create_names_the_live_binding_on_owner_conflicts",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "45e580daffcebe92ad7adbd2a959167f15811dc6a20692cfd92a07d9fe67d0ec",
+   "fix_body": "45e580daffcebe92ad7adbd2a959167f15811dc6a20692cfd92a07d9fe67d0ec"
+  },
+  {
+   "path": "crates/pa-daemon/src/create_reuse.rs",
+   "name": "a_client_owned_create_refuses_an_unowned_worker",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "44d09aea67fc4ce92e912cd92f55d7805cfe4ce4cfa941f2417ea1eceabf9348"
+  },
+  {
+   "path": "crates/pa-daemon/src/create_reuse.rs",
+   "name": "a_plain_create_never_conflicts_on_ownership",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "4be14022829bd6a0d23cf6f56068407fbd38198a3ab3f09874803560b784e1a3",
+   "fix_body": "4be14022829bd6a0d23cf6f56068407fbd38198a3ab3f09874803560b784e1a3"
+  },
+  {
+   "path": "crates/pa-daemon/src/create_reuse.rs",
+   "name": "an_unowned_worker_is_reusable",
+   "reason": "changed test",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": null,
+   "parent_body": "f84378283da51940f65a27dd46fa3408ebd3515cddb2f68178ae081c56cfd5ad",
+   "fix_body": null
+  },
+  {
+   "path": "crates/pa-daemon/src/create_reuse.rs",
+   "name": "the_owning_clients_reopen_reuses",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "9744caf0b018299ae1e2534587038c6fe838b6d53ded8d3b8d1be1d289aa3aa7",
+   "fix_body": "9744caf0b018299ae1e2534587038c6fe838b6d53ded8d3b8d1be1d289aa3aa7"
+  },
+  {
+   "path": "crates/pa-daemon/src/persistent_shells.rs",
+   "name": "a_leader_exiting_on_term_leaves_its_members_the_full_grace",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "f5b352cefce0be250050d40969460c1d3f48e7f2aefa63f226f0aeee41faf209",
+   "fix_body": "f5b352cefce0be250050d40969460c1d3f48e7f2aefa63f226f0aeee41faf209"
+  },
+  {
+   "path": "crates/pa-daemon/src/persistent_shells.rs",
+   "name": "kill_escalates_to_a_member_that_outlives_its_leaders_term",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "b07d99df376d20dd5ca8a54d31a1f0e5b0f07b0bb049a7442bb5b11c854ab573",
+   "fix_body": "b07d99df376d20dd5ca8a54d31a1f0e5b0f07b0bb049a7442bb5b11c854ab573"
+  },
+  {
+   "path": "crates/pa-daemon/src/registration.rs",
+   "name": "a_definitive_rejection_on_the_held_connection_retires",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "d03ee5dad362a53a8155695cf0bab7eeab382015410db4dc2c84994c80619cb5",
+   "fix_body": "d03ee5dad362a53a8155695cf0bab7eeab382015410db4dc2c84994c80619cb5"
+  },
+  {
+   "path": "crates/pa-daemon/src/registration.rs",
+   "name": "a_definitive_rejection_retires_and_a_transient_one_retries",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "ec877ccfce08a98bda8076250ec181a65d364cc8364eb496fd9b20a97432886d",
+   "fix_body": "ec877ccfce08a98bda8076250ec181a65d364cc8364eb496fd9b20a97432886d"
+  },
+  {
+   "path": "crates/pa-daemon/src/registration.rs",
+   "name": "a_signal_mid_broadcast_line_keeps_the_registration_connection",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "480cf66871d04a5bf33a5e47e7c1c3f2f4143a8855128c53ed7ec080ccb4eb29",
+   "fix_body": "480cf66871d04a5bf33a5e47e7c1c3f2f4143a8855128c53ed7ec080ccb4eb29"
+  },
+  {
+   "path": "crates/pa-daemon/src/registration.rs",
+   "name": "a_tombstoned_registration_refusal_retires_the_worker",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "ad2143ada58cdb643db940d1d7370efd6d330cc23f028dfb5e4a003e280dcf22",
+   "fix_body": "ad2143ada58cdb643db940d1d7370efd6d330cc23f028dfb5e4a003e280dcf22"
+  },
+  {
+   "path": "crates/pa-daemon/src/registration.rs",
+   "name": "worker_registers_then_re_registers_with_same_identity",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "cb15fec2abbf2ed38f93636ba1cf74a9b9f2f5fba76d86b886fe957f25dc225e",
+   "fix_body": "cb15fec2abbf2ed38f93636ba1cf74a9b9f2f5fba76d86b886fe957f25dc225e"
+  },
+  {
+   "path": "crates/pa-daemon/src/rlm_children/lifecycle.rs",
+   "name": "wait_for_child_sends_the_bounded_idle_slice",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "a2f82f5937723a9af12ad507995cc196715f85b441315a61b9d04830cd486edf",
+   "fix_body": "a2f82f5937723a9af12ad507995cc196715f85b441315a61b9d04830cd486edf"
+  },
+  {
+   "path": "crates/pa-daemon/src/roster_activity.rs",
+   "name": "a_burst_collapses_behind_a_slow_supervisor",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "be68b3ed1013155e5f9ab7920f0d4dafabad78601a9bee0f3545ac633c142eb6",
+   "fix_body": "be68b3ed1013155e5f9ab7920f0d4dafabad78601a9bee0f3545ac633c142eb6"
+  },
+  {
+   "path": "crates/pa-daemon/src/roster_activity.rs",
+   "name": "a_wedged_supervisor_holds_one_in_flight_roster_push",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "a12d094c3e2b5d9d01c3471f1a13c79c791844a02201f78add660d8d23edddfe",
+   "fix_body": "a12d094c3e2b5d9d01c3471f1a13c79c791844a02201f78add660d8d23edddfe"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_half_received_command_survives_a_response_between_its_reads",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "67e3c21a41ab959fa26a9af850a3fd1723755fef306b9ecf549e03db73f11e13",
+   "fix_body": "67e3c21a41ab959fa26a9af850a3fd1723755fef306b9ecf549e03db73f11e13"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_half_received_last_command_runs_at_end_of_stream",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "e81ed5c19963bae84e70d15a1a9f993dee30b24c00b395c52a5f324434ad92e6",
+   "fix_body": "e81ed5c19963bae84e70d15a1a9f993dee30b24c00b395c52a5f324434ad92e6"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_lagged_client_event_stream_is_logged",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8a166da4043ace3fef51428d40cd78cd4b16655baa05900c0d4540944654cf93",
+   "fix_body": "8a166da4043ace3fef51428d40cd78cd4b16655baa05900c0d4540944654cf93"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_shutdown_request_logs_its_client",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8f241201125d20064465ca0586fd9dedc1580eefac1c7a26de1415ab5d28e2ad",
+   "fix_body": "8f241201125d20064465ca0586fd9dedc1580eefac1c7a26de1415ab5d28e2ad"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor_link.rs",
+   "name": "link_round_trips_against_an_echo_server",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "fff2ea0086ad8d259e2b3b3693358120f7ce982ef0defb4fc675d79f0d3da0b6",
+   "fix_body": "fff2ea0086ad8d259e2b3b3693358120f7ce982ef0defb4fc675d79f0d3da0b6"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor_link.rs",
+   "name": "long_request_does_not_block_roster_or_message_on_the_same_link",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "c5d8f49827c62b4c6bb18c7bd1fa64fa84362cd656defd3054099f6ced13c339",
+   "fix_body": "c5d8f49827c62b4c6bb18c7bd1fa64fa84362cd656defd3054099f6ced13c339"
+  },
+  {
+   "path": "crates/pa-daemon/tests/agent_inbox_e2e.rs",
+   "name": "machine_notices_inbox_coalesce_and_the_kill_switch_restores_steering",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:agent_inbox_e2e",
+   "fix_unit": "pa-daemon:test:agent_inbox_e2e",
+   "parent_body": "c747ab41c009d2995b2879fab86a9a8c48835850ec0e68172e09facb5ff42277",
+   "fix_body": "c747ab41c009d2995b2879fab86a9a8c48835850ec0e68172e09facb5ff42277"
+  },
+  {
+   "path": "crates/pa-daemon/tests/agents_view_roster_e2e.rs",
+   "name": "roster_subscribe_snapshot_and_live_update_pushes",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:agents_view_roster_e2e",
+   "fix_unit": "pa-daemon:test:agents_view_roster_e2e",
+   "parent_body": "27c839bff12b42951536d10f6bb1f4fbbdc170d68a3463a7e32e8a7e089084b4",
+   "fix_body": "27c839bff12b42951536d10f6bb1f4fbbdc170d68a3463a7e32e8a7e089084b4"
+  },
+  {
+   "path": "crates/pa-daemon/tests/autobg_headless_e2e.rs",
+   "name": "a_bounded_bash_await_degrades_and_the_notice_wakes_the_session",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:autobg_headless_e2e",
+   "fix_unit": "pa-daemon:test:autobg_headless_e2e",
+   "parent_body": "3d05b860cf04b1a814a72871126519c22d4bf81bd0e02e48ae28440bb6c7c0aa",
+   "fix_body": "3d05b860cf04b1a814a72871126519c22d4bf81bd0e02e48ae28440bb6c7c0aa"
+  },
+  {
+   "path": "crates/pa-daemon/tests/compaction_completion_stall_e2e.rs",
+   "name": "interrupted_threshold_compaction_settles_consistent",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:compaction_completion_stall_e2e",
+   "fix_unit": "pa-daemon:test:compaction_completion_stall_e2e",
+   "parent_body": "782ee18068cac5de0a023af4e969afc8c789d8b41e4b7fe954f54b6f856fc8dc",
+   "fix_body": "782ee18068cac5de0a023af4e969afc8c789d8b41e4b7fe954f54b6f856fc8dc"
+  },
+  {
+   "path": "crates/pa-daemon/tests/daemon_boot_reap_e2e.rs",
+   "name": "boot_reap_never_touches_a_different_socket_daemon",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:daemon_boot_reap_e2e",
+   "fix_unit": "pa-daemon:test:daemon_boot_reap_e2e",
+   "parent_body": "dfc63d620ac48cc4c8f62f38eaf12af88c4cc300e96baccef92f7fa4a7360a71",
+   "fix_body": "dfc63d620ac48cc4c8f62f38eaf12af88c4cc300e96baccef92f7fa4a7360a71"
+  },
+  {
+   "path": "crates/pa-daemon/tests/provider_failover_e2e.rs",
+   "name": "threshold_yield_keeps_the_backup_until_the_tool_run_finishes",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:provider_failover_e2e",
+   "fix_unit": "pa-daemon:test:provider_failover_e2e",
+   "parent_body": "a22827813f43d14a8ee68e66ae0cdf5de6c6ceb1e26947c97d6a4cf3863b8b37",
+   "fix_body": "a22827813f43d14a8ee68e66ae0cdf5de6c6ceb1e26947c97d6a4cf3863b8b37"
+  },
+  {
+   "path": "crates/pa-daemon/tests/readoption_wake_e2e.rs",
+   "name": "a_detached_bash_completion_wakes_the_idle_session_across_a_supervisor_restart",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:readoption_wake_e2e",
+   "fix_unit": "pa-daemon:test:readoption_wake_e2e",
+   "parent_body": "3465e0051241084290b49a6dbba53357012e79a5efee34658ac5d0e14b9c6cf2",
+   "fix_body": "3465e0051241084290b49a6dbba53357012e79a5efee34658ac5d0e14b9c6cf2"
+  },
+  {
+   "path": "crates/pa-daemon/tests/saved_catalog_stream_e2e.rs",
+   "name": "the_saved_catalog_streams_per_file_during_the_scan",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:saved_catalog_stream_e2e",
+   "fix_unit": "pa-daemon:test:saved_catalog_stream_e2e",
+   "parent_body": "0a1b2dcd8e2a62f7578d0bc60ccc656e28fdf90fe63b424bba24a527e8088b32",
+   "fix_body": "0a1b2dcd8e2a62f7578d0bc60ccc656e28fdf90fe63b424bba24a527e8088b32"
+  },
+  {
+   "path": "crates/pa-daemon/tests/startup_no_auto_resume_e2e.rs",
+   "name": "a_due_scheduled_job_never_boots_its_session_at_daemon_start",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:startup_no_auto_resume_e2e",
+   "fix_unit": "pa-daemon:test:startup_no_auto_resume_e2e",
+   "parent_body": "17dc2f86e30c9013c31bc51d537942266c265ec7ea5d1fc0d39c71f9b26b9d3f",
+   "fix_body": "17dc2f86e30c9013c31bc51d537942266c265ec7ea5d1fc0d39c71f9b26b9d3f"
+  },
+  {
+   "path": "crates/pa-daemon/tests/startup_no_auto_resume_e2e.rs",
+   "name": "a_stale_ts_era_heartbeat_stays_dormant_across_daemon_restarts",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:startup_no_auto_resume_e2e",
+   "fix_unit": "pa-daemon:test:startup_no_auto_resume_e2e",
+   "parent_body": "68fb215e2a25184222e17030dc8d35c86ea018ff10cfa663b4217d854d4d84b3",
+   "fix_body": "68fb215e2a25184222e17030dc8d35c86ea018ff10cfa663b4217d854d4d84b3"
+  },
+  {
+   "path": "crates/pa-daemon/tests/supervisor_e2e/attach.rs",
+   "name": "chunked_snapshot_attach_streams_begin_chunk_end",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:supervisor_e2e",
+   "fix_unit": "pa-daemon:test:supervisor_e2e",
+   "parent_body": "643d87d6fbb3b6da83f7bc0b6bfbd2b6ab7ecadf5abd86683ae277f5e6ccfaf2",
+   "fix_body": "643d87d6fbb3b6da83f7bc0b6bfbd2b6ab7ecadf5abd86683ae277f5e6ccfaf2"
+  },
+  {
+   "path": "crates/pa-daemon/tests/supervisor_e2e/compaction.rs",
+   "name": "compaction_commands_scripted_session",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:supervisor_e2e",
+   "fix_unit": "pa-daemon:test:supervisor_e2e",
+   "parent_body": "3bb08aa69322d2cd483683801b80fd6d822f3d25912b167b4debfe3423d59874",
+   "fix_body": "3bb08aa69322d2cd483683801b80fd6d822f3d25912b167b4debfe3423d59874"
+  },
+  {
+   "path": "crates/pa-daemon/tests/supervisor_e2e/event_order.rs",
+   "name": "slow_client_reads_turn_events_before_the_reply",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:supervisor_e2e",
+   "fix_unit": "pa-daemon:test:supervisor_e2e",
+   "parent_body": "8280a8c434812dd4782461ce8fda253ac8e2076099414438607f7445f9e27424",
+   "fix_body": "8280a8c434812dd4782461ce8fda253ac8e2076099414438607f7445f9e27424"
+  },
+  {
+   "path": "crates/pa-daemon/tests/supervisor_e2e/lifecycle.rs",
+   "name": "supervisor_end_to_end_scripted_session_lifecycle",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:supervisor_e2e",
+   "fix_unit": "pa-daemon:test:supervisor_e2e",
+   "parent_body": "2e112fe6e41c23474bd9a484308e082a7f8eac4cf6e9f5f98c18a162c8e02e65",
+   "fix_body": "2e112fe6e41c23474bd9a484308e082a7f8eac4cf6e9f5f98c18a162c8e02e65"
+  },
+  {
+   "path": "crates/pa-tui/src/daemon_client/tests.rs",
+   "name": "direct_upgrade_routes_attach_and_streams_events",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "a9e70eb439e14cdb3fee69cba0a3e1d6aa82f5429dd93c8d2d4f613a173c5255",
+   "fix_body": "a9e70eb439e14cdb3fee69cba0a3e1d6aa82f5429dd93c8d2d4f613a173c5255"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_daemon_resume_of_an_unknown_run_is_not_a_print_refusal",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "42d194849aa1c4f1ee705312e8362138d0bf06d8922db204e1caac5947e5dd45",
+   "fix_body": "42d194849aa1c4f1ee705312e8362138d0bf06d8922db204e1caac5947e5dd45"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

@@ -1,0 +1,24 @@
+{
+ "pr": 4040,
+ "title": "fix: drop raw OSC 8 links from untrusted text in the TUI",
+ "parent": "8f38f874e76a9d930046e191d3b89a58ee7afa2c",
+ "fix": "b4ffcd76ec56dd2988c97be032122bb8c47c3a87",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4040",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  ".changes/strip-osc8.md",
+  "crates/pa-tui/src/compaction_row.rs",
+  "crates/pa-tui/src/custom_message/render.rs",
+  "crates/pa-tui/src/hyperlinks.rs",
+  "crates/pa-tui/src/markdown.rs",
+  "crates/pa-tui/src/markdown/geometry.rs",
+  "crates/pa-tui/src/tool_card/mod.rs",
+  "crates/pa-tui/src/view/tests.rs"
+ ],
+ "tests": [],
+ "jobs": [
+  "cargo-check:pa-tui"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

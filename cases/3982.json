@@ -1,0 +1,73 @@
+{
+ "pr": 3982,
+ "title": "fix(kernel): clear the rebootstrap memo when its reprovision settles",
+ "parent": "6eca1ec47d7e49c903abc5d3af2b6148f376d6fe",
+ "fix": "f836ab2a5f4136bc39b82f4ebbeece98e617d8b3",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3982",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-kernel-rebootstrap-memo.md",
+  "crates/pa-core/src/kernel/manager/repair.rs",
+  "crates/pa-core/tests/fixtures/rebootstrap_kernel.py",
+  "crates/pa-core/tests/kernel_repair_rebootstrap.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/kernel/manager/requests.rs",
+   "name": "bounded_execute_settles_when_kernel_stops_reading_stdin",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "597b06230e3dfabe9ec84910a074ae01a456e62ca00cb31d2a586137cc78a0e1",
+   "fix_body": "597b06230e3dfabe9ec84910a074ae01a456e62ca00cb31d2a586137cc78a0e1"
+  },
+  {
+   "path": "crates/pa-core/tests/abort_kernel_cell.rs",
+   "name": "abort_during_a_kernel_cell_settles_the_turn_immediately",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:test:abort_kernel_cell",
+   "fix_unit": "pa-core:test:abort_kernel_cell",
+   "parent_body": "4386635393d7cf114dad67421a45489452f15c5fd93f87dcd714f07f39614f6d",
+   "fix_body": "4386635393d7cf114dad67421a45489452f15c5fd93f87dcd714f07f39614f6d"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_lifecycle.rs",
+   "name": "kernel_teardown_with_live_handles_settles_the_callback_once",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:test:kernel_lifecycle",
+   "fix_unit": "pa-core:test:kernel_lifecycle",
+   "parent_body": "ede396f3a98af936f0024ce3e0eee83c034296b461491eae923de0f924af4d6b",
+   "fix_body": "ede396f3a98af936f0024ce3e0eee83c034296b461491eae923de0f924af4d6b"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_repair_rebootstrap.rs",
+   "name": "every_discarded_repair_reprovisions_the_next_kernel",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_repair_rebootstrap",
+   "parent_body": null,
+   "fix_body": "1ebddc176399d4ffec6e0fb4539fb48b59f0d6105f1acdc6dff4c09fe6bb2b1f"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "stale_publisher_cannot_clear_a_newer_startup_memo",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:test:kernel_startup_memo",
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": "b98dbb4febd324281497c28ae1c9bb2ab4af801e949463f43ad7ffef8014318c",
+   "fix_body": "b98dbb4febd324281497c28ae1c9bb2ab4af801e949463f43ad7ffef8014318c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_bash.py",
+   "name": "test_persistent_shell_survives_its_kernel_and_is_reattached",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_bash.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_bash.py",
+   "parent_body": "bafec1dcc4194db99efc05dcbcc7470b7b5607afbbbb6b266bad8a8bf19c61c0",
+   "fix_body": "bafec1dcc4194db99efc05dcbcc7470b7b5607afbbbb6b266bad8a8bf19c61c0"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

@@ -1,0 +1,22 @@
+{
+ "pr": 4229,
+ "title": "fix(ai): OAuth callbacks no longer panic on a % before a multi-byte character",
+ "parent": "832ace90fdfbbdf3748e2d810750e174c0e0d376",
+ "fix": "67d0ea69b8e96ca1fa7a2bb7c34ad91fedcf8064",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4229",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  ".changes/oauth-percent-decode.md",
+  "crates/pa-ai/src/oauth/anthropic_callback.rs",
+  "crates/pa-ai/src/oauth/callback.rs",
+  "crates/pa-ai/src/oauth/mod.rs",
+  "crates/pa-core/src/mcp/oauth_callback.rs"
+ ],
+ "tests": [],
+ "jobs": [
+  "cargo-check:pa-ai",
+  "cargo-check:pa-core"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

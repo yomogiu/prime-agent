@@ -1,0 +1,766 @@
+{
+ "pr": 4322,
+ "title": "fix(refine): refresh cached harness state and parse control chars in replies",
+ "parent": "ad320fef670dfa477f822176fc8a658c88c11843",
+ "fix": "553954e685d83df2bbb4a81075b7bd6e87302bcd",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4322",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/harness-refresh-and-refine-control-chars.md",
+  "crates/pa-core/src/refinement/planner.rs",
+  "prime-agent-runtime/src/rlm/harness.py",
+  "prime-agent-runtime/test/test_harness.py"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/refinement/mod.rs",
+   "name": "concurrent_update_harness_state_writes_all_land",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "0844eb7ee9fff6d0cef5de3e5abfb8f50ed5c8de09213cd01a7d01342f2ef121",
+   "fix_body": "0844eb7ee9fff6d0cef5de3e5abfb8f50ed5c8de09213cd01a7d01342f2ef121"
+  },
+  {
+   "path": "crates/pa-core/src/refinement/mod.rs",
+   "name": "rejected_harness_update_preserves_saved_state",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b1a254bf1b6a462e2d33c57bffc6895951dc9872f04a0079f62259198153696f",
+   "fix_body": "b1a254bf1b6a462e2d33c57bffc6895951dc9872f04a0079f62259198153696f"
+  },
+  {
+   "path": "crates/pa-core/src/refinement/planner.rs",
+   "name": "json_extraction_diagnoses_truncation",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "381e9a05e24f49a01d75b19b324fdf8ae69bb19dbd9d48b85bfbf72ba24c844c",
+   "fix_body": "381e9a05e24f49a01d75b19b324fdf8ae69bb19dbd9d48b85bfbf72ba24c844c"
+  },
+  {
+   "path": "crates/pa-core/src/refinement/planner.rs",
+   "name": "json_extraction_escapes_control_chars_inside_strings",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:lib",
+   "parent_body": null,
+   "fix_body": "0414999c4c8ffa99f29a6c67c82f12327b886c34d7797bf07524f0dc153a6641"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_a_factory_write_without_a_host_is_refused",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "3eaff53e882b7308e01213b1539f8b7d5d7c1043789ac546ff8999a477dae8e5",
+   "fix_body": "3eaff53e882b7308e01213b1539f8b7d5d7c1043789ac546ff8999a477dae8e5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_a_refinement_child_kernel_refuses_every_write_and_writes_nothing",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "596ba9bd7a9ebb34c9530360c450b57aec61533d2057919e8ac019a8adccef11",
+   "fix_body": "596ba9bd7a9ebb34c9530360c450b57aec61533d2057919e8ac019a8adccef11"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_callable_rlm_exposes_harness_state_helpers",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "f3d09320602db4f43883e6b7bfa753d18dcb4089a246203fb4f2c20c691d86a3",
+   "fix_body": "f3d09320602db4f43883e6b7bfa753d18dcb4089a246203fb4f2c20c691d86a3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_concurrent_subprocess_creates_all_land",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "d9e47411ff714f8294e2c95e1ceffa3ff6536dd55180b092e2dcaa3bd74c499e",
+   "fix_body": "d9e47411ff714f8294e2c95e1ceffa3ff6536dd55180b092e2dcaa3bd74c499e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_create_detects_externally_written_entry",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "eb6f9cf0ead57fbf54d829648b259c480fc367debf1bfd7a47d6570947354427",
+   "fix_body": "eb6f9cf0ead57fbf54d829648b259c480fc367debf1bfd7a47d6570947354427"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_create_factory_deep_copies_the_caller_spec",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "e0ee51436fe41b9f3a722a85dab28ec408b55d9a905da039bf81148be782ebff",
+   "fix_body": "e0ee51436fe41b9f3a722a85dab28ec408b55d9a905da039bf81148be782ebff"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_create_factory_with_invalid_dag_raises_and_does_not_store",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "130cfdd74cfedfc7b8971ccf1e19542bc333c2b58d2fcb9942ad41251572ce0f",
+   "fix_body": "130cfdd74cfedfc7b8971ccf1e19542bc333c2b58d2fcb9942ad41251572ce0f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_create_factory_with_machine_stores_arguments_machine",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "f736959357b0ab6c30d9daa32a65fc10c4a5f9e0fcd638a99e4f9ef67763d7bc",
+   "fix_body": "f736959357b0ab6c30d9daa32a65fc10c4a5f9e0fcd638a99e4f9ef67763d7bc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_create_factory_with_valid_dag_stores_arguments_dag",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "bd78ab63ff6c980e3c6f14a39c5a4a04b8988b71386be84bfaaac475d37b5e53",
+   "fix_body": "bd78ab63ff6c980e3c6f14a39c5a4a04b8988b71386be84bfaaac475d37b5e53"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_create_with_prefixed_id_does_not_mint_literal_id",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "c51814c5702fe14edd60c9060151ba99bd6de59bb336083b3294539fd8cfeeff",
+   "fix_body": "c51814c5702fe14edd60c9060151ba99bd6de59bb336083b3294539fd8cfeeff"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_crud_for_all_entry_kinds",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "fb8d9427d6930a6e11600d4ef6a8fc85cd7b3c13b958b160471c0e9a12f66b07",
+   "fix_body": "fb8d9427d6930a6e11600d4ef6a8fc85cd7b3c13b958b160471c0e9a12f66b07"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_dead_lock_is_reclaimed_without_old_owner_cleanup",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "1aca561ac5b0fc42a662b1952896b69e0d8b102f8615f50b85b232fcf269a3b4",
+   "fix_body": "1aca561ac5b0fc42a662b1952896b69e0d8b102f8615f50b85b232fcf269a3b4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_default_state_is_local_and_global_flag_targets_global_store",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "afe8d30a04cf4efd1b2c44b3436d93a5cb9fef9e9bc446064c33e4ca895dc2f3",
+   "fix_body": "afe8d30a04cf4efd1b2c44b3436d93a5cb9fef9e9bc446064c33e4ca895dc2f3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_default_state_uses_global_harness_env_dir",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "2e98457a81712f2909e4e4504c626ab0edfc53b063e9816cae283bbf24221dc9",
+   "fix_body": "2e98457a81712f2909e4e4504c626ab0edfc53b063e9816cae283bbf24221dc9"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_delete_factory_removes_the_entry",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "323c76a34fbbb1834102fee5c5dcd0cf2b40bc48a1bd3fe2af2317ef5f866682",
+   "fix_body": "323c76a34fbbb1834102fee5c5dcd0cf2b40bc48a1bd3fe2af2317ef5f866682"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_dir_of_module_harness_lists_state_methods",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "7835aeee7d4394af06098716094a89ba7f00abb03086d7fafd074f11ef5fc742",
+   "fix_body": "7835aeee7d4394af06098716094a89ba7f00abb03086d7fafd074f11ef5fc742"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_disable_blocks_cached_reads_and_writes_without_deleting_state",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "dd30b014464b4a395da7601c249e8976f565e4fa99db37d885532c2084aac52d",
+   "fix_body": "dd30b014464b4a395da7601c249e8976f565e4fa99db37d885532c2084aac52d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_disabled_harness_keeps_kernel_api_introspection_available",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "af51975fa82692134589173f3e09541bbc0a6bd8c789f7ef91257bb0c97448e2",
+   "fix_body": "af51975fa82692134589173f3e09541bbc0a6bd8c789f7ef91257bb0c97448e2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_disabled_refinements_refuse_factory_runs_before_launch",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "73dfa57e6ed40225480243ce61895b81f2b1184f7a299ca21323b51ca43f8373",
+   "fix_body": "73dfa57e6ed40225480243ce61895b81f2b1184f7a299ca21323b51ca43f8373"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_empty_local_state_dir_env_is_treated_as_unset",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "278885047e51f5dc4c6dfcb055eda92768e91be58d4596c04f782c2859c395cb",
+   "fix_body": "278885047e51f5dc4c6dfcb055eda92768e91be58d4596c04f782c2859c395cb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_env_default_state_keeps_env_global_target_after_explicit_dir_cache_hit",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "6d2a9c1d5c515d9e26d72d0c6887527f177098c19fbaf142d81f1cf9aaa137fb",
+   "fix_body": "6d2a9c1d5c515d9e26d72d0c6887527f177098c19fbaf142d81f1cf9aaa137fb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_explicit_create_and_update_enforce_entry_existence",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "f5886c2210f60f2baec1ef8a74086763bd58459ea2f2ec3ab1e19f3ba969a1f4",
+   "fix_body": "f5886c2210f60f2baec1ef8a74086763bd58459ea2f2ec3ab1e19f3ba969a1f4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_explicit_dir_aliasing_env_local_dir_keeps_env_global_target",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "03ca59385f968aaaef0b0085f00903232187badc06cd9ba090065047e4e5cd61",
+   "fix_body": "03ca59385f968aaaef0b0085f00903232187badc06cd9ba090065047e4e5cd61"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_explicit_state_dir_cache_uses_harness_state_file",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "7db38c318c995455955a425f2f483deb87eb9f445cc6b88d0a2dd3fa4c69fbbc",
+   "fix_body": "7db38c318c995455955a425f2f483deb87eb9f445cc6b88d0a2dd3fa4c69fbbc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_explicit_state_dir_global_flag_uses_matching_state_file",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "017f58a086ecdfb92ec5862337a411524e4a3b066f733909fe82fed9518d4391",
+   "fix_body": "017f58a086ecdfb92ec5862337a411524e4a3b066f733909fe82fed9518d4391"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_generic_create_and_update_validate_factory_arguments",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "d23342d274a8dc1ceeab4710d733de5d2ea98b801151dc0150401e7654e04ec8",
+   "fix_body": "d23342d274a8dc1ceeab4710d733de5d2ea98b801151dc0150401e7654e04ec8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_generic_create_factory_without_arguments_is_rejected",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "04f4617c6098435eb77454af3c4846081d71555092edbc417ef2f19821f3e466",
+   "fix_body": "04f4617c6098435eb77454af3c4846081d71555092edbc417ef2f19821f3e466"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_get_harness_state_refreshes_a_cached_store_after_same_file_write",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": null,
+   "fix_body": "a291690b7f36dd2c3d75b0e846eb1623987264e89e8c2713183f2d7250b0dfd1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_global_kwarg_must_be_boolean",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "cb3b06ca25890c448ff82828ed8ee4e514d88af40707b499c77e6df99f6d4066",
+   "fix_body": "cb3b06ca25890c448ff82828ed8ee4e514d88af40707b499c77e6df99f6d4066"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_global_scope_default_state_uses_global_harness_env_dir",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "68005ba9ad3e7d9a198295684e18ab144d140dc64c112a02248d5ac78b92f63e",
+   "fix_body": "68005ba9ad3e7d9a198295684e18ab144d140dc64c112a02248d5ac78b92f63e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_held_lock_dir_defers_writes_and_pins_the_shared_lock_path",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "29f5d576047c09541ab7e2f9f50351f48a05106442ce1934c01d2f50134176b2",
+   "fix_body": "29f5d576047c09541ab7e2f9f50351f48a05106442ce1934c01d2f50134176b2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_import_rlm_without_env_does_not_raise",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "54e014922d33719b380317af92d50dfd5cd12c902e7d5bc5cc905c2084c38e50",
+   "fix_body": "54e014922d33719b380317af92d50dfd5cd12c902e7d5bc5cc905c2084c38e50"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_in_memory_state_global_flag_uses_default_global_store",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "e4d7f9726ab5434057fd39434faed5117bc4e5f32232c13045a65be4e33fcdde",
+   "fix_body": "e4d7f9726ab5434057fd39434faed5117bc4e5f32232c13045a65be4e33fcdde"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_in_memory_state_global_flag_uses_global_env_store",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "04b2c642707077ea87e134cd003b4d2aa9fbd6eda32528b5190771651f6911c1",
+   "fix_body": "04b2c642707077ea87e134cd003b4d2aa9fbd6eda32528b5190771651f6911c1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_in_memory_state_never_touches_disk",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "3890318c6a5ad5a94ba296c2a1a85f02d43424e5458954cafd857d6ca7ee51df",
+   "fix_body": "3890318c6a5ad5a94ba296c2a1a85f02d43424e5458954cafd857d6ca7ee51df"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_live_stale_lock_is_not_stolen",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "59302a51ffa73f9fcc6e2d7f58597cc6e84bbae74f7d30c1ea187b61fe2d3e1f",
+   "fix_body": "59302a51ffa73f9fcc6e2d7f58597cc6e84bbae74f7d30c1ea187b61fe2d3e1f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_load_ignores_unknown_json_keys",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "ff1a9c295308db1ed7173d07a8de0a2e9c7429f645c26d173b5b8f7ad3143997",
+   "fix_body": "ff1a9c295308db1ed7173d07a8de0a2e9c7429f645c26d173b5b8f7ad3143997"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_load_tolerates_corrupt_or_non_object_state",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "466f840b76b1b6a2df268d979e9550e7cda2fa01271d302b7c7cc78f9f9c9384",
+   "fix_body": "466f840b76b1b6a2df268d979e9550e7cda2fa01271d302b7c7cc78f9f9c9384"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_local_state_requires_local_path",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "3b00cecebf0b398cb79a7a9ea1acf000d5e6e51e7c98694d21dae45786ef2c01",
+   "fix_body": "3b00cecebf0b398cb79a7a9ea1acf000d5e6e51e7c98694d21dae45786ef2c01"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_module_harness_binds_lazily_to_env_set_after_import",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "85514405f067869d12a5bae09ecf77ec5b2172f51f08d50ebb0a16389ba53980",
+   "fix_body": "85514405f067869d12a5bae09ecf77ec5b2172f51f08d50ebb0a16389ba53980"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_module_harness_without_env_raises_on_local_writes_and_reads_work",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "1035da1e80fc302ddde3cdb363c1ee3fd621186f191b36acbe90643ab1f64e63",
+   "fix_body": "1035da1e80fc302ddde3cdb363c1ee3fd621186f191b36acbe90643ab1f64e63"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_module_harness_without_env_still_routes_global_writes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "b0d57d9ae5c129326af59f23ec712e8b58382e33b58d4a53d024a7d19c0e46c8",
+   "fix_body": "b0d57d9ae5c129326af59f23ec712e8b58382e33b58d4a53d024a7d19c0e46c8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_persists_entries_and_refinements",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "512c8941e7ec460450f16e5d60e6e879121511c57cde58e6bd8fee1d4a076066",
+   "fix_body": "512c8941e7ec460450f16e5d60e6e879121511c57cde58e6bd8fee1d4a076066"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_project_settings_cannot_override_the_global_master_switch",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "05180b7b5fba29fe2aef94472fc0a442241a94f8b8fdfdf2a99a33805b9adc23",
+   "fix_body": "05180b7b5fba29fe2aef94472fc0a442241a94f8b8fdfdf2a99a33805b9adc23"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_record_refinement_accepts_single_change_string",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "6db9a7e679c8dc6de75983e2518b14c90783d0ebeeb881f2e0bcbb291edd6a2f",
+   "fix_body": "6db9a7e679c8dc6de75983e2518b14c90783d0ebeeb881f2e0bcbb291edd6a2f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_rejects_invalid_entry_fields_before_persisting",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "715115f81e396a8a36b04689ef81359ab017889e792805502bce96f8c36126f6",
+   "fix_body": "715115f81e396a8a36b04689ef81359ab017889e792805502bce96f8c36126f6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_reloads_external_writes_before_mutating",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "f253e04fd249f25035b68e49e451aad3b9b34af1e4b64ce5949d000a67488c62",
+   "fix_body": "f253e04fd249f25035b68e49e451aad3b9b34af1e4b64ce5949d000a67488c62"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_save_failure_preserves_previous_state_on_disk",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "4618fb8bea06ee8d77fb63d22d67eac79239e74fee5acb817456d64fec1cb3d8",
+   "fix_body": "4618fb8bea06ee8d77fb63d22d67eac79239e74fee5acb817456d64fec1cb3d8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_save_new_file_keeps_restrictive_umask",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "aa0edc27ba728c8273d9ea5f2d2bd1d0cde04048a434d5bdbfcd96df3504475e",
+   "fix_body": "aa0edc27ba728c8273d9ea5f2d2bd1d0cde04048a434d5bdbfcd96df3504475e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_save_preserves_existing_mode_despite_umask",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "5976fd3553f008fb8fe91b3702374bc3295efdf882a653715a66df34b01fa701",
+   "fix_body": "5976fd3553f008fb8fe91b3702374bc3295efdf882a653715a66df34b01fa701"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_save_preserves_restrictive_file_mode",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "43553621a33d2c28f88cb0e20511dcb1c65aac0387c762db5201d32df72ceda2",
+   "fix_body": "43553621a33d2c28f88cb0e20511dcb1c65aac0387c762db5201d32df72ceda2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_save_refuses_lost_lock",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "fcc229b1a790606d0e786acaa1834554d91d8a95e4b80156f6c8576709d71b45",
+   "fix_body": "fcc229b1a790606d0e786acaa1834554d91d8a95e4b80156f6c8576709d71b45"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_save_syncs_parent_after_replace",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "cbb2e8b36822167d72e8898962f9a84bdd0a9c71e4160efc6e6f72633b4844c9",
+   "fix_body": "cbb2e8b36822167d72e8898962f9a84bdd0a9c71e4160efc6e6f72633b4844c9"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_save_temp_file_is_never_looser_than_the_destination",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "61a3d72d637fb0ebb9a7d7f53c9470c5bd405a9c42b3d456f9815f03c50fba26",
+   "fix_body": "61a3d72d637fb0ebb9a7d7f53c9470c5bd405a9c42b3d456f9815f03c50fba26"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_save_writes_through_a_symlinked_state_file",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "1a3d8928317863a13dc2ef4b5f744ebcb71d82f362bc734f3f39867aadb93ac3",
+   "fix_body": "1a3d8928317863a13dc2ef4b5f744ebcb71d82f362bc734f3f39867aadb93ac3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_scope_prefixed_ids_route_to_the_displayed_scope",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "1bab37d975938f40309d0db11ecbc7a3aa1e23ac0f474a51f64c8846c698847d",
+   "fix_body": "1bab37d975938f40309d0db11ecbc7a3aa1e23ac0f474a51f64c8846c698847d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_discounts_common_terms_and_keeps_frequency_ties",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "a55b918c577d38773aedc9d8353110b1159550d21546b885af708e2b816d3400",
+   "fix_body": "a55b918c577d38773aedc9d8353110b1159550d21546b885af708e2b816d3400"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_drops_single_character_non_cjk_terms",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "7e6c9c60130c3ebb1edd564662520b5be5d073e14249b6adfc62c5bd008ca39a",
+   "fix_body": "7e6c9c60130c3ebb1edd564662520b5be5d073e14249b6adfc62c5bd008ca39a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_drops_zero_score_entries_and_validates_args",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "a117aa268163e13a0d7d7480d9e7a713a3c7c286f796ab55ae73d9b45bf55e32",
+   "fix_body": "a117aa268163e13a0d7d7480d9e7a713a3c7c286f796ab55ae73d9b45bf55e32"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_filters_by_kind_and_limit",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "f8dc969cec91848eb83dc97e3a9fc26d61c381a602e3cca136ec2c47edc11e5c",
+   "fix_body": "f8dc969cec91848eb83dc97e3a9fc26d61c381a602e3cca136ec2c47edc11e5c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_keeps_accented_latin_words_whole",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "a6ced9f3698bcc3e112c62b7f5de564299a68862a664fda894f804a532b7dc70",
+   "fix_body": "a6ced9f3698bcc3e112c62b7f5de564299a68862a664fda894f804a532b7dc70"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_matches_combining_mark_scripts",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "ddbc2d4dfb2fd4142fd88a9be63d20206262f6d96d32d24c949d7b350733f669",
+   "fix_body": "ddbc2d4dfb2fd4142fd88a9be63d20206262f6d96d32d24c949d7b350733f669"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_matches_non_ascii_queries",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "0e9d852662c7f5d74c01e1836a8deb7faccef2f62d37b96ff64f3b0c7decb9d8",
+   "fix_body": "0e9d852662c7f5d74c01e1836a8deb7faccef2f62d37b96ff64f3b0c7decb9d8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_matches_supplementary_cjk",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "1f927aa84d6d0b07c5d354068b638871274b480205a225d85a0f7a45fdf308b0",
+   "fix_body": "1f927aa84d6d0b07c5d354068b638871274b480205a225d85a0f7a45fdf308b0"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_ranks_relevant_entries_first",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "568e096d60127545db944aef154d0ba37b92a2c971e1d0084c2528e7c35cf5a3",
+   "fix_body": "568e096d60127545db944aef154d0ba37b92a2c971e1d0084c2528e7c35cf5a3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_segments_whitespace_free_cjk",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "daa68e85967c417db4cdbfc55f4ce450f9fe4d26d031a4fb1b19b38645e131ce",
+   "fix_body": "daa68e85967c417db4cdbfc55f4ce450f9fe4d26d031a4fb1b19b38645e131ce"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_search_treats_punctuation_as_separators",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "53f765cb1d57d9b9a36e87e149e00f23e2cea86f18ad6e2a803709503b758f56",
+   "fix_body": "53f765cb1d57d9b9a36e87e149e00f23e2cea86f18ad6e2a803709503b758f56"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_skill_arguments_are_first_class",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "5807fe28a71785db595baaa6ab0b4edc0ebd25d8ea08b6165910758e4a6797e9",
+   "fix_body": "5807fe28a71785db595baaa6ab0b4edc0ebd25d8ea08b6165910758e4a6797e9"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_skill_references_must_be_python",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "39d158036f2c21422f2791fc5e1738f703a3071b448398625a3bc8b42d5090c0",
+   "fix_body": "39d158036f2c21422f2791fc5e1738f703a3071b448398625a3bc8b42d5090c0"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_state_cache_keeps_scope_distinct_when_local_and_global_share_a_file",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "6b816d5c13a1fd31d05e49c18e3ebd56b693e4a7e725df53ef1ec5819c707c5d",
+   "fix_body": "6b816d5c13a1fd31d05e49c18e3ebd56b693e4a7e725df53ef1ec5819c707c5d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_unknown_kind_rejected",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "b6a6d2ab34c5777df5adae833502ad2cbc9735c875b26dc7652681c0b6ca0907",
+   "fix_body": "b6a6d2ab34c5777df5adae833502ad2cbc9735c875b26dc7652681c0b6ca0907"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_unparseable_stale_owner_is_reclaimed",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "1a78f1a82db9c8ca6465351c499807f508b716163a5fcca049d933a516aedcf7",
+   "fix_body": "1a78f1a82db9c8ca6465351c499807f508b716163a5fcca049d933a516aedcf7"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_update_factory_with_machine_replaces_the_spec",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "9fe54e9b4e1e1be38f92eb197dfd819c074d3d1a38e8f33a7c3d2e04b9eb3c03",
+   "fix_body": "9fe54e9b4e1e1be38f92eb197dfd819c074d3d1a38e8f33a7c3d2e04b9eb3c03"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_update_factory_without_dag_preserves_stored_dag",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "2e272367ff8e530f9c87adf9e8e35071960de238d13b6f477b6c93dbeeec4ea2",
+   "fix_body": "2e272367ff8e530f9c87adf9e8e35071960de238d13b6f477b6c93dbeeec4ea2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_update_preserves_omitted_path",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "b8ce20b41c503ddd7d51fdfbc7a81a3fd689f8a4cf925d7888b7bced210e6f1f",
+   "fix_body": "b8ce20b41c503ddd7d51fdfbc7a81a3fd689f8a4cf925d7888b7bced210e6f1f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_update_skill_preserves_omitted_arguments",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "709eedecab1336421aaae9e50ccb8213f24e79e5f4cd265a140a3fe171a8fa35",
+   "fix_body": "709eedecab1336421aaae9e50ccb8213f24e79e5f4cd265a140a3fe171a8fa35"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_update_skill_without_reference_preserves_contract",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "cffa3d8e93990633d717dd598dd3621a151bb22358df6e654373f4657ee5efa6",
+   "fix_body": "cffa3d8e93990633d717dd598dd3621a151bb22358df6e654373f4657ee5efa6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_owner_watchdog_windows_waits_on_process_handle",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "e6bd4556541e60abb426d7baa93b63772517ddbddbe46e1805e24ec0e3c65b0a",
+   "fix_body": "e6bd4556541e60abb426d7baa93b63772517ddbddbe46e1805e24ec0e3c65b0a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_payload_write_failure_returns_error_dict_and_cleans_temp",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "51a661b77fa5a92228c50d2b0833b81622f894cf04e63995771dd0b7abd2bd3e",
+   "fix_body": "51a661b77fa5a92228c50d2b0833b81622f894cf04e63995771dd0b7abd2bd3e"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

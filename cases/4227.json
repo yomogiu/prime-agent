@@ -1,0 +1,71 @@
+{
+ "pr": 4227,
+ "title": "fix(tui): give each /share export its own temp folder",
+ "parent": "f0b1e1b9e0cb673ba73318312af8b46863937126",
+ "fix": "49ac362d3c0e59a3b5a93a8975b43e053f5fdd8c",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4227",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/share-temp-file.md",
+  "crates/pa-tui/src/session_ui/share.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-tui/src/factory_view/tests.rs",
+   "name": "each_instance_of_a_state_nests_with_its_own_label",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e66909fe730506e6ab7aeb61eff4e45cc8ec86c2d61d4e13d3047cd2defc15a7",
+   "fix_body": "e66909fe730506e6ab7aeb61eff4e45cc8ec86c2d61d4e13d3047cd2defc15a7"
+  },
+  {
+   "path": "crates/pa-tui/src/incident_notice_tests.rs",
+   "name": "anchors_each_subjects_timeout_burst_at_its_own_clusters_latest_timeout",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f18c6717bba8e08d62dcd7c10a853d65f5b8eaf6969a94f174605ebf11403551",
+   "fix_body": "f18c6717bba8e08d62dcd7c10a853d65f5b8eaf6969a94f174605ebf11403551"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/highlight/bash.rs",
+   "name": "each_heredoc_keeps_its_own_body_in_declaration_order",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "353e2d0e9bd359342cdcecc06e6c082c5c9d2eb0db000fe922c122ecf516c41b",
+   "fix_body": "353e2d0e9bd359342cdcecc06e6c082c5c9d2eb0db000fe922c122ecf516c41b"
+  },
+  {
+   "path": "crates/pa-tui/src/view/layout_tests.rs",
+   "name": "a_card_growth_folds_at_its_own_slot",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f559eee3e4a7c933899844dca6bc06ee52ce00d79912da738dd3145bcb41e17e",
+   "fix_body": "f559eee3e4a7c933899844dca6bc06ee52ce00d79912da738dd3145bcb41e17e"
+  },
+  {
+   "path": "crates/pa-tui/src/view/layout_tests.rs",
+   "name": "an_assistant_growth_folds_at_its_own_slot",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3724e6c9708c8104fcdd700e97ec0e61a88dce1db84c2979e2e1abd863835df3",
+   "fix_body": "3724e6c9708c8104fcdd700e97ec0e61a88dce1db84c2979e2e1abd863835df3"
+  },
+  {
+   "path": "crates/pa-tui/src/view/layout_tests.rs",
+   "name": "an_orphan_result_keeps_its_own_row",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "880de3bf2bb42a567722f8b124278a9efa518fc7c38c726933b2205271d35ce4",
+   "fix_body": "880de3bf2bb42a567722f8b124278a9efa518fc7c38c726933b2205271d35ce4"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

@@ -1,0 +1,68 @@
+name: Replay the complete 139-fix cohort
+on:
+  push:
+    branches: [codex/full-139-fix-replay]
+    paths: ['.github/workflows/cohort.yml']
+permissions:
+  contents: read
+jobs:
+  enumerate:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.cases.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: cases
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import pathlib,json
+          rows=[json.loads(p.read_text()) for p in sorted(pathlib.Path('cases').glob('*.json'))]
+          assert len(rows)==len(set(r['pr'] for r in rows))==139
+          print('matrix='+json.dumps({'include':[{'pr':r['pr'],'fix':r['fix'],'os':r['platform']} for r in rows]},separators=(',',':')))
+          PY
+  replay:
+    name: Fix ${{ matrix.pr }}
+    needs: enumerate
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 20
+      fail-fast: false
+      matrix: ${{ fromJson(needs.enumerate.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: experiment
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.fix }}
+          fetch-depth: 2
+          path: source
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain and uv
+        shell: bash
+        run: |
+          rustup toolchain install 1.98.1 --profile minimal
+          echo RUSTUP_TOOLCHAIN=1.98.1 >> "$GITHUB_ENV"
+          python -m venv "$RUNNER_TEMP/replay-uv"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            "$RUNNER_TEMP/replay-uv/Scripts/python.exe" -m pip install --quiet uv==0.8.22
+            echo "$RUNNER_TEMP/replay-uv/Scripts" >> "$GITHUB_PATH"
+          else
+            "$RUNNER_TEMP/replay-uv/bin/python" -m pip install --quiet uv==0.8.22
+            echo "$RUNNER_TEMP/replay-uv/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Replay both sides with their historical source
+        run: python experiment/replay.py ${{ matrix.pr }}
+      - name: Retain outcomes and command logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fix-${{ matrix.pr }}
+          path: evidence
+          retention-days: 14
+          if-no-files-found: warn

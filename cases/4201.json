@@ -1,0 +1,364 @@
+{
+ "pr": 4201,
+ "title": "fix(tui): the heartbeat row under a python_repl card drops its extra leading blank",
+ "parent": "8a148f47752619f19dfd01c8fab8bc2ac6967dd4",
+ "fix": "5928c809c4d6a13fd8e6664e573ef05f3fe18573",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4201",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/inbox-heartbeat-card-spacing.md",
+  "crates/pa-tui/src/custom_message/injected_prompt.rs",
+  "crates/pa-tui/src/custom_message/mod.rs",
+  "crates/pa-tui/src/tool_card/ipython.rs",
+  "crates/pa-tui/src/tool_card/ipython/tests.rs",
+  "crates/pa-tui/src/view/geometry.rs",
+  "crates/pa-tui/src/view/rows.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-tui/src/code_preview/cell.rs",
+   "name": "ignores_leading_blank_lines",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "694f601c943854d34c4b4d1a891e4b9ba9729e7be6817815cfa3443295fbd9f1",
+   "fix_body": "694f601c943854d34c4b4d1a891e4b9ba9729e7be6817815cfa3443295fbd9f1"
+  },
+  {
+   "path": "crates/pa-tui/src/custom_message/injected_prompt.rs",
+   "name": "goal_header_label_and_meta",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "8057111670325e2f3e7bb38e1abdcde13862ef5dffead33242b47bf9642c5da3",
+   "fix_body": "d56d102d6c067d7372cc79248c7484b11b9b8919b22ad9b306d2608bf63122d2"
+  },
+  {
+   "path": "crates/pa-tui/src/custom_message/injected_prompt.rs",
+   "name": "heartbeat_header_and_schedule_forms",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3acb6d989de0cb86f1324c7d963117750f88cb5f0bb6790b5043e22da42100c9",
+   "fix_body": "e08567930d82cb3aa45a09a635b36973e5097a674d97fd7ad2c09da3f612a39f"
+  },
+  {
+   "path": "crates/pa-tui/src/custom_message/injected_prompt.rs",
+   "name": "kernel_state_labels",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6dc42eb6a60ca37d8544b91e189aab95e4520542d0b7220e2a8a8264f5cc83df",
+   "fix_body": "ebc5cc44b87d7b57221bb7f61c4f6a454dd1dbe0e19195a2918df071f688180a"
+  },
+  {
+   "path": "crates/pa-tui/src/custom_message/injected_prompt.rs",
+   "name": "python_skills_unavailable_header_shapes",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ddc0090fa6068456ef3deac0070a2e9c05c7969f8aa08b810c93e17f3a975f9d",
+   "fix_body": "6a5f666aa1c923f6c0cd0afc6edb638304b990cf9c89567afdc47e212f354b5d"
+  },
+  {
+   "path": "crates/pa-tui/src/custom_message/mod.rs",
+   "name": "expandable_bodies_hang_on_one_gutter",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3816ceaa5e70083828849f7d5a8fd2ede5c28895741d79ba306705a4d2ed25cb",
+   "fix_body": "a164aeeb4881b85f2cbb61c65fdcb10ed060849816ccfc2bb0c6a68709f43310"
+  },
+  {
+   "path": "crates/pa-tui/src/custom_message/mod.rs",
+   "name": "python_skills_unavailable_row_decodes",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3b4516c2ef6265d8c5873c68e4a42686506c3deebc6dc53775ed0006ee4fe4fd",
+   "fix_body": "3b4516c2ef6265d8c5873c68e4a42686506c3deebc6dc53775ed0006ee4fe4fd"
+  },
+  {
+   "path": "crates/pa-tui/src/queued/tests.rs",
+   "name": "the_starting_row_drops_with_the_projection",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "69bf37343a0089e7e550425f6f49a9f96dc941e0518f8873c1735c18a98435d2",
+   "fix_body": "69bf37343a0089e7e550425f6f49a9f96dc941e0518f8873c1735c18a98435d2"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "aborted_cell_never_renders_done_from_a_stale_exit_code",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "1bfdd9e00178bc7dc8af242dc512e60637dfa1e407a2e727be6bf0815649382d",
+   "fix_body": "1bfdd9e00178bc7dc8af242dc512e60637dfa1e407a2e727be6bf0815649382d"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "an_aborted_cell_freezes_its_duration_from_card_timestamps",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6ba8916afe0f70cc2dc01aea64a2321f4d60856617d9924a0a96fb3dfbd0a3bc",
+   "fix_body": "6ba8916afe0f70cc2dc01aea64a2321f4d60856617d9924a0a96fb3dfbd0a3bc"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "background_shell_duration_label_and_exit",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "622497eecdf97714427be7ad0560284b443119fd81f882298df80eab33f8286c",
+   "fix_body": "622497eecdf97714427be7ad0560284b443119fd81f882298df80eab33f8286c"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "bash_cell_renders_bash_mode_line",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "9674b1a56ade4775b818d9baa8a0d01ff716de690e34cec8e04e57be2dc15ea7",
+   "fix_body": "9674b1a56ade4775b818d9baa8a0d01ff716de690e34cec8e04e57be2dc15ea7"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "bash_dominated_cell_renders_as_bash",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "28a7b91dbb8db76125b6fa268c36ebd4c9e0cbc9476018bd355d8a9c7e7d31cf",
+   "fix_body": "28a7b91dbb8db76125b6fa268c36ebd4c9e0cbc9476018bd355d8a9c7e7d31cf"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "bash_minority_cell_stays_python",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f256589031a512a9464076747f04a2fbb07ce5f41a3994a4b5a4fb9852a350e4",
+   "fix_body": "f256589031a512a9464076747f04a2fbb07ce5f41a3994a4b5a4fb9852a350e4"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "collapsed_stays_single_line",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "223dd50c2fd8e053ebb5412c93d8d236348fc6aee47a25187e0252ca6ccfe8f7",
+   "fix_body": "223dd50c2fd8e053ebb5412c93d8d236348fc6aee47a25187e0252ca6ccfe8f7"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "done_cell_summary_line",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "2e8046caeb5ab45ad7a865247985c9055bf3efeb2b9dd74284e618ea08c9615b",
+   "fix_body": "2e8046caeb5ab45ad7a865247985c9055bf3efeb2b9dd74284e618ea08c9615b"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "edit_diffs_collapse_to_a_file_summary_line_in_overview",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "14daf1b8f392b51786944419a20281c081da743ac160f97d324b6924a4f410f6",
+   "fix_body": "14daf1b8f392b51786944419a20281c081da743ac160f97d324b6924a4f410f6"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "edit_diffs_expand_to_numbered_rows_in_details",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5d8e54c9337f1ac5372a93134cb87de2ff9e6cd717629f0e9c5e83a728d71f63",
+   "fix_body": "5d8e54c9337f1ac5372a93134cb87de2ff9e6cd717629f0e9c5e83a728d71f63"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "error_cell_summary_line",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "1c690234130fe0b3b39cae57f210d6ef63d3d5b7efa347fab64b55b4d2348ef4",
+   "fix_body": "1c690234130fe0b3b39cae57f210d6ef63d3d5b7efa347fab64b55b4d2348ef4"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "expanded_error_cell_shows_traceback",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "0fea0d8689931277a82b5a0a5a5d46ddb550533c3b40e4eb765bc769f70e8bd0",
+   "fix_body": "0fea0d8689931277a82b5a0a5a5d46ddb550533c3b40e4eb765bc769f70e8bd0"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "expanded_renders_code_and_output",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ddc3ddc48b652436b2000b4f1b07eb23e05bff6e6eee7834a0c5cbfc1a724efb",
+   "fix_body": "ddc3ddc48b652436b2000b4f1b07eb23e05bff6e6eee7834a0c5cbfc1a724efb"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "hidden_image_counts_stay_hidden_with_no_rows",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "7c56541e13456ea2f92e00a710d96c22be63fb954da493d38dc39da9934a61db",
+   "fix_body": "7c56541e13456ea2f92e00a710d96c22be63fb954da493d38dc39da9934a61db"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "inbox_read_messages_render_with_their_transcript_rows",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "9836679796f8c7295289811df4f03eb47ea583ae47c5d392b24eda2fc79028cd",
+   "fix_body": "ef06d16cac24a440c3c343f744ddf418679ef0a7629eb2bd8ac1da5f7ae55205"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "no_output_placeholder",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f550861146c722b47f22613a81da80580536587aec8964f8cea388441bc6935f",
+   "fix_body": "f550861146c722b47f22613a81da80580536587aec8964f8cea388441bc6935f"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "partial_cell_shows_waiting_for_output",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "402116d42dd4bf70696d0030f66b0c809310232121fa439524553f73306058d2",
+   "fix_body": "402116d42dd4bf70696d0030f66b0c809310232121fa439524553f73306058d2"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "running_cell_long_preview_keeps_live_duration_visible",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "fa01c4e21d68eba4935a1ed90bf8b6ff16e5b5af91b8d3013939fd18ba3e49e7",
+   "fix_body": "fa01c4e21d68eba4935a1ed90bf8b6ff16e5b5af91b8d3013939fd18ba3e49e7"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "running_cell_summary_ticks_live_elapsed",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "607d02325de7efd8c274bf899eaa5e0bdcb2a798dfeb88f1c5f746e0aa425330",
+   "fix_body": "607d02325de7efd8c274bf899eaa5e0bdcb2a798dfeb88f1c5f746e0aa425330"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "sent_agent_message_receipts_share_the_viewer_relative_arrow",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f3c3f70dc18e1e35ba6d8e543ebd3937ecdd4386606eaf030d986decf4f5954e",
+   "fix_body": "f3c3f70dc18e1e35ba6d8e543ebd3937ecdd4386606eaf030d986decf4f5954e"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "sent_agent_messages_render_below_the_code",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "be25aaec4dbd60d94d6e0dc530bc49edb262872ea0ac7267cfe7e1d160312695",
+   "fix_body": "be25aaec4dbd60d94d6e0dc530bc49edb262872ea0ac7267cfe7e1d160312695"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "shown_image_counts_render_below_the_cell",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5b878b55d272ffc0dc9a71f7c7233d110b0c0131ccd75c7a3a105fab403d08bb",
+   "fix_body": "5b878b55d272ffc0dc9a71f7c7233d110b0c0131ccd75c7a3a105fab403d08bb"
+  },
+  {
+   "path": "crates/pa-tui/src/tool_card/ipython/tests.rs",
+   "name": "transcript_reads_render_one_summary_row_below_the_summary",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f4fbc9fe4b4093bdc7094146cac35b1b37f7fae35ceb8b8d30f58aaf75ac89fb",
+   "fix_body": "f4fbc9fe4b4093bdc7094146cac35b1b37f7fae35ceb8b8d30f58aaf75ac89fb"
+  },
+  {
+   "path": "crates/pa-tui/src/view/click.rs",
+   "name": "a_click_on_a_card_row_targets_that_card",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5f4e3489edee104d7c2baf9298604e52cbeb908cbf45110066a245e2ddae8a7c",
+   "fix_body": "5f4e3489edee104d7c2baf9298604e52cbeb908cbf45110066a245e2ddae8a7c"
+  },
+  {
+   "path": "crates/pa-tui/src/view/geometry.rs",
+   "name": "entry_rows_count_what_paint_draws",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "85c5f3a7f53d68484f1032c9d7d384fb8c07937b01a41052e79a41f80661cd07",
+   "fix_body": "85c5f3a7f53d68484f1032c9d7d384fb8c07937b01a41052e79a41f80661cd07"
+  },
+  {
+   "path": "crates/pa-tui/src/view/handoff_tests.rs",
+   "name": "a_clicked_card_re_renders_at_the_level_after_the_round_trip",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "cf63efafa4c1e5c3dc0c35871736e5c34b2b9be4191a5f230c1e2a564c4ff966",
+   "fix_body": "cf63efafa4c1e5c3dc0c35871736e5c34b2b9be4191a5f230c1e2a564c4ff966"
+  },
+  {
+   "path": "crates/pa-tui/src/view/layout_tests.rs",
+   "name": "a_replayed_result_into_a_pending_card_folds_its_row_delta",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e0c1017e58a9bd8e96a3ad1364a6f9cb25c53678d227a2ad1d65057ab1f2de95",
+   "fix_body": "e0c1017e58a9bd8e96a3ad1364a6f9cb25c53678d227a2ad1d65057ab1f2de95"
+  },
+  {
+   "path": "crates/pa-tui/src/view/layout_tests.rs",
+   "name": "paused_offscreen_growth_matches_the_full_rebuild",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "1d545bcbb6f39103235e087173daa4b95315db07aba4e4a7c33aec6eea77655a",
+   "fix_body": "1d545bcbb6f39103235e087173daa4b95315db07aba4e4a7c33aec6eea77655a"
+  },
+  {
+   "path": "crates/pa-tui/tests/agents_view_heartbeat_badge_headless.rs",
+   "name": "the_row_renders_its_heartbeat_count_after_a_heartbeats_changed",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:test:agents_view_heartbeat_badge_headless",
+   "fix_unit": "pa-tui:test:agents_view_heartbeat_badge_headless",
+   "parent_body": "f0234d52145cb1e42f352b42d5e634ce1c59015eb69934fafdada64899ba2691",
+   "fix_body": "f0234d52145cb1e42f352b42d5e634ce1c59015eb69934fafdada64899ba2691"
+  },
+  {
+   "path": "crates/pa-tui/tests/tool_card_live_timer_headless.rs",
+   "name": "a_python_repl_straggler_freezes_its_duration_slot",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:test:tool_card_live_timer_headless",
+   "fix_unit": "pa-tui:test:tool_card_live_timer_headless",
+   "parent_body": "31e83c6ba91de183501825a43335523d095088a8aa06ad59b6098298b8e35eb0",
+   "fix_body": "31e83c6ba91de183501825a43335523d095088a8aa06ad59b6098298b8e35eb0"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

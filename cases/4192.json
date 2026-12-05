@@ -1,0 +1,189 @@
+{
+ "pr": 4192,
+ "title": "fix(factory): a --no-session print child can emit its outputs",
+ "parent": "388dcb5abf947bdcb5f286b0dc2cc3a0129090a0",
+ "fix": "9d35949739812c409c430b44dd9098d1833acf67",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4192",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-t0133-no-session-emit.md",
+  "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+  "crates/pa-core/src/session_engine/engine.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_factory_resume_refuses_a_run_this_process_did_not_start",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "2b932b8138f8c34bfba84b24777ebda916d90e16a525f9ede03033cb9b59f507",
+   "fix_body": "2b932b8138f8c34bfba84b24777ebda916d90e16a525f9ede03033cb9b59f507"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_autonomous_continuation_waits_for_the_child_reply",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "97f1e2ab7b44a00c94cbae1800f3161451d8abd6c391f963222af14f3504066a",
+   "fix_body": "97f1e2ab7b44a00c94cbae1800f3161451d8abd6c391f963222af14f3504066a"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_budget_steer_from_a_drained_reply_runs_after_it",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "7840db98e75ff224691519670dae3b4b3195646ea09b95f58d9bbf4c265a0be3",
+   "fix_body": "7840db98e75ff224691519670dae3b4b3195646ea09b95f58d9bbf4c265a0be3"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_child_wakes_on_a_background_bash_completion",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "9affd765a8e3f08e59cf6fa20e818e515090a3bbd960bf57a48a6116474503b5",
+   "fix_body": "9affd765a8e3f08e59cf6fa20e818e515090a3bbd960bf57a48a6116474503b5"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_collect_reports_a_settled_factory_child_idle",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "6c9a5ed681c10530587299d95979b1223706038435444312af9571130e3ce14a",
+   "fix_body": "6c9a5ed681c10530587299d95979b1223706038435444312af9571130e3ce14a"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_delete_cancels_an_executing_child_and_removes_it",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "15dfdd60b9213693d8fb4db0ab7df011add7c5b4f995deb3c923f5a8b1b5007b",
+   "fix_body": "15dfdd60b9213693d8fb4db0ab7df011add7c5b4f995deb3c923f5a8b1b5007b"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_factory_child_emits_through_its_contract",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "30e034e1d5fe5aeac9e813102739ae66717096f7e721b786c39b917ecc011468",
+   "fix_body": "30e034e1d5fe5aeac9e813102739ae66717096f7e721b786c39b917ecc011468"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_goal_continuation_waits_for_the_child_reply",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "c6dcea1a8beb6f903415b79b793f8e6d77bdbe7bc5f89b0f395494292c91ec68",
+   "fix_body": "c6dcea1a8beb6f903415b79b793f8e6d77bdbe7bc5f89b0f395494292c91ec68"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_rename_rejects_sibling_collisions_and_preserves_routing",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "a4d44b1b0cd2ed9c6378e9fdb5852da9cf8c648d2d76c18d622be48ed7d81bde",
+   "fix_body": "a4d44b1b0cd2ed9c6378e9fdb5852da9cf8c648d2d76c18d622be48ed7d81bde"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_subagents_enforce_the_depth_limit",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "3f804890928a356638af1974f4dec7dd7b47f3584064742f3c846e51d32b491a",
+   "fix_body": "3f804890928a356638af1974f4dec7dd7b47f3584064742f3c846e51d32b491a"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_subagents_report_a_failed_child_then_a_clean_retry",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "86372659a309defdacd25302e7f0f16af71617b92eff2b51ef57ed73613f3f36",
+   "fix_body": "86372659a309defdacd25302e7f0f16af71617b92eff2b51ef57ed73613f3f36"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_subagents_wait_for_a_retasked_child",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "1c54bd1729b09e222cb0d028e85d909d630932cb63161f416d1d9236297a0c28",
+   "fix_body": "1c54bd1729b09e222cb0d028e85d909d630932cb63161f416d1d9236297a0c28"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_subagents_wait_for_replies_and_combine_them",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "1a6408569556efc746e523b13bab81a52826b483ef8c6c719c79c92ab033a334",
+   "fix_body": "1a6408569556efc746e523b13bab81a52826b483ef8c6c719c79c92ab033a334"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_no_session_factory_child_emits_into_its_session_dir",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": null,
+   "fix_body": "469ca127c9a448c661130edeaed20bdaa6a7637f2c518446c19db836ed79ffa2"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_root_wakes_on_a_background_bash_completion",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "19cc9a73a20a1fb7822561a66eb6d3dbef3c2060c41ee98fb3eda3b02e412154",
+   "fix_body": "19cc9a73a20a1fb7822561a66eb6d3dbef3c2060c41ee98fb3eda3b02e412154"
+  },
+  {
+   "path": "crates/pa-cli/tests/print_runtime_e2e.rs",
+   "name": "print_mode_no_session_writes_nothing",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:print_runtime_e2e",
+   "fix_unit": "pa-cli:test:print_runtime_e2e",
+   "parent_body": "9c8316be9a17e64fdcab105f88b811b199d4e938375c4ca557c151dab3fb3e67",
+   "fix_body": "9c8316be9a17e64fdcab105f88b811b199d4e938375c4ca557c151dab3fb3e67"
+  },
+  {
+   "path": "crates/pa-core/tests/factory_emit_kernel.rs",
+   "name": "a_child_fixes_a_rejected_emit_in_the_same_turn",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:test:factory_emit_kernel",
+   "fix_unit": "pa-core:test:factory_emit_kernel",
+   "parent_body": "1a6eca1bbfec48794410bdc665580c141567e404660596068f5d53e1a9399552",
+   "fix_body": "1a6eca1bbfec48794410bdc665580c141567e404660596068f5d53e1a9399552"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_outputs_come_from_emit_and_reach_the_next_state",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b74fa471ae3c683c0ab6fa7faa340b9efdfcac942d85e84c53f91fa00c763f5e",
+   "fix_body": "b74fa471ae3c683c0ab6fa7faa340b9efdfcac942d85e84c53f91fa00c763f5e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_outside_a_factory_child_the_error_says_so",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "84d41bc0322799caba15be4c0d578057dd4a94a141d63b5a6232174b7174154f",
+   "fix_body": "84d41bc0322799caba15be4c0d578057dd4a94a141d63b5a6232174b7174154f"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

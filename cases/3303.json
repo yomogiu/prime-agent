@@ -1,0 +1,378 @@
+{
+ "pr": 3303,
+ "title": "fix(kernel): close the provisioner's four residual mid-boot lifecycle gaps",
+ "parent": "33315ed7c83cbcc7a5f092a171b6d21631821983",
+ "fix": "aa96ff158f6ad42573d5bdc4a0c4859036e0d102",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3303",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-core/src/kernel/provisioner.rs",
+  "crates/pa-core/tests/kernel_startup_memo.rs",
+  "crates/pa-core/tests/kernel_stop_revive.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/src/traces_login.rs",
+   "name": "the_manual_key_wins_the_race_and_checks_access",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "a78bddeb7b6a2db9d5e2569a72a4dbcd6e91e8138a823ffc07ced6ab86008c89",
+   "fix_body": "a78bddeb7b6a2db9d5e2569a72a4dbcd6e91e8138a823ffc07ced6ab86008c89"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "a_doomed_boot_teardown_never_flushes_a_snapshot",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:lib",
+   "parent_body": null,
+   "fix_body": "379133cfb9e15cfb6f58b0110d09233ef2d32443fa6b93be175d86e36d487888"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "a_killed_boot_never_takes_the_dispose_teardown",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:lib",
+   "parent_body": null,
+   "fix_body": "d472441f9b114e8adbf0db9b868f2e0824d3f37ff72c84e0f8401d15dba07c6f"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "a_spent_stop_arm_releases_only_its_own_boot",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:lib",
+   "parent_body": null,
+   "fix_body": "a76ed72d6e769815e8a336164ef1397dab1dc98cc033543275144b50509b7a0b"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "boot_concurrency_defaults_and_override",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "34c2e42c826d1085ed2c90fead8c0c8729f75d9185c1a82f5cde8932a756fb9b",
+   "fix_body": "34c2e42c826d1085ed2c90fead8c0c8729f75d9185c1a82f5cde8932a756fb9b"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "clone_shares_kernel_state",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "50d9621d5343fdf6c820d1fbb2d48c8e8ba471370bb5c71b204b9af2a930365a",
+   "fix_body": "50d9621d5343fdf6c820d1fbb2d48c8e8ba471370bb5c71b204b9af2a930365a"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "dispose_then_ensure_fails",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "ca44725a5780542c7b61a2f97a88fb1b7fe8c4b78a40f515b161e4bf9f008505",
+   "fix_body": "ca44725a5780542c7b61a2f97a88fb1b7fe8c4b78a40f515b161e4bf9f008505"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "ensure_rejects_aborted_signal",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "4c1a6c49fb0c9201e507df754417ea843e60587b1f983482adaca7eaa118f483",
+   "fix_body": "4c1a6c49fb0c9201e507df754417ea843e60587b1f983482adaca7eaa118f483"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "kill_releases_the_stop_arm_armed_for_the_killed_boot",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:lib",
+   "parent_body": null,
+   "fix_body": "d08eb58942a953f151c511149d24e3cb7e6c4be841883a58fa5f5716d52a3967"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "prewarm_swallows_failure_and_keeps_lazy_fallback",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "9949b51e3e13ea692addb2169036d5e8bc4c15ac1281061a77d0ce7cb9836435",
+   "fix_body": "9949b51e3e13ea692addb2169036d5e8bc4c15ac1281061a77d0ce7cb9836435"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "retryable_failure_classification",
+   "reason": "changed test",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "310eb62bb96a8b5627cdd8533cf8e2e7494a36ee8168c15ceab82711756d5385",
+   "fix_body": "cd3240a2685f7e9f8d9ee802329e840fbd59a6c223d7a32b63b78316fd523eb7"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "startup_failure_surfaces_cause_and_duration",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "84b1d2b020d9ce8a0313c147966bf6fabb0c3030f885adbdc52ba708938b70b7",
+   "fix_body": "84b1d2b020d9ce8a0313c147966bf6fabb0c3030f885adbdc52ba708938b70b7"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "startup_retries_transient_failure",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "8ccc0e0d96dbf5e6a61db3ae510688767bc33dd5fc3855e7ac5399df1ed318aa",
+   "fix_body": "8ccc0e0d96dbf5e6a61db3ae510688767bc33dd5fc3855e7ac5399df1ed318aa"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "startup_retry_cancelled_by_dispose",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "28316558b744aa1a852829fd6bc4434fe8fc9e2738e988483dad683490200062",
+   "fix_body": "28316558b744aa1a852829fd6bc4434fe8fc9e2738e988483dad683490200062"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/auto_retry/tests.rs",
+   "name": "transient_failure_is_retried_until_success_with_events",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "0ad0f011fa152d60d96a37ea405a508aec6d72c774d4d9336a4a4fc369a65624",
+   "fix_body": "0ad0f011fa152d60d96a37ea405a508aec6d72c774d4d9336a4a4fc369a65624"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/semantic_edges/tests.rs",
+   "name": "split_summary_slices_commit_in_resolve_order",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "51d705a17e78fb198edf17c2e9415dd81ffcf1e12202a1d314389347dc61be52",
+   "fix_body": "51d705a17e78fb198edf17c2e9415dd81ffcf1e12202a1d314389347dc61be52"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_capture_freshness.rs",
+   "name": "an_internal_state_request_does_not_defeat_the_fresh_skip",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_capture_freshness",
+   "fix_unit": "pa-core:test:kernel_capture_freshness",
+   "parent_body": "3510984e160b170fe1d8bf88064ccd902f98de77a4994eb32cf33a811062d937",
+   "fix_body": "3510984e160b170fe1d8bf88064ccd902f98de77a4994eb32cf33a811062d937"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_mcp_settle.rs",
+   "name": "a_kernel_needing_op_mid_boot_joins_the_in_flight_build_and_succeeds",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:test:kernel_mcp_settle",
+   "fix_unit": "pa-core:test:kernel_mcp_settle",
+   "parent_body": "0aa6b2f3560d18f2089c395f2d3fdf5eb5316df9b3b37cdf8f1640d7857205ac",
+   "fix_body": "0aa6b2f3560d18f2089c395f2d3fdf5eb5316df9b3b37cdf8f1640d7857205ac"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_python_skills_unavailable.rs",
+   "name": "broken_skill_import_reports_and_healthy_skills_stay_silent",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_python_skills_unavailable",
+   "fix_unit": "pa-core:test:kernel_python_skills_unavailable",
+   "parent_body": "dbc72e91fe024e30cd1a238b4daf8f0189544748357171085f4224130d8f799c",
+   "fix_body": "dbc72e91fe024e30cd1a238b4daf8f0189544748357171085f4224130d8f799c"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_join.rs",
+   "name": "aborted_waiter_leaves_boot_for_other_callers",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_startup_join",
+   "fix_unit": "pa-core:test:kernel_startup_join",
+   "parent_body": "5ba8d5d72ea5fa21993db6ef6dd9f86f246e3f214a2305092d76d77f244d24fe",
+   "fix_body": "5ba8d5d72ea5fa21993db6ef6dd9f86f246e3f214a2305092d76d77f244d24fe"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_join.rs",
+   "name": "dispose_during_boot_waits_and_releases_it",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_startup_join",
+   "fix_unit": "pa-core:test:kernel_startup_join",
+   "parent_body": "dadf98b3d3d1d224dcb4cbe4ab9ded1ae0ee60627690c314c2546af7ebf301cf",
+   "fix_body": "dadf98b3d3d1d224dcb4cbe4ab9ded1ae0ee60627690c314c2546af7ebf301cf"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_join.rs",
+   "name": "first_touch_joins_prewarm_and_preserves_true_failure",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_startup_join",
+   "fix_unit": "pa-core:test:kernel_startup_join",
+   "parent_body": "842af7e707bccc4c37fe4073fd3195819ba14271b8c2f57f1dfe61829e6821ce",
+   "fix_body": "842af7e707bccc4c37fe4073fd3195819ba14271b8c2f57f1dfe61829e6821ce"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_join.rs",
+   "name": "panicking_progress_callback_does_not_poison_next_startup",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_startup_join",
+   "fix_unit": "pa-core:test:kernel_startup_join",
+   "parent_body": "85545a6a8c09de4c93e6fc2d2d5d4a1553a87987293dddc13df5a2ed0a5488aa",
+   "fix_body": "85545a6a8c09de4c93e6fc2d2d5d4a1553a87987293dddc13df5a2ed0a5488aa"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_join.rs",
+   "name": "stop_during_boot_joins_startup",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_startup_join",
+   "fix_unit": "pa-core:test:kernel_startup_join",
+   "parent_body": "817349d448aa33d128c60e6a1cdf356bc75d9e3fb957d2fcf173ad26d437771a",
+   "fix_body": "817349d448aa33d128c60e6a1cdf356bc75d9e3fb957d2fcf173ad26d437771a"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "a_kill_while_the_boot_waits_the_stop_gate_spawns_no_interpreter",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "57b3a979b9cb1b8186a100488dd4b4bb28e999004a121440d0722afd6c0e364f"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "a_killed_then_disposed_boot_never_flushes_the_snapshot",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "25422db82d51e03961288ea7a2c241231cbea83fe1a7d75e7da0ba224799380c"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "dispose_after_a_kill_waits_the_doomed_boot",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "b12ca2dee94fb3c203cd462f87865130e4e18590cbe115fcb433792f31624fec"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "dispose_during_boot_settles_it_without_parking",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "2252fdf512fd8e6967f836264beff9af93b753ff2e6b30cead522abc433fda0a"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "doomed_boot_does_not_report_unavailable_skills",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "1807e29b3da8aa99683a0a07e97e8889ad6d7c7ae0a692a2a996c6a9474a784e"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "doomed_settle_keeps_the_newer_boot_listener_state",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "f3d6ea1e3d6e49c5da96c07719edce2e6f30823e48e76559c7132d3a47834da8"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "kill_during_boot_leaves_no_resident_kernel",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "ab97af2b2caa026c569affe2c6f9cbe7d07c07f0f35bdf02eec02e3b036d7ebd"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "kill_during_the_re_armed_boot_leaves_no_resident_kernel",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "6ca6498cdb0de48e4cb6375aaad2c680f9ff064a6d350b342167fbed06c0a175"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "kill_during_the_retry_backoff_pins_the_spawn_count",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "0c52e3b1e9cd70387618fd13828414563da6b72d4e834ca89d74ea4d95952839"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+   "name": "stale_publisher_cannot_clear_a_newer_startup_memo",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_startup_memo",
+   "parent_body": null,
+   "fix_body": "b98dbb4febd324281497c28ae1c9bb2ab4af801e949463f43ad7ffef8014318c"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_stop_revive.rs",
+   "name": "revival_waits_for_in_flight_stop_before_booting",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:kernel_stop_revive",
+   "fix_unit": "pa-core:test:kernel_stop_revive",
+   "parent_body": "2de86b2027cb5a223ad87f1389071448974e08e640a0c5db76bf2ad814e9ade3",
+   "fix_body": "2de86b2027cb5a223ad87f1389071448974e08e640a0c5db76bf2ad814e9ade3"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_stop_revive.rs",
+   "name": "stop_kernel_flushes_the_snapshot_and_the_next_ensure_revives_it",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:kernel_stop_revive",
+   "fix_unit": "pa-core:test:kernel_stop_revive",
+   "parent_body": "b1ff9fb0d47a78947224063780eb119a0e02bbb2b8ac511e1d3068b325c50d19",
+   "fix_body": "b1ff9fb0d47a78947224063780eb119a0e02bbb2b8ac511e1d3068b325c50d19"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_stop_revive.rs",
+   "name": "stop_kernel_without_a_kernel_is_a_no_op_and_stays_revivable",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:kernel_stop_revive",
+   "fix_unit": "pa-core:test:kernel_stop_revive",
+   "parent_body": "d2246143398c10302976744f646ea645beeadc601d0932ce63c8221d507c44e8",
+   "fix_body": "d2246143398c10302976744f646ea645beeadc601d0932ce63c8221d507c44e8"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_stop_revive.rs",
+   "name": "superseding_stop_after_kill_cannot_deadlock_the_revival_gate",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_stop_revive",
+   "parent_body": null,
+   "fix_body": "d214a5e2a6139d113910a86c0860494adda75d02e0bb9aee3a881ca724d52c2e"
+  },
+  {
+   "path": "crates/pa-core/tests/kernel_teardown.rs",
+   "name": "provisioner_drop_kills_the_kernel_process",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:test:kernel_teardown",
+   "fix_unit": "pa-core:test:kernel_teardown",
+   "parent_body": "a9dcea4f3d5ee017eaa23fe59e016e84cb90e9822d623b1c33d5e4b93ceabc0a",
+   "fix_body": "a9dcea4f3d5ee017eaa23fe59e016e84cb90e9822d623b1c33d5e4b93ceabc0a"
+  },
+  {
+   "path": "crates/pa-daemon/tests/queue_delivery_e2e.rs",
+   "name": "queue_pickup_projection_reaches_clients_before_the_delivered_turn_starts",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:test:queue_delivery_e2e",
+   "fix_unit": "pa-daemon:test:queue_delivery_e2e",
+   "parent_body": "75741225477fd0a1c24459f9a3f345289c2b2cdda604e1bfa071108accd2c091",
+   "fix_body": "75741225477fd0a1c24459f9a3f345289c2b2cdda604e1bfa071108accd2c091"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

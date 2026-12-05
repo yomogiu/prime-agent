@@ -1,0 +1,98 @@
+{
+ "pr": 4010,
+ "title": "fix(codex): release the session WebSocket when send_request fails",
+ "parent": "7ea89013e2c537f08df05057641c941093799ee6",
+ "fix": "c4800c8ebd6b8afc27f625c8f365679813455cd9",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4010",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-codex-ws-release-on-send-error.md",
+  "crates/pa-ai/src/providers/openai_codex_responses/mod.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/providers/openai_codex_responses/mod.rs",
+   "name": "an_abort_before_the_send_releases_the_cached_connection",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "d63adcdbe3e05d19ae7f22a2379a1166ca65e16ce314d44c5ad0565fe850d862"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_codex_responses/mod.rs",
+   "name": "codex_error_message_shapes",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "5fc2d345701f3ac554fdb79a29a4b427592023fb9cdf08ede3871450cc0d41d3",
+   "fix_body": "5fc2d345701f3ac554fdb79a29a4b427592023fb9cdf08ede3871450cc0d41d3"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_codex_responses/mod.rs",
+   "name": "codex_followup_omits_missing_item_id_instead_of_sending_empty",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "beda78970b0bbbfda5161e726aacf989983d0970113902a78cc428471645f3bd",
+   "fix_body": "beda78970b0bbbfda5161e726aacf989983d0970113902a78cc428471645f3bd"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_codex_responses/mod.rs",
+   "name": "codex_tool_call_followup_request_carries_valid_ids",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "299418a0cca05c48f82be9fcabc4ee878015ab723eb6a413e5c9a7b4b616988d",
+   "fix_body": "299418a0cca05c48f82be9fcabc4ee878015ab723eb6a413e5c9a7b4b616988d"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_codex_responses/mod.rs",
+   "name": "codex_visible_event_classifier",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "dfd1949453f8fc098cb46fd3e880416271f4f888289190ee04a02dd1d66c9cdb",
+   "fix_body": "dfd1949453f8fc098cb46fd3e880416271f4f888289190ee04a02dd1d66c9cdb"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_codex_responses/mod.rs",
+   "name": "reused_connection_follow_up_ignores_the_first_requests_cancelled_signal",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "8b573cafb251c637a71fd08f09f8b14858d87fd2b102fbee08bd60ecc953dd93",
+   "fix_body": "8b573cafb251c637a71fd08f09f8b14858d87fd2b102fbee08bd60ecc953dd93"
+  },
+  {
+   "path": "crates/pa-ai/tests/codex_extra_ca.rs",
+   "name": "the_first_codex_websocket_trusts_node_extra_ca_certs",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-ai:test:codex_extra_ca",
+   "fix_unit": "pa-ai:test:codex_extra_ca",
+   "parent_body": "871f47f75a55dc70b0bf46a3dd396e53d5b18768e969d5c0696bd10686a67adc",
+   "fix_body": "871f47f75a55dc70b0bf46a3dd396e53d5b18768e969d5c0696bd10686a67adc"
+  },
+  {
+   "path": "scripts/release/test_release_publication.py",
+   "name": "test_malformed_release_version_fails_closed_on_bootstrap_and_heal",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_release_publication.py",
+   "fix_unit": "python:scripts/release/test_release_publication.py",
+   "parent_body": "c4b041b1e0e4e9c730a955ee64a0f66eb2ae7069eaaf8a4057496236463485f3",
+   "fix_body": "c4b041b1e0e4e9c730a955ee64a0f66eb2ae7069eaaf8a4057496236463485f3"
+  },
+  {
+   "path": "scripts/release/test_release_publication.py",
+   "name": "test_witnessless_release_with_unreadable_asset_names_fails_closed",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_release_publication.py",
+   "fix_unit": "python:scripts/release/test_release_publication.py",
+   "parent_body": "220f43581dd5dd0c045896e7b5f90e644823540524a32e12b69de86a5f720517",
+   "fix_body": "220f43581dd5dd0c045896e7b5f90e644823540524a32e12b69de86a5f720517"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

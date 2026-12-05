@@ -1,0 +1,26 @@
+{
+ "pr": 3537,
+ "title": "fix unicode kernel result clipping",
+ "parent": "d592d5e7746408fe9097541af96d3239e263f7a1",
+ "fix": "8a1e3490c869314fd108dd8ac2e1cdf3da00fef3",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3537",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-core/src/kernel/manager/execution.rs",
+  "crates/pa-core/tests/kernel_result_clip.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/tests/kernel_result_clip.rs",
+   "name": "result_clipping_counts_characters_and_preserves_follow_up_cells",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:test:kernel_result_clip",
+   "parent_body": null,
+   "fix_body": "a015369a73194f047c7cb03bd9014601138e3e26c9b9fe7cc6377de4444f2ba7"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

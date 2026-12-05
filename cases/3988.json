@@ -1,0 +1,38 @@
+{
+ "pr": 3988,
+ "title": "fix(tui): clear the reconnection failure when a reconnect attaches",
+ "parent": "2c7699a1f2ffc3033d3309a7265aebea7c76940a",
+ "fix": "0b1445fdbf80085b6d0e58156a74a045d5d0228b",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3988",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/tui-reconnect-failed-sticky.md",
+  "crates/pa-tui/src/interactive/reconnect.rs",
+  "crates/pa-tui/src/interactive/run.rs",
+  "crates/pa-tui/src/session_ui.rs",
+  "crates/pa-tui/src/session_ui/lifecycle.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "an_agents_view_shell_open_selects_its_shell",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6efb019d402c14d652d5e78d149bdab248ce15676b89613f865ac8f5b30ea2a9",
+   "fix_body": "6efb019d402c14d652d5e78d149bdab248ce15676b89613f865ac8f5b30ea2a9"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "an_attach_clears_the_reconnection_failure",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "39b0464b2647e9fb971f9497a0efcadc494b85a823c7cf49e9d04d03e437f53d"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

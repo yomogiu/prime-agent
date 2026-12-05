@@ -1,0 +1,108 @@
+{
+ "pr": 4327,
+ "title": "fix(pa-ai): Sonnet 5.5 turns thinking off with between_tools, not disabled (#4324)",
+ "parent": "bbad02bd456fade9f579e8d97eef4b19257428cb",
+ "fix": "59cbf3d0db5ed472310f01e50e97bb2fdf7e5353",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4327",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/sonnet-55-thinking-off.md",
+  "crates/pa-ai/src/providers/anthropic/mod.rs",
+  "crates/pa-ai/src/providers/anthropic/params.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/providers/anthropic/mod.rs",
+   "name": "always_on_adaptive_thinking_follows_the_model_id",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "161d7ccf9d0fe6699c2090740157dd6d1738c209300e387b953a5c02b6a2fda3",
+   "fix_body": "161d7ccf9d0fe6699c2090740157dd6d1738c209300e387b953a5c02b6a2fda3"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/anthropic/params.rs",
+   "name": "haiku_thinking_follows_the_model_generation",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "027ac67fd0e7306384000b0331796f7f7b7347078403e6d791fb0387167f173b",
+   "fix_body": "027ac67fd0e7306384000b0331796f7f7b7347078403e6d791fb0387167f173b"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/anthropic/params.rs",
+   "name": "thinking_off_names_the_value_each_family_wants",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "d6abecf09a97ceaf1e37b4d8d0b1c9d26d4333391fc3874b05ec1a91ec2f294c"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/azure_openai_responses.rs",
+   "name": "pins_store_false_and_gates_prompt_cache_key_on_cache_retention",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "f53b23ace33f976b1f40803ef59d1639b2a0db4b68c41d5b565a14a4fc54a2e6",
+   "fix_body": "f53b23ace33f976b1f40803ef59d1639b2a0db4b68c41d5b565a14a4fc54a2e6"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/mod.rs",
+   "name": "thinking_off_disables_haiku_5_default_thinking",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "d19d9a0558c58e9c82017bf9a6bcdaefb34a2165da345331f36ff0fe676b83c3",
+   "fix_body": "d19d9a0558c58e9c82017bf9a6bcdaefb34a2165da345331f36ff0fe676b83c3"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/google.rs",
+   "name": "system_instruction_is_sent_as_content_parts",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "1cd0fe090e75de5a55437fb2a3dcec34f348be84c20a88054268e1fc50fbc73b",
+   "fix_body": "1cd0fe090e75de5a55437fb2a3dcec34f348be84c20a88054268e1fc50fbc73b"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/google_vertex.rs",
+   "name": "gemma4_reasoning_uses_thinking_levels_not_budgets",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "08869576d9b0898ea95344af4d6670dd00b60f9ad99b0f174ffcdf9386a97e38",
+   "fix_body": "08869576d9b0898ea95344af4d6670dd00b60f9ad99b0f174ffcdf9386a97e38"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/google_vertex.rs",
+   "name": "level_mapped_models_use_thinking_levels_on_vertex",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "86b6b6ce2f84989c64a7a15812c7d9022c5a3636abc86cd464cafc14e266ba5e",
+   "fix_body": "86b6b6ce2f84989c64a7a15812c7d9022c5a3636abc86cd464cafc14e266ba5e"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/google_vertex.rs",
+   "name": "system_instruction_is_sent_as_content_parts",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "2e970116ad45923bcf3f32f13dc5a783447a2586063a80783c05dbec78a3aca9",
+   "fix_body": "2e970116ad45923bcf3f32f13dc5a783447a2586063a80783c05dbec78a3aca9"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_responses.rs",
+   "name": "a_map_addressable_model_sends_the_reasoning_effort_without_the_flag",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "ea7f6be422e989a53e332f7084c297b16150d51025c569bdfd8ea69ea1c677f5",
+   "fix_body": "ea7f6be422e989a53e332f7084c297b16150d51025c569bdfd8ea69ea1c677f5"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

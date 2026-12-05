@@ -1,0 +1,17 @@
+{
+ "pr": 4158,
+ "title": "fix(deps): bump url to 2.5.9 for RUSTSEC-2026-0592",
+ "parent": "783acb5d72a9b23f97fa4a793a67d421b3ec402d",
+ "fix": "bb21eae7bdefda90d695297c405ec85a266672ce",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4158",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  "Cargo.lock"
+ ],
+ "tests": [],
+ "jobs": [
+  "cargo-metadata"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

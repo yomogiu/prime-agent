@@ -1,0 +1,18 @@
+{
+ "pr": 4030,
+ "title": "fix: bump rustix to 1.1.6 for RUSTSEC-2026-0486",
+ "parent": "91b90f1dc1a2d420170f51c3e68e9766ca581c08",
+ "fix": "450314627b69d431977ed51384c37037aac5669f",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4030",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  ".changes/rustix-1-1-6-advisory-bump.md",
+  "Cargo.lock"
+ ],
+ "tests": [],
+ "jobs": [
+  "cargo-metadata"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

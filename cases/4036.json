@@ -1,0 +1,253 @@
+{
+ "pr": 4036,
+ "title": "fix: size the agents view model column to the widest model name",
+ "parent": "5d30e75821dcb36b2e91d4586b74a2012592543f",
+ "fix": "2af2ad0c22a57f549dc851f9046eddc60e6239e7",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4036",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/agents-model-column.md",
+  "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+  "crates/pa-tui/src/agents_view/tests/heartbeat_badge.rs",
+  "crates/pa-tui/src/agents_view_state.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_click_clears_the_exit_hint_and_the_armed_delete_confirm",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "591f1aee68ee0aa47c2ff5721d7d2a8c76283c9d6c6eef49eb764def1d83461f",
+   "fix_body": "591f1aee68ee0aa47c2ff5721d7d2a8c76283c9d6c6eef49eb764def1d83461f"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_click_consumes_the_notice_panel_like_any_key",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3fc620b394aba92f42228f36026fd90f3cd9de7865a40278ecccf2e0e605a97d",
+   "fix_body": "3fc620b394aba92f42228f36026fd90f3cd9de7865a40278ecccf2e0e605a97d"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_dragged_release_never_opens_the_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f588565aa10fa567938e7c240d85fc3dad0ad3417b43cfcc1f1ccfbc48bb3194",
+   "fix_body": "f588565aa10fa567938e7c240d85fc3dad0ad3417b43cfcc1f1ccfbc48bb3194"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_fresh_press_re_records_the_click_row_after_a_lost_release",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6cd4963a3f278212718894abe1f4c8ba925398d1fa54b0c949680a9c4a1a2b8e",
+   "fix_body": "6cd4963a3f278212718894abe1f4c8ba925398d1fa54b0c949680a9c4a1a2b8e"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_modified_press_never_opens_the_row",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f7c5b9facb0a57df21834d2beb2a112470c90b9bf22cdbf9e1ba8c6e9b9a4faa",
+   "fix_body": "f7c5b9facb0a57df21834d2beb2a112470c90b9bf22cdbf9e1ba8c6e9b9a4faa"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_plain_click_selects_and_opens_the_row_under_it",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "0a3345cbfc329bead36a74f81d2cd70b39597f0f06f68d72ec5d7607e7cbbe17",
+   "fix_body": "0a3345cbfc329bead36a74f81d2cd70b39597f0f06f68d72ec5d7607e7cbbe17"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "a_release_on_another_row_never_opens",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "4f0358f6f8d772e666b4c7a13cebf441ea9191996cd95425a37b160a7dae3dd6",
+   "fix_body": "4f0358f6f8d772e666b4c7a13cebf441ea9191996cd95425a37b160a7dae3dd6"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "an_orphans_bash_list_consumes_hidden_row_clicks_and_scrolls_its_output",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "c8c640295a14bf7c91fa28050ed2b8545a949939e58c008fac494b0a81abac5a",
+   "fix_body": "c8c640295a14bf7c91fa28050ed2b8545a949939e58c008fac494b0a81abac5a"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "deep_rows_clip_their_indent_to_the_name_column",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "7fbe80a83503f61be16a415e1e8806c7e36f832fe59f88516ab254678950ec2a",
+   "fix_body": "7fbe80a83503f61be16a415e1e8806c7e36f832fe59f88516ab254678950ec2a"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "finished_persistent_shells_never_show_the_persistent_shells_heading",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "52f1e9ff616cad72dc0f20a3f89dc114b4f5e3118e4d1eeb1523d0325568d15a",
+   "fix_body": "52f1e9ff616cad72dc0f20a3f89dc114b4f5e3118e4d1eeb1523d0325568d15a"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "long_session_names_clip_to_the_name_column",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "1339fa885083058415804102adcc07e37c00a08da90d1d69712d8cee0b0db8b2",
+   "fix_body": "1339fa885083058415804102adcc07e37c00a08da90d1d69712d8cee0b0db8b2"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "persistent_shells_head_the_list_above_every_section",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "620c0717fbb61d3bf02b876ab4dbacb9a893e1517c61711a52be99bf1ef0ccb7",
+   "fix_body": "620c0717fbb61d3bf02b876ab4dbacb9a893e1517c61711a52be99bf1ef0ccb7"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "shell_rows_render_in_the_session_table_columns",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ac47bd36402ee2fdfeda01b5a5875bb6c96ae9559dcab37a267f546086b0b457",
+   "fix_body": "ac47bd36402ee2fdfeda01b5a5875bb6c96ae9559dcab37a267f546086b0b457"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "short_session_names_pad_to_the_name_column",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "03d1800f11b1fc15a04ea7d963800f477133f97e6586e59bbaef9377950803b1",
+   "fix_body": "03d1800f11b1fc15a04ea7d963800f477133f97e6586e59bbaef9377950803b1"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "the_model_column_fits_the_widest_model_name_and_gives_way_first",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "bf058c988abcc9061b7577858ed451ee2c65348e2ed75c33f3ba48991f69eac0"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "the_persistent_shells_heading_and_the_orphans_bash_list_show_only_live_shells",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "a94c7caf353d8fba97f10c9d02815695d09f7f68b37220261eea6bd1fa1d446b",
+   "fix_body": "a94c7caf353d8fba97f10c9d02815695d09f7f68b37220261eea6bd1fa1d446b"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "unverified_persistent_group_stays_visible_without_an_unsafe_cancel",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "9ad554b599a8e774e24a2714c8bbada900bcbfc01510ad84c5a27ef1cbe5f8e4",
+   "fix_body": "9ad554b599a8e774e24a2714c8bbada900bcbfc01510ad84c5a27ef1cbe5f8e4"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/heartbeat_badge.rs",
+   "name": "a_rows_heartbeat_count_renders_before_its_title",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "75195f8adc51a0e6f3cf926301176b92418873ee104143cb37203ba980a3bfd2",
+   "fix_body": "8190a084d824b694a90f3afc6bcfe69eaa00b3eaf47ab5f0b96572f12e86f7d0"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view_state.rs",
+   "name": "layout_legend_and_details",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ac49becf99f9603f80a0a15a4111e478f30010df735ef60a198be55646089018",
+   "fix_body": "ac49becf99f9603f80a0a15a4111e478f30010df735ef60a198be55646089018"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view_state.rs",
+   "name": "merged_records_take_the_live_name",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3816803a4f0264c69e88128ca460b6b859920cbeb14a12f27b035408f380e177",
+   "fix_body": "3816803a4f0264c69e88128ca460b6b859920cbeb14a12f27b035408f380e177"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view_state.rs",
+   "name": "the_corpus_name_is_the_sessions_column_title",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "608c9bfa47011b6568002f8e492891010760ed600b8ece37afbcb613f2f8b9c1",
+   "fix_body": "608c9bfa47011b6568002f8e492891010760ed600b8ece37afbcb613f2f8b9c1"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view_state.rs",
+   "name": "title_prefers_name_then_first_message",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "b5d4b7f4bb29ba71324c2d086efe1941268464bd25eb79da316024cfbfc81b74",
+   "fix_body": "b5d4b7f4bb29ba71324c2d086efe1941268464bd25eb79da316024cfbfc81b74"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_rebind_drops_the_agents_view_panel_return",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "26045f0b8a60bcdf320678872d279df8cb27723c11e7fd604a8c90a7a3c03501",
+   "fix_body": "26045f0b8a60bcdf320678872d279df8cb27723c11e7fd604a8c90a7a3c03501"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "an_agents_view_shell_open_selects_its_shell",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6efb019d402c14d652d5e78d149bdab248ce15676b89613f865ac8f5b30ea2a9",
+   "fix_body": "6efb019d402c14d652d5e78d149bdab248ce15676b89613f865ac8f5b30ea2a9"
+  },
+  {
+   "path": "crates/pa-tui/src/subagents.rs",
+   "name": "family_cost_is_the_agents_view_row_rollup",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "0644d9812bae5404933e1d8a30e967e9174064e5c393941c8bd6b07f1d49cd55",
+   "fix_body": "0644d9812bae5404933e1d8a30e967e9174064e5c393941c8bd6b07f1d49cd55"
+  },
+  {
+   "path": "crates/pa-tui/tests/dock_panel_exit_focus_headless.rs",
+   "name": "agents_view_shells_panel_esc_returns_to_the_agents_view",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:test:dock_panel_exit_focus_headless",
+   "fix_unit": "pa-tui:test:dock_panel_exit_focus_headless",
+   "parent_body": "27c9495428ff2af37fbaf485c30d1a267681fe4c37e829df9cc509f6224c5d25",
+   "fix_body": "27c9495428ff2af37fbaf485c30d1a267681fe4c37e829df9cc509f6224c5d25"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

@@ -1,0 +1,3357 @@
+{
+ "pr": 4193,
+ "title": "fix(factory): announce the background-job hold after a settled emit",
+ "parent": "9d35949739812c409c430b44dd9098d1833acf67",
+ "fix": "f87e5dcc7610cc42fe37625c545e71a22b45d802",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4193",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-t0121-bounded-task-work-hold.md",
+  "prime-agent-runtime/src/rlm/factory.py",
+  "prime-agent-runtime/test/test_factory.py"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_collect_reports_a_settled_factory_child_idle",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "6c9a5ed681c10530587299d95979b1223706038435444312af9571130e3ce14a",
+   "fix_body": "6c9a5ed681c10530587299d95979b1223706038435444312af9571130e3ce14a"
+  },
+  {
+   "path": "crates/pa-daemon/src/rlm_children/usage_emit_tests.rs",
+   "name": "settled_watcher_replays_a_failed_final_emit_before_its_notice_and_settle",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "b2575d86d0c8a3a72efde7ef57fa980b24a1f483fb65d059c59eb2af9424d5d0",
+   "fix_body": "b2575d86d0c8a3a72efde7ef57fa980b24a1f483fb65d059c59eb2af9424d5d0"
+  },
+  {
+   "path": "crates/pa-daemon/tests/compaction_completion_stall_e2e.rs",
+   "name": "the_settled_compaction_never_waits_for_the_background_round",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:compaction_completion_stall_e2e",
+   "fix_unit": "pa-daemon:test:compaction_completion_stall_e2e",
+   "parent_body": "b5072ccbbcd86ee2e1833ccd993d5c7efbf09082ccdcdaa8b23f5041786a0878",
+   "fix_body": "b5072ccbbcd86ee2e1833ccd993d5c7efbf09082ccdcdaa8b23f5041786a0878"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_background_work_hold_tells_the_parent_once_and_ends_with_the_work",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": null,
+   "fix_body": "1085ae30385a4c4802a47ad848f2d431edfa799ae631d4f50dea5686512824ef"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_busy_owner_adds_no_poll_sleep_while_another_child_runs",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "622f428ba979402dea527b5c73ca90022037aea7807de6d70a6190b1e08df386",
+   "fix_body": "622f428ba979402dea527b5c73ca90022037aea7807de6d70a6190b1e08df386"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_call_past_its_time_limit_is_killed_without_a_retry",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a4d12413a5e88808df2638b9ed62d93b1d98354b7cc47b50c1f8e71d24240681",
+   "fix_body": "a4d12413a5e88808df2638b9ed62d93b1d98354b7cc47b50c1f8e71d24240681"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_child_owing_an_output_is_steered_once_and_settles",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3dd9adad18d44d26ee4f432e88e7f6c92081d6245dd63a1f39267a95d33c127b",
+   "fix_body": "3dd9adad18d44d26ee4f432e88e7f6c92081d6245dd63a1f39267a95d33c127b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_child_still_owing_after_the_repair_fails_without_a_new_child",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ff93c094501a9a9cb80e163266d413a0b0754b150ca50f1f2666a6d32311940f",
+   "fix_body": "ff93c094501a9a9cb80e163266d413a0b0754b150ca50f1f2666a6d32311940f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_childs_lone_surrogate_output_binds_safely",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "93f9f9b9bbd4e241c464185bcf1594ffb3c45b77422e86c655c208e4363f965c",
+   "fix_body": "93f9f9b9bbd4e241c464185bcf1594ffb3c45b77422e86c655c208e4363f965c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_childs_surrogate_json_output_binds_clean_at_the_decode_point",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e9664f2479ee0aa7f7976740ec606d9e47d52331f2c6316d39aa600a099fd6bf",
+   "fix_body": "e9664f2479ee0aa7f7976740ec606d9e47d52331f2c6316d39aa600a099fd6bf"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_corrupt_journal_line_costs_one_run_not_the_arm",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1e25c48dd17aa0a0640883bf7afbae5f97bfbbf2f5b4c8e2e1a52fcefb0a8c90",
+   "fix_body": "1e25c48dd17aa0a0640883bf7afbae5f97bfbbf2f5b4c8e2e1a52fcefb0a8c90"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_corrupt_ledger_byte_never_kills_the_retire_path",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "8cfa9cbaf8f0a83aa30cc8381769ae8e646c411dc22908c6d28b9deec12766b1",
+   "fix_body": "8cfa9cbaf8f0a83aa30cc8381769ae8e646c411dc22908c6d28b9deec12766b1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_corrupt_marker_byte_costs_its_own_line_not_the_rehydrate",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "51d9561594ec98542899f5b2b9ef129b5b238b5dc4efb70c309abd77583b60fc",
+   "fix_body": "51d9561594ec98542899f5b2b9ef129b5b238b5dc4efb70c309abd77583b60fc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_crashed_unlink_keeps_the_tombstone",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "8648c72e5cb1ab1ddfe2f09fdf9782a5cb579375019c20d46c91be6fb60c288c",
+   "fix_body": "8648c72e5cb1ab1ddfe2f09fdf9782a5cb579375019c20d46c91be6fb60c288c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_dead_disk_leaves_a_durable_persist_failed_marker",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "bedde1b71e5185b9ef86c9716e3376023274ad4df7d04c1ebd3c41423291b651",
+   "fix_body": "bedde1b71e5185b9ef86c9716e3376023274ad4df7d04c1ebd3c41423291b651"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_done_run_with_a_running_resident_stays_stoppable_after_a_restart",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1027aca99c0ce4ec18651317e48b729122c04a9161ab6968a876f6769d56cb74",
+   "fix_body": "1027aca99c0ce4ec18651317e48b729122c04a9161ab6968a876f6769d56cb74"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_done_run_with_children_in_flight_reports_live",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d0eab057b6afacc03fdfcea4d019accd43d433408f1e4482a3ea3aef3545522f",
+   "fix_body": "d0eab057b6afacc03fdfcea4d019accd43d433408f1e4482a3ea3aef3545522f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_fenced_json_output_at_the_binding_cap_binds",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "28f86a970fefba7768c25fb63d8ef11d48040c231eca7b22f67843a426bcbe7f",
+   "fix_body": "28f86a970fefba7768c25fb63d8ef11d48040c231eca7b22f67843a426bcbe7f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_finished_child_keeps_its_work_after_a_long_pause",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3be8ff70fa12e2dc06fe03209aec891993e128719643270909756991fc56a40e",
+   "fix_body": "3be8ff70fa12e2dc06fe03209aec891993e128719643270909756991fc56a40e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_finished_run_whose_marker_outlived_it_is_not_called_lost",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a0e4ee2f4a1a6933420342cdadd13e0011eb356d370e563da6c976316d350c48",
+   "fix_body": "a0e4ee2f4a1a6933420342cdadd13e0011eb356d370e563da6c976316d350c48"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_fired_join_does_not_refire_after_the_restart",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "22deefdfa9408a8ca8e3f2188cb9de660bbc109f60f4c8ac5f8b0d98ac61fa72",
+   "fix_body": "22deefdfa9408a8ca8e3f2188cb9de660bbc109f60f4c8ac5f8b0d98ac61fa72"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_first_write_failure_names_the_lost_run",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "614fc8e67ebecb7c5c891f5318a33edfe9883a51be7479469565525084601bf6",
+   "fix_body": "614fc8e67ebecb7c5c891f5318a33edfe9883a51be7479469565525084601bf6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_flipped_emoji_bit_costs_its_own_line_not_the_protocol",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f30cde722374806e6fb5b50834f466e8476e705906611893e91d1fb1f35e8db1",
+   "fix_body": "f30cde722374806e6fb5b50834f466e8476e705906611893e91d1fb1f35e8db1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_flipped_event_key_bit_costs_its_run_alone",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "996143666d91f4d4d66cd1670c4dc4a14298300444af46ae68a74db57306450c",
+   "fix_body": "996143666d91f4d4d66cd1670c4dc4a14298300444af46ae68a74db57306450c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_flipped_order_bit_costs_its_run_alone",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "573b4cffb840e60e9c929f80147029e3d219369ed7c5a568e5be9698b1300d1e",
+   "fix_body": "573b4cffb840e60e9c929f80147029e3d219369ed7c5a568e5be9698b1300d1e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_foreach_over_max_items_emits_one_truncation_event",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "366f07f6fda6ca64d8c1e11feecaf454603075b68696d4617ee2906b2112d261",
+   "fix_body": "366f07f6fda6ca64d8c1e11feecaf454603075b68696d4617ee2906b2112d261"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_foreachs_pending_siblings_survive_the_throttle_window",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4f318eefb516e7b704766c8d8c543debbc4071b49c96f1fcc42a62e90dca5a4b",
+   "fix_body": "4f318eefb516e7b704766c8d8c543debbc4071b49c96f1fcc42a62e90dca5a4b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_graceful_kernel_teardown_leaves_an_in_flight_run_rearmable",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "005a345690dc253678a624ce88de5db4e0b0770f4eec8622f9c1fb5114dac50d",
+   "fix_body": "005a345690dc253678a624ce88de5db4e0b0770f4eec8622f9c1fb5114dac50d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_guard_that_never_passes_does_not_strand_the_join",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f633ec1b43bbdbdda7f7d7c26190156e7c8b9151d6152b7e6b9f474fc4b48d24",
+   "fix_body": "f633ec1b43bbdbdda7f7d7c26190156e7c8b9151d6152b7e6b9f474fc4b48d24"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_join_waits_for_a_queued_arrival_into_its_source",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b0e5c8c38bb72a950f63456d08f275107896d02f31b94e71b9afd9d5d4ba1975",
+   "fix_body": "b0e5c8c38bb72a950f63456d08f275107896d02f31b94e71b9afd9d5d4ba1975"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_join_waits_for_a_source_still_running_its_round",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "37e084a98f28c222041e4c72571dfe29bfe49af9612e140cfd9da21643c3c2e1",
+   "fix_body": "37e084a98f28c222041e4c72571dfe29bfe49af9612e140cfd9da21643c3c2e1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_json_null_output_is_a_captured_value_not_a_failure",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "56c7ccdac23d21f2b8fa276d4b79a788f92e27b8213b842732108dd4740a5a76",
+   "fix_body": "56c7ccdac23d21f2b8fa276d4b79a788f92e27b8213b842732108dd4740a5a76"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_live_row_never_silently_drops",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "547c8a90a9b4e5da35787113a22dc317f1f57c3b41d93d7983d98455e5b0ac23",
+   "fix_body": "547c8a90a9b4e5da35787113a22dc317f1f57c3b41d93d7983d98455e5b0ac23"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_lone_lost_run_names_the_loss_at_boot",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4125d1e2bb8dee7e23f06c78e14c9cf9117d8ee16be75747e967f60ccb8d3b7f",
+   "fix_body": "4125d1e2bb8dee7e23f06c78e14c9cf9117d8ee16be75747e967f60ccb8d3b7f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_lone_surrogate_in_a_tombstone_answers_safe",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f2b946ccfe5f95d0cc80072c89b36f9c74d00cd408cf3db9590a23c4c718efcc",
+   "fix_body": "f2b946ccfe5f95d0cc80072c89b36f9c74d00cd408cf3db9590a23c4c718efcc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_machine_directory_runs_with_its_params",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1db22b7efd283b8badc4bc8179b286963d49a8033fdb8069b58c8708ba0ef4ae",
+   "fix_body": "1db22b7efd283b8badc4bc8179b286963d49a8033fdb8069b58c8708ba0ef4ae"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_marker_stat_error_costs_its_own_line",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7c2de362b7a70483a297fb765465823d08ebf9c5c30d3c8c964735c60e6e6187",
+   "fix_body": "7c2de362b7a70483a297fb765465823d08ebf9c5c30d3c8c964735c60e6e6187"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_max_transitions_pause_excludes_its_wait_from_the_budget",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6cccb0e653a59962e66fba6c81d181d2a8ecc5a83cb7051acb2f0767e5fa0d57",
+   "fix_body": "6cccb0e653a59962e66fba6c81d181d2a8ecc5a83cb7051acb2f0767e5fa0d57"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_mid_spawn_death_orphan_is_deleted_before_the_readmission",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "c3ec1a0c9104b79c7e2e7f0044528d74b5bae62fac16018e111003794379fcee",
+   "fix_body": "c3ec1a0c9104b79c7e2e7f0044528d74b5bae62fac16018e111003794379fcee"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_midwrite_fault_keeps_the_prior_tombstones",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "9174d2907fb354daf77601de6e17f407f26ded955ddf0534b8d6f1c7675f6ee1",
+   "fix_body": "9174d2907fb354daf77601de6e17f407f26ded955ddf0534b8d6f1c7675f6ee1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_node_file_named_like_a_loaded_stdlib_module_runs",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7c301555e54aed2be97396624affde85c275ae0ab7b48f1046525b034623c655",
+   "fix_body": "7c301555e54aed2be97396624affde85c275ae0ab7b48f1046525b034623c655"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_non_dict_journal_line_costs_one_run_not_the_arm",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ee42c0cd6078aef73e0c968e9de9baebade5e0e444af79deb038c19820501173",
+   "fix_body": "ee42c0cd6078aef73e0c968e9de9baebade5e0e444af79deb038c19820501173"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_non_finite_frame_fails_loudly",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3c02b60e35371e1ab33055ebaf9af498adff273749998261a2834d0517e95ff5",
+   "fix_body": "3c02b60e35371e1ab33055ebaf9af498adff273749998261a2834d0517e95ff5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_passing_guard_arrival_still_waits_for_the_fresh_source",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "94a0266fb73f7b966c1aae4cf3b14021b34fabc32004bce0daddc3ae49d4f596",
+   "fix_body": "94a0266fb73f7b966c1aae4cf3b14021b34fabc32004bce0daddc3ae49d4f596"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_pause_after_a_defer_still_escalates",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2edc58d066f9b10fd59e96f68f1901bf2c256d5172609bb5493ead0720ff492b",
+   "fix_body": "2edc58d066f9b10fd59e96f68f1901bf2c256d5172609bb5493ead0720ff492b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_pause_after_resume_notifies_the_parent_again",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "9bb427c598a4f2bebde08154036d0643fe9a8075d94037bca5ed65c02e8f92d4",
+   "fix_body": "9bb427c598a4f2bebde08154036d0643fe9a8075d94037bca5ed65c02e8f92d4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_persist_failure_is_one_ledger_row_and_never_a_wedge",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f73aea5f54bc7380384ab3e2dbeec627ab2179dd8cc8aada5e142b86e7fdc746",
+   "fix_body": "f73aea5f54bc7380384ab3e2dbeec627ab2179dd8cc8aada5e142b86e7fdc746"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_print_run_is_never_saved_and_a_later_process_refuses_it",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f8f06d6d576e4d02198926eaedb8c8dd8e9d53d3d983f6a3a98fcef76775f8a4",
+   "fix_body": "f8f06d6d576e4d02198926eaedb8c8dd8e9d53d3d983f6a3a98fcef76775f8a4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_python_call_lost_with_the_kernel_fails_through_its_policy",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1854225c12825c072d0ec2793175fa4a26a943acb658cfb061187e010878c648",
+   "fix_body": "1854225c12825c072d0ec2793175fa4a26a943acb658cfb061187e010878c648"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_python_deadline_is_not_delayed_by_a_running_child",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1c3c041b5c7cb54b713648e1fd91c986e56c6b1aa9e614b5c08377fcffe79605",
+   "fix_body": "1c3c041b5c7cb54b713648e1fd91c986e56c6b1aa9e614b5c08377fcffe79605"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_python_state_output_goes_through_the_contract_check",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "0b0f71a4ff7f1a5d321f5d556bc10a280a85da3172ad778eb2c66ae33acef2a9",
+   "fix_body": "0b0f71a4ff7f1a5d321f5d556bc10a280a85da3172ad778eb2c66ae33acef2a9"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_python_state_sees_the_owner_session_and_no_rlm_env",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a13988d3a3f2ca8b1e45cb320c6c8e53ee73bf68da01613d88671d1c99977d69",
+   "fix_body": "a13988d3a3f2ca8b1e45cb320c6c8e53ee73bf68da01613d88671d1c99977d69"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_python_states_surrogate_output_binds_clean",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "fe75604927d34e469575a2a534b49c6f3da1029f34150840340a6f47c0b00dee",
+   "fix_body": "fe75604927d34e469575a2a534b49c6f3da1029f34150840340a6f47c0b00dee"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_re_entered_states_second_entry_keeps_its_own_instance",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4b03384865ebe69b0309a8bc7d8b1db632a73f1dcc33bb419199605b4717de65",
+   "fix_body": "4b03384865ebe69b0309a8bc7d8b1db632a73f1dcc33bb419199605b4717de65"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_rebooted_executor_rebases_pre_reboot_deadlines",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ca409183af85a5c8e8277085173e36db2f3759241444daa07cb08672c3117917",
+   "fix_body": "ca409183af85a5c8e8277085173e36db2f3759241444daa07cb08672c3117917"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_repair_turn_that_runs_long_is_decided_only_when_it_ends",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "da1e16e68ca782d6b995718413a3e9c151ae0cab05a5ad824433947253a71dd2",
+   "fix_body": "da1e16e68ca782d6b995718413a3e9c151ae0cab05a5ad824433947253a71dd2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_repaired_child_that_keeps_background_work_is_announced",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": null,
+   "fix_body": "99e701878ec533376055559a1874de1f05647c573e79f9dbbbd8abdaf1bac4df"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_restart_after_one_join_source_settled_still_fires_the_join",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "61a186f04eff20633d8b7c50e339027a685c3bc842f22cb0eb7a496e4e6cc000",
+   "fix_body": "61a186f04eff20633d8b7c50e339027a685c3bc842f22cb0eb7a496e4e6cc000"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_resume_after_a_long_pause_does_not_re_pause_on_the_budget",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1d35197d9045059469226996362ab1c5cec8ca644241928b44fad2581a0993b3",
+   "fix_body": "1d35197d9045059469226996362ab1c5cec8ca644241928b44fad2581a0993b3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_retry_admission_replaces_the_snapshots_failed_attempt",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "eccc756fbe394a9ce3c6f42914a9fa248ca790c599d5e6de6c85d2973356d407",
+   "fix_body": "eccc756fbe394a9ce3c6f42914a9fa248ca790c599d5e6de6c85d2973356d407"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_run_asks_the_host_for_the_limits_before_it_starts",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "170495bf9af801884e5e7856498830fba1d5a7ccd598ec83e1ad73a696c0a543",
+   "fix_body": "170495bf9af801884e5e7856498830fba1d5a7ccd598ec83e1ad73a696c0a543"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_scan_stat_fault_costs_nothing",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a6d7f4c680e9f356e183b655a89be060453ff9443b5f5f5c73c0c1006ee29acd",
+   "fix_body": "a6d7f4c680e9f356e183b655a89be060453ff9443b5f5f5c73c0c1006ee29acd"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_snapshotted_run_rehydrates_and_the_childs_emit_still_routes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b07461387d0e9482315e48d67a64a96657e036f2da9c99fe8fab7c313503fd7b",
+   "fix_body": "b07461387d0e9482315e48d67a64a96657e036f2da9c99fe8fab7c313503fd7b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_stale_owner_poll_cannot_reopen_a_stopped_run",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": null,
+   "fix_body": "f8d7e36dc339adb43579d5093b6b60acf5e4a5df4af211d17b1a22027c2cf7d4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_stop_during_the_python_output_check_keeps_the_entry_cancelled",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "156d6be8df3e80dab830f5ad48dbfc7c9e2ca57b3bf9350d5a9084db49d2d02a",
+   "fix_body": "156d6be8df3e80dab830f5ad48dbfc7c9e2ca57b3bf9350d5a9084db49d2d02a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_stop_the_restart_interrupted_completes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b5b97ddfaec375986a8e4d63a827542e4f88a9ee6136e0e476d3b6518706443b",
+   "fix_body": "b5b97ddfaec375986a8e4d63a827542e4f88a9ee6136e0e476d3b6518706443b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_stopped_run_tombstones_its_reason",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5256af7d5add25ae45be2a267a6331a19eaf6b55e398d02eba7e505d6527800e",
+   "fix_body": "5256af7d5add25ae45be2a267a6331a19eaf6b55e398d02eba7e505d6527800e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_stored_entry_id_that_looks_like_a_path_still_runs",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1e473e3162ebeb3d7715e05749b14c475ae6530a9c477e76d723a419c1a08863",
+   "fix_body": "1e473e3162ebeb3d7715e05749b14c475ae6530a9c477e76d723a419c1a08863"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_stray_json_copy_does_not_shadow_the_live_snapshot",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "27fa14c1b6de7751530748c897979c228b1eb6106f73126d235ddcad61dea2aa",
+   "fix_body": "27fa14c1b6de7751530748c897979c228b1eb6106f73126d235ddcad61dea2aa"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_successful_emit_waits_for_background_quiescence_before_dependent_writer",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b5ba5c626af3142c4c9adfdfedc8829493131faee4ca31d560d7eef5b020e5cf",
+   "fix_body": "b5ba5c626af3142c4c9adfdfedc8829493131faee4ca31d560d7eef5b020e5cf"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_surrogate_snapshot_name_prints_safe_at_the_site",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ab568864ad30055e994795a6e3046259cf7df71bf8fe32aaaa612b15c4f358ea",
+   "fix_body": "ab568864ad30055e994795a6e3046259cf7df71bf8fe32aaaa612b15c4f358ea"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_suspend_does_not_charge_the_budget",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "0095466bedf6984cdfc47bad95d6b7c11a3bf1a1d845af72f1ae76436f831bc4",
+   "fix_body": "0095466bedf6984cdfc47bad95d6b7c11a3bf1a1d845af72f1ae76436f831bc4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_teardown_time_loss_never_neuters_an_explicit_stop",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e43738d856dea82b188a3da5c552a185c51051f91371ac261bf80c6eb3990a17",
+   "fix_body": "e43738d856dea82b188a3da5c552a185c51051f91371ac261bf80c6eb3990a17"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_terminal_run_answers_its_tombstone_after_a_restart",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "c9f6efac1f23969b0886e10d8bee3609d5d88f56bfe55c05d25020773efc37d8",
+   "fix_body": "c9f6efac1f23969b0886e10d8bee3609d5d88f56bfe55c05d25020773efc37d8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_absent_configured_name_falls_back_to_the_generated_label",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "dd3b7d749b7dbd473107ac19c8fa275b4dbdb1274ebe66bee5fe65401920e8ab",
+   "fix_body": "dd3b7d749b7dbd473107ac19c8fa275b4dbdb1274ebe66bee5fe65401920e8ab"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_activity_reply_carries_guards_verbatim",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "fe17000cc5a46e2ac403319768854bce37617b94d7f29982c2f4b3629f503539",
+   "fix_body": "fe17000cc5a46e2ac403319768854bce37617b94d7f29982c2f4b3629f503539"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_activity_reply_carries_the_wire_keys",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "414ce1ffbf64ddd190aa00aa6eb3b2ae21a5e48ac31664cf0a429742b29b8611",
+   "fix_body": "414ce1ffbf64ddd190aa00aa6eb3b2ae21a5e48ac31664cf0a429742b29b8611"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_activity_routes_every_action",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6d6a08321281a5e966e183a9095860fff594b32616af77a506bce51ecf862185",
+   "fix_body": "6d6a08321281a5e966e183a9095860fff594b32616af77a506bce51ecf862185"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_activity_validates_its_request_shape",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d17f400d5298264dc44a324d146da8376136b18831fbb5738e7df43913e02e13",
+   "fix_body": "d17f400d5298264dc44a324d146da8376136b18831fbb5738e7df43913e02e13"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_admission_phase_stops_at_the_run_budget_boundary",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a651e71606e04cfef452debfba29c13176fa851122ed97769f1e80bea3d28093",
+   "fix_body": "a651e71606e04cfef452debfba29c13176fa851122ed97769f1e80bea3d28093"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_an_admission_inside_the_throttle_window_survives_via_its_journal",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "c13f2ccc1f8b7e16843b43d5d559d7a5f11a8851b3342257a2fbd9cfd7b980bf",
+   "fix_body": "c13f2ccc1f8b7e16843b43d5d559d7a5f11a8851b3342257a2fbd9cfd7b980bf"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_an_optional_output_may_be_left_out",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d504639de54a990ca892c3411fc1350515c3533e515803f1d72ea4deb6e65463",
+   "fix_body": "d504639de54a990ca892c3411fc1350515c3533e515803f1d72ea4deb6e65463"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_an_oversized_error_frame_fails_loudly",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e068674e8beb10096782d6ab4e4e5cacd9d90a9f1d105ca12e826058270058b0",
+   "fix_body": "e068674e8beb10096782d6ab4e4e5cacd9d90a9f1d105ca12e826058270058b0"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_an_oversized_reply_is_trimmed_then_failed",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "040a911b52f5a7529468b9269d9d4f42e4078bcc264573faaffb54d97bb96c90",
+   "fix_body": "040a911b52f5a7529468b9269d9d4f42e4078bcc264573faaffb54d97bb96c90"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_an_unhashable_run_id_costs_its_run_alone",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b6ff8795bd8a1bcb6d23e352871b83be6cdfc6fdb8bae7dc0ef6fdc9c85f41d6",
+   "fix_body": "b6ff8795bd8a1bcb6d23e352871b83be6cdfc6fdb8bae7dc0ef6fdc9c85f41d6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_an_unlistable_runs_dir_names_the_loss",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f2b21b170409bf7bc79ccaa83467d4658c3e38a6d74c7204a1f1a337adbf9f25",
+   "fix_body": "f2b21b170409bf7bc79ccaa83467d4658c3e38a6d74c7204a1f1a337adbf9f25"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_an_unlistable_runs_dir_names_the_loss_at_boot",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a836af0c10f277312bc60fe5a30672a41755e95be0d3696c364c432db9bd9fe5",
+   "fix_body": "a836af0c10f277312bc60fe5a30672a41755e95be0d3696c364c432db9bd9fe5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_an_unreadable_snapshot_is_skipped_loudly",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d59d60865f66814b7dd879290d59e1a1f29c2957df0efd5e35ccf89d7c6c1035",
+   "fix_body": "d59d60865f66814b7dd879290d59e1a1f29c2957df0efd5e35ccf89d7c6c1035"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_answer_capture_cap_slices_previews",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5670581d3255f117083b109164690a97ce4581a3eadc8df63e79e86a6b6375fc",
+   "fix_body": "5670581d3255f117083b109164690a97ce4581a3eadc8df63e79e86a6b6375fc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_applies_defaults",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6e440067e5964a9741570e7785c4bc02277bd18ec51f5d8216347df0dcf190d1",
+   "fix_body": "6e440067e5964a9741570e7785c4bc02277bd18ec51f5d8216347df0dcf190d1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_backoff_keeps_collecting_running_children",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d252d585faa5280e4e5733246198ddb35da8799583b2f9d6fef07566c4a20ebc",
+   "fix_body": "d252d585faa5280e4e5733246198ddb35da8799583b2f9d6fef07566c4a20ebc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_both_forms_are_rejected_together",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "803a4218b70b36de069163931aeb8beea5e261c8314f771a1b37782e2578d60e",
+   "fix_body": "803a4218b70b36de069163931aeb8beea5e261c8314f771a1b37782e2578d60e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_budgets_and_retries_and_policies",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5a9078cd674268a3723daaf7152bf638181661db2f0b583626e1a4ad4138dca6",
+   "fix_body": "5a9078cd674268a3723daaf7152bf638181661db2f0b583626e1a4ad4138dca6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_capture_failure_names_the_binding_cap_and_records_the_event",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4e9da45857cd6c3b71667965487b5173c5430e4f0030abe27f783f4e334c8517",
+   "fix_body": "4e9da45857cd6c3b71667965487b5173c5430e4f0030abe27f783f4e334c8517"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_capture_retry_rebinds_a_settle_that_raced_the_answer_capture",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4c692a8f7564eed46d51fe6c2cbf9b58aa620d2aad10eb0cc363a048de160787",
+   "fix_body": "4c692a8f7564eed46d51fe6c2cbf9b58aa620d2aad10eb0cc363a048de160787"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_capture_waits_for_the_settled_workers_answer_handoff",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f5bd6cbed0038d3ac9328a767a67186e4c254b911f8416ce14a714f32e6b8ae2",
+   "fix_body": "f5bd6cbed0038d3ac9328a767a67186e4c254b911f8416ce14a714f32e6b8ae2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_chain",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a899841ad431083a138e08b18b94ce127b77911a582864c6335ed7ee9aab66ec",
+   "fix_body": "a899841ad431083a138e08b18b94ce127b77911a582864c6335ed7ee9aab66ec"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_chain_compiles",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "9260837f750224917701ded32ebd579917c16c57e6941c42994a306ddb6a8096",
+   "fix_body": "9260837f750224917701ded32ebd579917c16c57e6941c42994a306ddb6a8096"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_child_exit_captures_a_provisional_answer_and_marks_needs_verify",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "35c2c74c7a0c792f40d70125914028ee69db72ce5d730bbb215c6eec0e16cd14",
+   "fix_body": "35c2c74c7a0c792f40d70125914028ee69db72ce5d730bbb215c6eec0e16cd14"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_collects_multiple_errors",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "207b29aa7281c03915446da4d5a17c5ae11056cb2d73a01bbec2b74d2d7b8f48",
+   "fix_body": "207b29aa7281c03915446da4d5a17c5ae11056cb2d73a01bbec2b74d2d7b8f48"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_compact_snapshot_sheds_answers_and_carries_the_short_tail",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b2cb4ac0b0b72171a3babf434cd56191088e4f44eea7059d4d3105e1275b165a",
+   "fix_body": "b2cb4ac0b0b72171a3babf434cd56191088e4f44eea7059d4d3105e1275b165a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_compiled_dag_and_handwritten_machine_canonicalize_identically",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "aeb48358de943180a9d1cbd44e7a70cd34728ca161454fe87ea7f0e48c9b8db2",
+   "fix_body": "aeb48358de943180a9d1cbd44e7a70cd34728ca161454fe87ea7f0e48c9b8db2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_concurrent_stop_during_fail_fast_deletes_each_child_once",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e2afae1b9c19f34c455b0b21d6cc0953765e68702a9c849d31c50a321a58e18e",
+   "fix_body": "e2afae1b9c19f34c455b0b21d6cc0953765e68702a9c849d31c50a321a58e18e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_concurrent_stop_runs_one_cancellation_pass",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ea5acac6d2ca70fdf57ef2ae81c20619df5e79619a8b73886dff11ee85d89047",
+   "fix_body": "ea5acac6d2ca70fdf57ef2ae81c20619df5e79619a8b73886dff11ee85d89047"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_configured_name_keeps_the_generated_suffixes_when_disambiguating",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4ad705a1d9446c9ea073bf296da06124c62cfbeaf3a8a0ae2247b1f0ed19f3ad",
+   "fix_body": "4ad705a1d9446c9ea073bf296da06124c62cfbeaf3a8a0ae2247b1f0ed19f3ad"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_configured_name_labels_the_first_instance_run_scoped",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5ee3ff84ed91eaa4748020c6649a50e29536f7bece09d67db4b133d7f4f2e311",
+   "fix_body": "5ee3ff84ed91eaa4748020c6649a50e29536f7bece09d67db4b133d7f4f2e311"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_continue_policy_finishes_remaining_nodes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a3b425470cb66390f999675e94e4d27da387e02e3e53cd912a8bfd580b491cbc",
+   "fix_body": "a3b425470cb66390f999675e94e4d27da387e02e3e53cd912a8bfd580b491cbc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_control_only_dependency_waits_too",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2c07903b4cb0ae79f06ba1b322d34df4f7e35da067bd4c0cad3c2d580010b8cb",
+   "fix_body": "2c07903b4cb0ae79f06ba1b322d34df4f7e35da067bd4c0cad3c2d580010b8cb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_create_factory_refuses_while_disabled",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "fa67d32fd5ec208f8b75b37b29ec5a22976c9be7bcb79ee51933bebeb492e66f",
+   "fix_body": "fa67d32fd5ec208f8b75b37b29ec5a22976c9be7bcb79ee51933bebeb492e66f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_cycle_raises",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "867174972e6ed96ce740a1393d32977d3ec3b87ba96d88aa3be740107bce5cc5",
+   "fix_body": "867174972e6ed96ce740a1393d32977d3ec3b87ba96d88aa3be740107bce5cc5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_cycles_are_legal_when_an_entry_state_exists",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "9e3b2f5cdc7da1a98acb5aa8b1025f96c619a801c7c49925975f9cff946190fb",
+   "fix_body": "9e3b2f5cdc7da1a98acb5aa8b1025f96c619a801c7c49925975f9cff946190fb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_cyclic_machine_validates",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "897eceae616df28cfd99f42eefff2934ed5cf5f69644670219e3a0059880f331",
+   "fix_body": "897eceae616df28cfd99f42eefff2934ed5cf5f69644670219e3a0059880f331"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_daemon_resume_of_an_unknown_run_is_not_a_print_refusal",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "42d194849aa1c4f1ee705312e8362138d0bf06d8922db204e1caac5947e5dd45",
+   "fix_body": "42d194849aa1c4f1ee705312e8362138d0bf06d8922db204e1caac5947e5dd45"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_dag_must_be_an_object",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d0608173ea839866b4c78efdafc846caffc711299de5683b89fa0b92e3abc723",
+   "fix_body": "d0608173ea839866b4c78efdafc846caffc711299de5683b89fa0b92e3abc723"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_dag_wording_without_machine_keys",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6dadb13d5c63514ff20c4caaa47d127e0ad168d25465d1cc7ad704f98a3244bc",
+   "fix_body": "6dadb13d5c63514ff20c4caaa47d127e0ad168d25465d1cc7ad704f98a3244bc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_data_edge_alone_creates_a_transition",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "babb5a075db773cd2daa664ecda58600ceaaa9a57f9be92eec1674415b444f91",
+   "fix_body": "babb5a075db773cd2daa664ecda58600ceaaa9a57f9be92eec1674415b444f91"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_data_edges",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "598a8077846d7c51779b0a96182f89732d33a8cb303a2031423782b8c80ecf31",
+   "fix_body": "598a8077846d7c51779b0a96182f89732d33a8cb303a2031423782b8c80ecf31"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_dead_bridge_keeps_the_milestone_in_the_ledger",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "21ae7396293338e9d9f7f63771ecb9ff1ca83fbda04df978e77dfb673d164fbb",
+   "fix_body": "21ae7396293338e9d9f7f63771ecb9ff1ca83fbda04df978e77dfb673d164fbb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_deduplicates_depends_on_into_one_transition",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "19d243e58793c63dc3fefb12f55f1a2ad89b00b5ee9000318a4991c5904efca8",
+   "fix_body": "19d243e58793c63dc3fefb12f55f1a2ad89b00b5ee9000318a4991c5904efca8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_delete_stays_available_while_disabled",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2bead385a87af9496b0f1f66376cb232608f046ff430d5aee45e6c31c26d0089",
+   "fix_body": "2bead385a87af9496b0f1f66376cb232608f046ff430d5aee45e6c31c26d0089"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_deleting_the_held_child_starts_the_next_state",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": null,
+   "fix_body": "c5ddce78a3e2102126cb80cdcc1bd0d478f0d99e54cb71902f027dc811994868"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_depends_on",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d072dbd9c7dc1247ccde37a8717f69bb98cd5d9e9fd3780af836e7e696f829ad",
+   "fix_body": "d072dbd9c7dc1247ccde37a8717f69bb98cd5d9e9fd3780af836e7e696f829ad"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_depends_on_and_input_edge_dedupe_into_one_transition",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1d5b39ba96f8b797bd88e924978bbb1542742699d99d970c935001e0b2f3068f",
+   "fix_body": "1d5b39ba96f8b797bd88e924978bbb1542742699d99d970c935001e0b2f3068f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_diamond_compiles_the_fan_in_to_one_join_transition",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "14fdd163f41aa9cfd77290b7a420f8ce0d9e69535a943a467ee852ad2f3f86a3",
+   "fix_body": "14fdd163f41aa9cfd77290b7a420f8ce0d9e69535a943a467ee852ad2f3f86a3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_dispatch_rejects_other_payloads",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "8b64d7e0661c2afbfc9a0e493858fe58c6ff1cb250c5ab729f2851a6ad43cb62",
+   "fix_body": "8b64d7e0661c2afbfc9a0e493858fe58c6ff1cb250c5ab729f2851a6ad43cb62"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_does_not_mutate_input",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ed4ac9daa010d95e67e68e5d6c1029db2a19913fbb7b876bad93410835102654",
+   "fix_body": "ed4ac9daa010d95e67e68e5d6c1029db2a19913fbb7b876bad93410835102654"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_duplicate_id_raises",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "af9acc56e4f6ef33ec4c8e107ce4de4e56e7e41dab6df4553fa26c305776a43b",
+   "fix_body": "af9acc56e4f6ef33ec4c8e107ce4de4e56e7e41dab6df4553fa26c305776a43b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_duplicate_node_ids",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d6cb1224f90da7e0bc4a32745c0cbd1e3498eb9a9214bde3bdd7b3921f69a32e",
+   "fix_body": "d6cb1224f90da7e0bc4a32745c0cbd1e3498eb9a9214bde3bdd7b3921f69a32e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_duplicate_state_ids",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1a14422995859af59ae02226320928522efe973c941648a69e8ac36c1f209970",
+   "fix_body": "1a14422995859af59ae02226320928522efe973c941648a69e8ac36c1f209970"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_each_settled_childs_background_work_hold_is_announced",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": null,
+   "fix_body": "6f2cbb2389f50de66b35304f1d34e7d0a81e2c8a8f4236188e349a00c8832a5e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_emit_accepts_an_output_named_self",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4ddd5c7d4659e91071b554a25eb5b08c2be7d1249679fcaabca516938f9de6db",
+   "fix_body": "4ddd5c7d4659e91071b554a25eb5b08c2be7d1249679fcaabca516938f9de6db"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_emit_python_states_pass_the_contract_check",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4f11ac53d236d083dfe68493585e75ffb66a87dc012b4dc426f94878b98698fb",
+   "fix_body": "4f11ac53d236d083dfe68493585e75ffb66a87dc012b4dc426f94878b98698fb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_emit_sends_paths_as_strings_and_names_wrong_fields",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d1ec7aefc5949ebf3405b25d2e92fdecbafff307b5990450db127d63eda26abe",
+   "fix_body": "d1ec7aefc5949ebf3405b25d2e92fdecbafff307b5990450db127d63eda26abe"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_emit_sends_the_kernel_current_directory",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5b00171dce3f9a010c152827ed55a4f2ec9f12396ae6de3eff9790d04b39601e",
+   "fix_body": "5b00171dce3f9a010c152827ed55a4f2ec9f12396ae6de3eff9790d04b39601e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_empty_settings_refuse_run_with_the_exact_message",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2339d405abe6215a57a553882309c0d427872e3278d97a817ff743734f8941df",
+   "fix_body": "2339d405abe6215a57a553882309c0d427872e3278d97a817ff743734f8941df"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_entry_ids_that_are_not_machine_names_are_rejected",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "12576bf6118238c6f5e8f812ef889fd4c8cbe6ead89f4a4d2c1bb1ffb09d1018",
+   "fix_body": "12576bf6118238c6f5e8f812ef889fd4c8cbe6ead89f4a4d2c1bb1ffb09d1018"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_entry_state_inputs_must_be_optional",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3f04ce91ba2889e117fbabd4654b3210b52255810683a6821e69daebaef45ddf",
+   "fix_body": "3f04ce91ba2889e117fbabd4654b3210b52255810683a6821e69daebaef45ddf"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_entry_state_required",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "06e787f3a9cdd57616b45f10b730f79e440c931d2dec9b87fe86e82a1eced414",
+   "fix_body": "06e787f3a9cdd57616b45f10b730f79e440c931d2dec9b87fe86e82a1eced414"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_escalate_pause_spends_no_downstream_entry",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "56dc0b85f34b5e6ab52c4d831d15701ede8db7b8baa8c6971baba809e1946bf0",
+   "fix_body": "56dc0b85f34b5e6ab52c4d831d15701ede8db7b8baa8c6971baba809e1946bf0"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_escalate_resume_readmits_the_failed_entry",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "68d98f11a464af0590c9c07b4514a4f2d41e0558c32449a32ef44e014bbb2e39",
+   "fix_body": "68d98f11a464af0590c9c07b4514a4f2d41e0558c32449a32ef44e014bbb2e39"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_executor_failure_stops_its_python_processes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4171f1c3bd9914fc990232672cf973c357f1b47bb795aba88e9220175384fd40",
+   "fix_body": "4171f1c3bd9914fc990232672cf973c357f1b47bb795aba88e9220175384fd40"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_explicit_empty_depends_on_still_enters",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "9aecbd67a1d011fbc60d62cb5b10c9bc86d96aad66ada1c16b4c38ed61028d19",
+   "fix_body": "9aecbd67a1d011fbc60d62cb5b10c9bc86d96aad66ada1c16b4c38ed61028d19"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_explicit_null_typed_fields_are_rejected_not_defaulted",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6e39dd7a96c14760b30416853838cfefb0d938a62170e22d812d7167d924e59a",
+   "fix_body": "6e39dd7a96c14760b30416853838cfefb0d938a62170e22d812d7167d924e59a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_export_refuses_a_symlinked_target_without_following_it",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5a51e35e1b762f1cb081445ea37be1e0d35a303a7ea0f5d4f8fc562bf4fe1877",
+   "fix_body": "5a51e35e1b762f1cb081445ea37be1e0d35a303a7ea0f5d4f8fc562bf4fe1877"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_export_rejects_invalid_specs",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7628fb3866f69890b62a41e3150c648e5ee05e08d931644d6fbe559b5764f762",
+   "fix_body": "7628fb3866f69890b62a41e3150c648e5ee05e08d931644d6fbe559b5764f762"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_exports_a_runs_canonical_machine",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7e80b8395e3a6d94f362f36d754d7aa9cf01244d794a2d6976225291674ba5b5",
+   "fix_body": "7e80b8395e3a6d94f362f36d754d7aa9cf01244d794a2d6976225291674ba5b5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_exports_a_stored_entry_spec_byte_pretty",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b7278eec05c817b11962f8a8afa1af253dea81ed06a5c556b308e64fb09c0b96",
+   "fix_body": "b7278eec05c817b11962f8a8afa1af253dea81ed06a5c556b308e64fb09c0b96"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_factory_entry_updates_refuse_while_disabled",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d72a35ab894916395395fcf23a06f2012648275f2e30a9b27e8993c43655a3c7",
+   "fix_body": "d72a35ab894916395395fcf23a06f2012648275f2e30a9b27e8993c43655a3c7"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_factory_help_returns_the_full_reference",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1f9e2ba899f294b61ab1449d70f6446171e7359e2585cea0dd1ac72c8275b1ec",
+   "fix_body": "1f9e2ba899f294b61ab1449d70f6446171e7359e2585cea0dd1ac72c8275b1ec"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_fail_fast_cancels_running_children",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6a9cf57bb78abbd2f929945c4972033928f0683e48d77669ff71dbef32d6382e",
+   "fix_body": "6a9cf57bb78abbd2f929945c4972033928f0683e48d77669ff71dbef32d6382e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_failed_calls_retry_then_apply_the_failure_policy",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "0154a8bcebe11669fc4ada4f1055aa96038ba7fa9644a3af8b1d705b18dbe24e",
+   "fix_body": "0154a8bcebe11669fc4ada4f1055aa96038ba7fa9644a3af8b1d705b18dbe24e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_failed_delete_keeps_stop_incomplete_and_actor_owned",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "713a176aca9edb06b1a7ab15a3ae1b1f221b32a6f1f5419ec8bc59f6849e7d80",
+   "fix_body": "713a176aca9edb06b1a7ab15a3ae1b1f221b32a6f1f5419ec8bc59f6849e7d80"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_failed_infra_retirement_blocks_resume_replacement",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5c4460b5c38639bc477841083a3ac90ec98648ce32251686c486ed7fe0293393",
+   "fix_body": "5c4460b5c38639bc477841083a3ac90ec98648ce32251686c486ed7fe0293393"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_fan_in_waits_for_every_parent_across_batches",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "22744c7886f9e505e453cf02d5f70f88e8328d201c9669f5da49b3880855174b",
+   "fix_body": "22744c7886f9e505e453cf02d5f70f88e8328d201c9669f5da49b3880855174b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "748d5f5996187e0b0415033c63dd3e83c54fed68c1bacd6bc868822a3ff479ed",
+   "fix_body": "748d5f5996187e0b0415033c63dd3e83c54fed68c1bacd6bc868822a3ff479ed"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach_children_count_against_the_run_max_children_budget",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "909d54ec843071708f64943ad3381cd4b729aa7d97b6ef3d800255a697453069",
+   "fix_body": "909d54ec843071708f64943ad3381cd4b729aa7d97b6ef3d800255a697453069"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach_expands_clamped_instances",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "701d245a68628ba34c4002f9c12220c0644291610ab7d2ea9096f81576f9f849",
+   "fix_body": "701d245a68628ba34c4002f9c12220c0644291610ab7d2ea9096f81576f9f849"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach_failure_never_admits_queued_siblings_and_waits_for_running_ones",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "67509116349496beb9cc630523a4d071f38d3e61f0e3474e0aef2031c13a50f0",
+   "fix_body": "67509116349496beb9cc630523a4d071f38d3e61f0e3474e0aef2031c13a50f0"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach_mixed_instances_continue_finishes_with_node_error",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "75c478ea6638e720280d034e06f43d08488309db80774c1a343577b73c02ad14",
+   "fix_body": "75c478ea6638e720280d034e06f43d08488309db80774c1a343577b73c02ad14"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach_mixed_instances_escalate_pauses",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a7ae444875508ca701cdec8026dc532aee0bc2da5f17aa601ccf8bb919cf94cb",
+   "fix_body": "a7ae444875508ca701cdec8026dc532aee0bc2da5f17aa601ccf8bb919cf94cb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach_mixed_instances_fail_fast_cancels_siblings",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7950e8658e245ef6977f6567857df53ea0af1f9a0a7c95ce9ddb488754abfcf0",
+   "fix_body": "7950e8658e245ef6977f6567857df53ea0af1f9a0a7c95ce9ddb488754abfcf0"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach_rules",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4f2737d00cef5ab1189bfb7cdb79334ee02911353fdaeec2945651eefbdd66f4",
+   "fix_body": "4f2737d00cef5ab1189bfb7cdb79334ee02911353fdaeec2945651eefbdd66f4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach_sibling_failure_after_terminal_entry_settles_without_retry",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3587cce42dd38f0d09848f5cc8a635fe8d847cc1c4caf70bc5fe554e1b323011",
+   "fix_body": "3587cce42dd38f0d09848f5cc8a635fe8d847cc1c4caf70bc5fe554e1b323011"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_foreach_zero_items_marks_node_done",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "53cf147ea07924b036aa88993ee501609e737cd612bb20d55fab9ee68914a7c4",
+   "fix_body": "53cf147ea07924b036aa88993ee501609e737cd612bb20d55fab9ee68914a7c4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_fully_cyclic_dag_compiles_to_a_machine_without_entry_states",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "58bc3d6459c98d44d4e9eaf95cf3797ef9e7dd82972b31099e4f0544e72a4153",
+   "fix_body": "58bc3d6459c98d44d4e9eaf95cf3797ef9e7dd82972b31099e4f0544e72a4153"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_graph_and_watch_refuse_with_the_exact_message",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "76767992d5f487c48aab1a5a02e39fac988e4a4e4c83bc74d021a1da81855792",
+   "fix_body": "76767992d5f487c48aab1a5a02e39fac988e4a4e4c83bc74d021a1da81855792"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_graph_fuses_structure_and_live_state",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "069837669f94c55b80c86f3dc70f761ec26ff5a6a7af866e28dbc7a35e9d9517",
+   "fix_body": "069837669f94c55b80c86f3dc70f761ec26ff5a6a7af866e28dbc7a35e9d9517"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_graph_is_status_data_plus_the_static_graph",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7285a7e654ee5fef5ea482ae3beba6ee5b996b0e93d6197a789609afb13e97e7",
+   "fix_body": "7285a7e654ee5fef5ea482ae3beba6ee5b996b0e93d6197a789609afb13e97e7"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_graph_keeps_a_failed_foreach_entrys_stage_active_while_siblings_run",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b79c504a95817972e497adc70aa3391be46b9bbdd0b0ea6896bb659962e7ef5b",
+   "fix_body": "b79c504a95817972e497adc70aa3391be46b9bbdd0b0ea6896bb659962e7ef5b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_graph_lists_every_live_run_and_marks_active_nodes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a61ffb055ee047bba9201670bf2feca116f1e97a07bfa6833a32eb5cbad00e55",
+   "fix_body": "a61ffb055ee047bba9201670bf2feca116f1e97a07bfa6833a32eb5cbad00e55"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_graph_machine_carries_the_declared_run_limits",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "425930591d29323cd43e3fd6bb9c0acee933756b0681825c59ed4480a030c482",
+   "fix_body": "425930591d29323cd43e3fd6bb9c0acee933756b0681825c59ed4480a030c482"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_graph_nodes_carry_per_stage_agent_counts",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "edd3e65f551b10e56e790a07868cbd29bf48edffa5ac305f5024fbda3c958fc3",
+   "fix_body": "edd3e65f551b10e56e790a07868cbd29bf48edffa5ac305f5024fbda3c958fc3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_graph_of_a_stored_spec_returns_the_static_structure",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2ad052fb417a01a9ab4301005e9b1ee0738b1fdbf3c19cf419e295834b2cab9d",
+   "fix_body": "2ad052fb417a01a9ab4301005e9b1ee0738b1fdbf3c19cf419e295834b2cab9d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_graph_transition_from_lists_are_snapshot_owned",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "02c76772bbf8f8017f453520754a4722f17db46bb96c4a6c80f24335eeead284",
+   "fix_body": "02c76772bbf8f8017f453520754a4722f17db46bb96c4a6c80f24335eeead284"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_guard_primitives_json_strict_and_defensive",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "fc30ee4a1dc4c5874350c1da95d76358f5934f317123040cdbe692c5f75a4d10",
+   "fix_body": "fc30ee4a1dc4c5874350c1da95d76358f5934f317123040cdbe692c5f75a4d10"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_guard_rules",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "09c91d5ca7ca56312f02d7f378b1971c380fe064b42ec87dc6ce34d56053404f",
+   "fix_body": "09c91d5ca7ca56312f02d7f378b1971c380fe064b42ec87dc6ce34d56053404f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_guard_value_cycles_reject_without_exhausting_the_stack",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "85160f167f799143e2c73d948a87adcc7bd3aba0e50958beb58bea660cd04fa7",
+   "fix_body": "85160f167f799143e2c73d948a87adcc7bd3aba0e50958beb58bea660cd04fa7"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_guard_value_depth_rejects_without_exhausting_the_stack",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6b1e166e276b0355f875321d2653e407d05df61d4e0b44061605c09b6dccecac",
+   "fix_body": "6b1e166e276b0355f875321d2653e407d05df61d4e0b44061605c09b6dccecac"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_guard_value_object_keys_must_be_strings",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "0b21a829fa35ae4ff6847b4dc2f29119838d85806601b619b0a7ec9bad90609d",
+   "fix_body": "0b21a829fa35ae4ff6847b4dc2f29119838d85806601b619b0a7ec9bad90609d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_guard_values_must_be_finite",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "79761347a593d5db1abe5e9767821684bf0fcfc59d71bc5bddf4e519d827157b",
+   "fix_body": "79761347a593d5db1abe5e9767821684bf0fcfc59d71bc5bddf4e519d827157b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_happy_path_respects_effective_dependencies",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "14974baec1441b0fd231ffb5b403f4ad48663b1ba14aabd5d1f5be71affe51a3",
+   "fix_body": "14974baec1441b0fd231ffb5b403f4ad48663b1ba14aabd5d1f5be71affe51a3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_help_advertises_only_calls_the_namespace_has",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "63e4100162c5743233ac8efc53635ba16e1a5ab8f05a6d8fce24478a32679fe9",
+   "fix_body": "63e4100162c5743233ac8efc53635ba16e1a5ab8f05a6d8fce24478a32679fe9"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_help_answers_while_disabled",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "16380d096c4c9510b12aea1e2c88aede9bd8cfe7e5ce880c9cc4cd5911ce6b8c",
+   "fix_body": "16380d096c4c9510b12aea1e2c88aede9bd8cfe7e5ce880c9cc4cd5911ce6b8c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_inline_subagent_name_disambiguates_reentry_and_foreach",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7f80d3c973b8038cb43524f6e05746c8357666ae0f415656565dc610ad062a49",
+   "fix_body": "7f80d3c973b8038cb43524f6e05746c8357666ae0f415656565dc610ad062a49"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_inline_subagent_name_labels_the_spawned_child",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "618328b32d8d53049d40d1060566aff0fef8bf9c32b5a5d86f9aa8efa64bdfde",
+   "fix_body": "618328b32d8d53049d40d1060566aff0fef8bf9c32b5a5d86f9aa8efa64bdfde"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_inline_subagent_name_length_and_uniqueness",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "cfce753077f8902991d0d040922f9af9b6a3f447ce1d5939d41a899d8684fc69",
+   "fix_body": "cfce753077f8902991d0d040922f9af9b6a3f447ce1d5939d41a899d8684fc69"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_input_cannot_read_from_resident_state",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ffaf903ce72dd5123ffef797aaaddfd1fd970d473e003aa1a9a4968c5e0ffb84",
+   "fix_body": "ffaf903ce72dd5123ffef797aaaddfd1fd970d473e003aa1a9a4968c5e0ffb84"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_input_output_ports",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ec823f086b645f5f4e5c4f408285fc306b64cf51140778aab467259408e924a2",
+   "fix_body": "ec823f086b645f5f4e5c4f408285fc306b64cf51140778aab467259408e924a2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_invalid_dag_returns_errors_without_a_machine",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "8554c68c129ed60cc2bbdfcae0f72eaec467655bf0add3d9e28dc50d1af3220b",
+   "fix_body": "8554c68c129ed60cc2bbdfcae0f72eaec467655bf0add3d9e28dc50d1af3220b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_join_transitions_from_a_list",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b3bc5968a3cc83581053c78c31e8f99792da3d5ef967fe84b4e31ced829a9458",
+   "fix_body": "b3bc5968a3cc83581053c78c31e8f99792da3d5ef967fe84b4e31ced829a9458"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_json_input_falls_back_to_whole_text",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a1e418fa63b779372173457f0512dbbf8a857ed7e25ab7c75500e03f82a61f02",
+   "fix_body": "a1e418fa63b779372173457f0512dbbf8a857ed7e25ab7c75500e03f82a61f02"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_json_input_prefers_fenced_block",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "db7d53639c4157adc27c3d85df8b6d6a45d38582e49c7b9657a5999075090d4f",
+   "fix_body": "db7d53639c4157adc27c3d85df8b6d6a45d38582e49c7b9657a5999075090d4f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_json_output_binds_from_a_plain_text_tail_settle",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "82517275f204825cc04ae03c946dc0a55efeea722e5401cef1fa0a2103bf2a23",
+   "fix_body": "82517275f204825cc04ae03c946dc0a55efeea722e5401cef1fa0a2103bf2a23"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_json_output_binds_from_terminal_bare_and_dirty_tails",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3b5b02f4af5763b109a5a008e0b9ea15836ba3a16439d337e151180836092084",
+   "fix_body": "3b5b02f4af5763b109a5a008e0b9ea15836ba3a16439d337e151180836092084"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_json_output_binds_from_the_fence_that_carries_the_port",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "97b6a10ce5f48b1d7d1beec357e5eca4a7517454625c036912c993434c646e86",
+   "fix_body": "97b6a10ce5f48b1d7d1beec357e5eca4a7517454625c036912c993434c646e86"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_json_output_longer_than_the_preview_cap_binds_from_the_full_answer",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "269f2525a723c72f85666acd2bef461df96b35fa5a4d744ce6e661acf9fe8b62",
+   "fix_body": "269f2525a723c72f85666acd2bef461df96b35fa5a4d744ce6e661acf9fe8b62"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_last_fired_marks_the_recently_fired_edges",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ce38c342b316db524d5f697bceb4974156a8fa6262af50a675c7d0898dbf10f4",
+   "fix_body": "ce38c342b316db524d5f697bceb4974156a8fa6262af50a675c7d0898dbf10f4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_late_sibling_exit_after_terminal_entry_still_marks_needs_verify",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "333c06c66de54b2ae314236b9a80322e51f5ddc275d142b0456b6d7e470257f8",
+   "fix_body": "333c06c66de54b2ae314236b9a80322e51f5ddc275d142b0456b6d7e470257f8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_lifecycle",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "60c3e2b96e0c4c7586ffe117a6b11ce7a67562d0af3b4e0aa6ed043c523b4369",
+   "fix_body": "60c3e2b96e0c4c7586ffe117a6b11ce7a67562d0af3b4e0aa6ed043c523b4369"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_long_state_ids_disambiguate_with_a_digest",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e38c1523376cf90922eafa30436b25d65fe8324b242a128ef94ed1017d9ff429",
+   "fix_body": "e38c1523376cf90922eafa30436b25d65fe8324b242a128ef94ed1017d9ff429"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_long_state_ids_spawn_distinct_sibling_names",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5f2f1647f31b1013dd471a76791eff78f704df2b2b8c186930f187bcf4232b98",
+   "fix_body": "5f2f1647f31b1013dd471a76791eff78f704df2b2b8c186930f187bcf4232b98"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_fan_out_from_one_settle_fires_all",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3caa786e262d254eba10e81dc256b242d54b9a6bc394b7a256073a42b911ec70",
+   "fix_body": "3caa786e262d254eba10e81dc256b242d54b9a6bc394b7a256073a42b911ec70"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_form_canonicalization",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b9ffd54b01fee4bdb2a3c155019a902deca6e9ca1ff783cea87f29a5b4d93c98",
+   "fix_body": "b9ffd54b01fee4bdb2a3c155019a902deca6e9ca1ff783cea87f29a5b4d93c98"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_guard_switch_fires_only_the_matching_branch",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "41ac2a55118e48bffd39fc104f4243eb43c376691b8a532aa5afd76dac1f1325",
+   "fix_body": "41ac2a55118e48bffd39fc104f4243eb43c376691b8a532aa5afd76dac1f1325"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_guards_compare_json_strictly",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5aa40589bffd38ade7c7db81c2499e4bceb4ca8566fdf2ac52dd20fda62ae63e",
+   "fix_body": "5aa40589bffd38ade7c7db81c2499e4bceb4ca8566fdf2ac52dd20fda62ae63e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_join_paused_at_max_transitions_fires_after_resume",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b04c9f1f73bd4410cc837ce58f11c54d338d21685612f79e531284ab505fc409",
+   "fix_body": "b04c9f1f73bd4410cc837ce58f11c54d338d21685612f79e531284ab505fc409"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_loop_back_into_entry_state_binds_null_then_the_real_settle",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "46258bcc5ead2db0b6fb93a88b23dfe17da9323bbe48f510ebb48d76120b4641",
+   "fix_body": "46258bcc5ead2db0b6fb93a88b23dfe17da9323bbe48f510ebb48d76120b4641"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_max_entries_blocked_transition_quiesces_done",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "523a4f9a99bdc3768e8188d41be6c3be1094d08cf69e6d285ac306c027e32120",
+   "fix_body": "523a4f9a99bdc3768e8188d41be6c3be1094d08cf69e6d285ac306c027e32120"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_max_transitions_pause_mid_settle_does_not_refire_on_resume",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7a90293ec782a1771de2c1f2897e1218d29339b90b1a2c008161885313fdee47",
+   "fix_body": "7a90293ec782a1771de2c1f2897e1218d29339b90b1a2c008161885313fdee47"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_max_transitions_pauses_once_then_resumes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1c59b55377a0142a25f831cac2ee919ec8e73d5d00f916ee44a569d8e55e350e",
+   "fix_body": "1c59b55377a0142a25f831cac2ee919ec8e73d5d00f916ee44a569d8e55e350e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_must_be_an_object",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2a1a3cdc981729b3a6ffe7218a44ed78ae806537943c0f4e515ccdad643bbb1d",
+   "fix_body": "2a1a3cdc981729b3a6ffe7218a44ed78ae806537943c0f4e515ccdad643bbb1d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_optional_foreach_over_an_errored_source_expands_empty",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "fae8c64ff3fbd8fff7a3df3e15aa9a1ce4a6822feb8c4c36cdd6972c2694219a",
+   "fix_body": "fae8c64ff3fbd8fff7a3df3e15aa9a1ce4a6822feb8c4c36cdd6972c2694219a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_optional_foreach_over_expands_empty_then_the_real_settle",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "cb2812dd73f55dd8f52b4d87ed836520534d3e947d24d13d313122e84069c277",
+   "fix_body": "cb2812dd73f55dd8f52b4d87ed836520534d3e947d24d13d313122e84069c277"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_optional_input_binds_null_then_the_real_settle",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "406ceeab614395f189b641b64ce8d73f36a19c29d6ca3575da15e1cc7b4a6487",
+   "fix_body": "406ceeab614395f189b641b64ce8d73f36a19c29d6ca3575da15e1cc7b4a6487"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_optional_input_over_a_failed_json_capture_binds_the_null_sentinel",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5b14ad28811af9cb79fe1d401f26bb47ccce1ac060845dfd6fda2f667b36b386",
+   "fix_body": "5b14ad28811af9cb79fe1d401f26bb47ccce1ac060845dfd6fda2f667b36b386"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_optional_input_over_a_settled_source_with_no_captured_value_binds_the_null_sentinel",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "929c5f779847bc86b8f5efa73c584f5a08228013d0422556bb5517bfd471b46e",
+   "fix_body": "929c5f779847bc86b8f5efa73c584f5a08228013d0422556bb5517bfd471b46e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_optional_input_over_an_errored_source_binds_the_null_sentinel",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "227f1f02f6a3db19fe6dbc40c88544913438def9291b44444e7883c2c5378506",
+   "fix_body": "227f1f02f6a3db19fe6dbc40c88544913438def9291b44444e7883c2c5378506"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_required_input_over_an_errored_source_fails_the_dependent_entry",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "0b9586e581acc24d76e528c852a342927ec6107f9d58c17188ba048b4742457a",
+   "fix_body": "0b9586e581acc24d76e528c852a342927ec6107f9d58c17188ba048b4742457a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_self_loop_reenters_until_guard_fails",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "00e66d9f2728658837afd0e6dee4c6307e157e8e31d67714f3db5a260217bb22",
+   "fix_body": "00e66d9f2728658837afd0e6dee4c6307e157e8e31d67714f3db5a260217bb22"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_stall_fails_with_the_pending_entry_reason",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5da7e59dc0558f7f32e60391e8709cd76ea51788d062cfae38919743a967890a",
+   "fix_body": "5da7e59dc0558f7f32e60391e8709cd76ea51788d062cfae38919743a967890a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_three_round_review_loop",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f13bafe13553f24a3c55bf31df5f5d03370a44e059b50a7294ebf11d0a555c03",
+   "fix_body": "f13bafe13553f24a3c55bf31df5f5d03370a44e059b50a7294ebf11d0a555c03"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_machine_wins_when_states_or_transitions_present",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "8e536ad1c8167c094555f007e208459aa2981a64be314148de0a1bdfb8f88a6a",
+   "fix_body": "8e536ad1c8167c094555f007e208459aa2981a64be314148de0a1bdfb8f88a6a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_malformed_nodes_raise",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d3caff0f734084b2a2800bb3b20b6f6a7bafc3fa6c1d7113c29b79472d2b7b04",
+   "fix_body": "d3caff0f734084b2a2800bb3b20b6f6a7bafc3fa6c1d7113c29b79472d2b7b04"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_many_duplicate_outputs_report_once",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f6a832a3f7c383911af659732ed46e27ab0eab51d73f79af51e03646ac73a81b",
+   "fix_body": "f6a832a3f7c383911af659732ed46e27ab0eab51d73f79af51e03646ac73a81b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_many_inputs_from_one_source_validate_in_linear_time",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4288761feb35a0efb6653ba781d6cc2b639dd3cebfffb7ebfa39478d21f663b2",
+   "fix_body": "4288761feb35a0efb6653ba781d6cc2b639dd3cebfffb7ebfa39478d21f663b2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_many_outputs_validate_in_linear_time",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7c4a7c8ccd2ea176d5a26ff0b70b25fe39cfe59289987a9d657329c4977ec109",
+   "fix_body": "7c4a7c8ccd2ea176d5a26ff0b70b25fe39cfe59289987a9d657329c4977ec109"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_max_transitions_defaults_to_ten_per_state",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4ae2c2bb98356bd6525c47541c0511dfab435fd5316e6c403b66a21eb44edcb6",
+   "fix_body": "4ae2c2bb98356bd6525c47541c0511dfab435fd5316e6c403b66a21eb44edcb6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_milestone_notices_carry_validated_payloads",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "443bc388f23f333157c429a0d1ea2fb2d1dcd9e8ef1b6ad39e1718b12b8b888c",
+   "fix_body": "443bc388f23f333157c429a0d1ea2fb2d1dcd9e8ef1b6ad39e1718b12b8b888c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_missing_answer_capture_has_a_bounded_poll_window",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "63f2be9d9a3ce554243bff8cae402ef0bd2bfb1c5c38127825b5e1fd3984d1ba",
+   "fix_body": "63f2be9d9a3ce554243bff8cae402ef0bd2bfb1c5c38127825b5e1fd3984d1ba"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_missing_dependency_raises",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d4f1ab9fe18cf3d330af5db9d519a239c44b6148d1c979958616fd412aa084b1",
+   "fix_body": "d4f1ab9fe18cf3d330af5db9d519a239c44b6148d1c979958616fd412aa084b1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_missing_or_wrong_typed_settings_read_as_disabled",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3a2784b3d379b4a302801e3bf7e837451c0618bc75b93d49f250408df290872a",
+   "fix_body": "3a2784b3d379b4a302801e3bf7e837451c0618bc75b93d49f250408df290872a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_multiline_entry_content_exports_as_one_line",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ccadefe9db2b931817ded47df877cde87f3985038475786911a5f987776b687b",
+   "fix_body": "ccadefe9db2b931817ded47df877cde87f3985038475786911a5f987776b687b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_node_budget_marks_attempt_failed",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "39850da3bc2d212adedff2232d66d4e8d9c22ef04514ff3360a75d86428e2b86",
+   "fix_body": "39850da3bc2d212adedff2232d66d4e8d9c22ef04514ff3360a75d86428e2b86"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_node_failure_policy",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5304d9eaa70cc1ec2da53a1cea3fbf187eff59cf7fb98ffed5a48afd65c8abba",
+   "fix_body": "5304d9eaa70cc1ec2da53a1cea3fbf187eff59cf7fb98ffed5a48afd65c8abba"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_node_ids",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "44c7fc5edd7edd40cb8f0fc6619a2798601ca8ce4e590f28e92fe12b8e0c5c4b",
+   "fix_body": "44c7fc5edd7edd40cb8f0fc6619a2798601ca8ce4e590f28e92fe12b8e0c5c4b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_nodes_required_and_must_be_a_list",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "14d2d1885c0991f9ca4f4b20025d318565e720dfff2016d060f272d62d7b4886",
+   "fix_body": "14d2d1885c0991f9ca4f4b20025d318565e720dfff2016d060f272d62d7b4886"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_non_object_specs_reject_with_dag_wording",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "94bbea6c83d5520c4d0b8815f27b56db0c43c16a302caf2ccafc76d458b08a41",
+   "fix_body": "94bbea6c83d5520c4d0b8815f27b56db0c43c16a302caf2ccafc76d458b08a41"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_optional_input_flag",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "12567efb4bb543af0490c25f66b98a538d0b5fe102ace6ce38830db9a6deb374",
+   "fix_body": "12567efb4bb543af0490c25f66b98a538d0b5fe102ace6ce38830db9a6deb374"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_optional_input_waits_for_a_live_upstream_before_spawning",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3519960bb5f0f2dfc290a123a72f923fb4f3011dfb460589e7be1fee5f6148eb",
+   "fix_body": "3519960bb5f0f2dfc290a123a72f923fb4f3011dfb460589e7be1fee5f6148eb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_output_repair_waits_for_background_task_work",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b51a6936623d1d47a4c34154b450eb38ba185c61ed459d3264f0af592fdf690f",
+   "fix_body": "b51a6936623d1d47a4c34154b450eb38ba185c61ed459d3264f0af592fdf690f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_outputs_come_from_emit_and_reach_the_next_state",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b74fa471ae3c683c0ab6fa7faa340b9efdfcac942d85e84c53f91fa00c763f5e",
+   "fix_body": "b74fa471ae3c683c0ab6fa7faa340b9efdfcac942d85e84c53f91fa00c763f5e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_outside_a_factory_child_the_error_says_so",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "84d41bc0322799caba15be4c0d578057dd4a94a141d63b5a6232174b7174154f",
+   "fix_body": "84d41bc0322799caba15be4c0d578057dd4a94a141d63b5a6232174b7174154f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_params",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "0e784f2bb906b4dbd9b3bc0820561051f2c86420032bf2ec730ef1c795946127",
+   "fix_body": "0e784f2bb906b4dbd9b3bc0820561051f2c86420032bf2ec730ef1c795946127"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_params_need_a_machine_directory",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "44938f5c0f8f31950b931c4a6d1d66a2079529b2d07ba22524b3d101bd813afc",
+   "fix_body": "44938f5c0f8f31950b931c4a6d1d66a2079529b2d07ba22524b3d101bd813afc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_paused_collect_batch_preserves_the_free_infra_respawn",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3cac60b3844b9a0169d13a0703bfdf5120e294f7aada36904066e72cd5dfaefd",
+   "fix_body": "3cac60b3844b9a0169d13a0703bfdf5120e294f7aada36904066e72cd5dfaefd"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_paused_run_status_carries_the_last_error_and_remedy",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "80babe7623507caf3889254936d444314d8eedb343bb62581d8778653bd02dfd",
+   "fix_body": "80babe7623507caf3889254936d444314d8eedb343bb62581d8778653bd02dfd"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_persisted_runs_rearm_at_boot_without_a_factory_call",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "9d06fd624fd0d82ebf5fbbcf284aab4d36efecd6a7b9f10db2f3f47391c6ebba",
+   "fix_body": "9d06fd624fd0d82ebf5fbbcf284aab4d36efecd6a7b9f10db2f3f47391c6ebba"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_port_rules",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f5b8f8fc4f17da7ba9daaf0e452bd24e61081aa73bf63d3c4661cc091b1429fb",
+   "fix_body": "f5b8f8fc4f17da7ba9daaf0e452bd24e61081aa73bf63d3c4661cc091b1429fb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_preserves_explicit_values",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "127a4ec12dca3bc9b96d8d59fb060c0c8774be1e69c6c031066e4185408412b0",
+   "fix_body": "127a4ec12dca3bc9b96d8d59fb060c0c8774be1e69c6c031066e4185408412b0"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_propagation_binds_answer_into_prompt",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "75412a8d67df253e9682600148beaf555626960cb992269e8471200904fdc835",
+   "fix_body": "75412a8d67df253e9682600148beaf555626960cb992269e8471200904fdc835"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_python_states",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a7a10f1209eb0549b0c6e723f3dc9c43b147130f29ab9f240311a4262497c9fc",
+   "fix_body": "a7a10f1209eb0549b0c6e723f3dc9c43b147130f29ab9f240311a4262497c9fc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_python_states_route_and_bind_like_agent_states",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "9280ce3a27c2e54bbd4ad13898ffc382a9e2a85b571e8a6c235c817330de0cf3",
+   "fix_body": "9280ce3a27c2e54bbd4ad13898ffc382a9e2a85b571e8a6c235c817330de0cf3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_raises_with_joined_errors_on_invalid_input",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "19876861b3e520cdd941c5d844252e354a9cb9ef0b009e7c9a0934bd050cdea6",
+   "fix_body": "19876861b3e520cdd941c5d844252e354a9cb9ef0b009e7c9a0934bd050cdea6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_rate_limit_at_admission_defers_to_backoff",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a6c086ecbcca78c57b96bea81dfc629bdb444fcb4733beb24e831160b8554165",
+   "fix_body": "a6c086ecbcca78c57b96bea81dfc629bdb444fcb4733beb24e831160b8554165"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_rate_limit_backoff_exhaustion_fails_node",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b09b9046586807c64ca7ed9c745b559b34a5506af0148f33f0095eaf2ca1c290",
+   "fix_body": "b09b9046586807c64ca7ed9c745b559b34a5506af0148f33f0095eaf2ca1c290"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_render_generates_contract_prose_from_both_forms",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "659ec5869e36278c5262f52a8d92847587ef1d2174d938a6a9c3de5c874811db",
+   "fix_body": "659ec5869e36278c5262f52a8d92847587ef1d2174d938a6a9c3de5c874811db"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_render_is_byte_stable_and_round_trips",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "44ffceafdb58519abb6eb294cdc256edad404d0d9acab3d63b0e75b690a7ed6c",
+   "fix_body": "44ffceafdb58519abb6eb294cdc256edad404d0d9acab3d63b0e75b690a7ed6c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_render_pretty_json_is_two_space_indented",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "fb5fc78bdd05a88780d5886c3a3c6909f18a897bba4cb368f1610b8e275aa108",
+   "fix_body": "fb5fc78bdd05a88780d5886c3a3c6909f18a897bba4cb368f1610b8e275aa108"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_render_quotes_non_plain_values",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "29a229f0d430065e1760866c8741df3145eb8fcd90e2102ec7778fd0978e85e8",
+   "fix_body": "29a229f0d430065e1760866c8741df3145eb8fcd90e2102ec7778fd0978e85e8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_required_self_input_is_rejected_optional_stays_the_loop_form",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "87703d866d8e396242df57ca3340dd8db1746693a149f971cabb2cf5e58dc2ab",
+   "fix_body": "87703d866d8e396242df57ca3340dd8db1746693a149f971cabb2cf5e58dc2ab"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_in_flight_stall_fails_the_run_instead_of_wedging",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a711e2e5ac9708f8c294808096b5926d73d73e497c675f624542bc1770ff381d",
+   "fix_body": "a711e2e5ac9708f8c294808096b5926d73d73e497c675f624542bc1770ff381d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_node_spawns_stays_alive_and_stops",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "cbfcd567ceda30dfc666d0b93f0fb1da904830429f8a4f40eb968e1baba7ba5d",
+   "fix_body": "cbfcd567ceda30dfc666d0b93f0fb1da904830429f8a4f40eb968e1baba7ba5d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_queued_instance_is_admitted_before_completion",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "9bd1589c10ea3fd731be533baea6eb8c83496fcde719adc4d77710c787c10951",
+   "fix_body": "9bd1589c10ea3fd731be533baea6eb8c83496fcde719adc4d77710c787c10951"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_rules",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1bdcbad47d0c391752dff7fce9092906a6a360e7f3631465bf6be4a2e48c9888",
+   "fix_body": "1bdcbad47d0c391752dff7fce9092906a6a360e7f3631465bf6be4a2e48c9888"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_saturated_cap_fails_the_run_instead_of_wedging",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "824e7e09b66d9fb4d5b7e77587d95e8ffbd976414cdf4aef0c10e094f9c0b508",
+   "fix_body": "824e7e09b66d9fb4d5b7e77587d95e8ffbd976414cdf4aef0c10e094f9c0b508"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_states",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "21732478006e5001a87084a804164416be16ad4eecbb268aee8f3fbfb97577ad",
+   "fix_body": "21732478006e5001a87084a804164416be16ad4eecbb268aee8f3fbfb97577ad"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resolves_subagent_by_id_and_title_with_model_settings",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f077cc02c9df551c1250fdf5e4c0d7d24dfc3d62a100b5d292d5bef49f5a0e27",
+   "fix_body": "f077cc02c9df551c1250fdf5e4c0d7d24dfc3d62a100b5d292d5bef49f5a0e27"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resume_bumps_the_loop_generation_no_double_admission",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "88c5577eb006fe56a1802cbfeb5600feeb813bf7c8a789de887c9c175803fefa",
+   "fix_body": "88c5577eb006fe56a1802cbfeb5600feeb813bf7c8a789de887c9c175803fefa"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resume_continues_a_run_this_print_process_started",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a4e0fef84ef2107446c7c660d2f2186b55861a4c9ea8831d4aca3f21fd4a0ea4",
+   "fix_body": "a4e0fef84ef2107446c7c660d2f2186b55861a4c9ea8831d4aca3f21fd4a0ea4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resume_defers_rate_limited_admissions",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1d9e005c066252b7629eb7eba97c7322b88e142ec26da786a4b147d1528801a6",
+   "fix_body": "1d9e005c066252b7629eb7eba97c7322b88e142ec26da786a4b147d1528801a6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resume_deletes_the_failed_emit_actor_before_replacement",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d38e28eef481ae0feccfe050c04dbaa6b065fd3bb17a1395940b0925650b5a99",
+   "fix_body": "d38e28eef481ae0feccfe050c04dbaa6b065fd3bb17a1395940b0925650b5a99"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resume_grants_fresh_retries_and_a_fresh_respawn",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b32f908973ca39a0895da83a63b8bc0f9e81ca550f750336b3bc3d0878ece0f8",
+   "fix_body": "b32f908973ca39a0895da83a63b8bc0f9e81ca550f750336b3bc3d0878ece0f8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resume_readmits_every_foreach_instance_that_omitted_its_port",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "9c87223b327f593f702548154ebb75d6137a5336f1b53c94066e26edd4b62121",
+   "fix_body": "9c87223b327f593f702548154ebb75d6137a5336f1b53c94066e26edd4b62121"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resume_saves_the_running_state_before_it_returns",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "44ed086d1dc982f41fd22ee533e131aecfe9c2d8ac381fde441f72e58ea7ecb2",
+   "fix_body": "44ed086d1dc982f41fd22ee533e131aecfe9c2d8ac381fde441f72e58ea7ecb2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_retries",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "39a6ce3bc52d245002e57f861a34f0aad50dca8409c171f5581b47dbbcba9d5d",
+   "fix_body": "39a6ce3bc52d245002e57f861a34f0aad50dca8409c171f5581b47dbbcba9d5d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_retries_respawn_until_attempts_exhausted",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "273ba706c864e09b3327b041ffda828aef3850662231b40e9e7c8f0a66779c7f",
+   "fix_body": "273ba706c864e09b3327b041ffda828aef3850662231b40e9e7c8f0a66779c7f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_round_trips_the_real_settings_document_shape",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "60a7e2d55b00d6329550ac98c828c4e9a4f798ddecf9f944ac6b02234e121201",
+   "fix_body": "60a7e2d55b00d6329550ac98c828c4e9a4f798ddecf9f944ac6b02234e121201"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_activity_caps_the_error_reply",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "0661e4f37d3469020dc9e10f485b6553f6864d911500d7cf0989967b9f825160",
+   "fix_body": "0661e4f37d3469020dc9e10f485b6553f6864d911500d7cf0989967b9f825160"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_budget_and_node_budget",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "83d727dbaf6af4cb6018e8cc5029ddce782eea740ccdc4bce23765a3583883a6",
+   "fix_body": "83d727dbaf6af4cb6018e8cc5029ddce782eea740ccdc4bce23765a3583883a6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_budget_invalid",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "023f9d39b73f98020bd5a15fc947797ec4cf1d84125557bc4cdd82e25ef903ef",
+   "fix_body": "023f9d39b73f98020bd5a15fc947797ec4cf1d84125557bc4cdd82e25ef903ef"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_budget_pauses_and_notifies_then_resume_completes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7d0fb69c43cd554637d3d4f0f471daea01241ea4b8dbd5717690317e3fbe7f69",
+   "fix_body": "7d0fb69c43cd554637d3d4f0f471daea01241ea4b8dbd5717690317e3fbe7f69"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_failure_policy",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3bc6db362f995b44b9c1bedf81212d82e43248f5e2da7ae8c2991c75586f240e",
+   "fix_body": "3bc6db362f995b44b9c1bedf81212d82e43248f5e2da7ae8c2991c75586f240e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_from_library_compiles_dag_sugar",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "34e9df41cc22c062b10d6364995d3e4145d1064264533a455f291d7dae16fc7c",
+   "fix_body": "34e9df41cc22c062b10d6364995d3e4145d1064264533a455f291d7dae16fc7c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_lists_all_missing_subagent_references",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "c8e49ece8fa93a6edc89d88be769d3e870216509c6a2613c27d186e73d15dbec",
+   "fix_body": "c8e49ece8fa93a6edc89d88be769d3e870216509c6a2613c27d186e73d15dbec"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_max_children_pauses_at_admission_then_resume_completes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1671ca8b72418f47a0d9f98b83487e6b58c63530ec38e2b2f8ec932de6f0f330",
+   "fix_body": "1671ca8b72418f47a0d9f98b83487e6b58c63530ec38e2b2f8ec932de6f0f330"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_proceeds_when_the_enabled_setting_is_written",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2ae2eda4d04bbc8a7cf3c5476697b91416a9ccd4806b0614eb10579da8c52c5a",
+   "fix_body": "2ae2eda4d04bbc8a7cf3c5476697b91416a9ccd4806b0614eb10579da8c52c5a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_rejects_invalid_dag_and_starts_nothing",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "bb345b328808455ca60c328accfe84a884e5c31ec32e910d598bce44bee8c36d",
+   "fix_body": "bb345b328808455ca60c328accfe84a884e5c31ec32e910d598bce44bee8c36d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_rejects_unknown_spec",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b185bfd23a83311fdec79d1c8b0188834e16ebedca5176ebfcaf609a40f94923",
+   "fix_body": "b185bfd23a83311fdec79d1c8b0188834e16ebedca5176ebfcaf609a40f94923"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_resolves_machine_names_from_the_library",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4a24f21bba43241be6aec6da5afbe105e226ddc25fb9c0ebfd81058646f02cb8",
+   "fix_body": "4a24f21bba43241be6aec6da5afbe105e226ddc25fb9c0ebfd81058646f02cb8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_run_starts_ready_nodes_and_reports_counts",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "da8a2c8a5c0079e7092c77b0921fa9ccf1eac8eb938d9f686fe976571cdbc171",
+   "fix_body": "da8a2c8a5c0079e7092c77b0921fa9ccf1eac8eb938d9f686fe976571cdbc171"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_scale_chain_100_completes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "c3e39851e0a510289ca5e6b514cd468074c919cb667d48579d3ae6985c3a5b72",
+   "fix_body": "c3e39851e0a510289ca5e6b514cd468074c919cb667d48579d3ae6985c3a5b72"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_scale_fan_1000_completes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a237edab919d4236265c49e6cdebf5f461ab46315ef46b142a1a53da966276ab",
+   "fix_body": "a237edab919d4236265c49e6cdebf5f461ab46315ef46b142a1a53da966276ab"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_second_worker_death_falls_through_retries_and_policy",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "aab3b47f8c3deb8582aaaa1fedad44da9ba6530a0cca5825f8b37b47fb6a491e",
+   "fix_body": "aab3b47f8c3deb8582aaaa1fedad44da9ba6530a0cca5825f8b37b47fb6a491e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_self_input_edge_is_rejected_like_a_self_dependency",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d03ce0de5c3e8eeb05d699235c596f15278729c21c95cba888fe235aa632e799",
+   "fix_body": "d03ce0de5c3e8eeb05d699235c596f15278729c21c95cba888fe235aa632e799"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_self_loop_is_legal_re_entry",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6f72cae56a56b9d2630207556e4d7bbde24ab1caa56cb7a374334af518dea4d5",
+   "fix_body": "6f72cae56a56b9d2630207556e4d7bbde24ab1caa56cb7a374334af518dea4d5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_short_state_ids_keep_their_slug",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2cefa3be2a6d1477e902d6a551f099a1177e77881f49e463eb6850af5d585f4d",
+   "fix_body": "2cefa3be2a6d1477e902d6a551f099a1177e77881f49e463eb6850af5d585f4d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_spec_export_multiline_description_is_one_sentence",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3fb15db567aae6b7d1d9f83f7ac9da38b89bc5d61488cf744cb6b187197810fe",
+   "fix_body": "3fb15db567aae6b7d1d9f83f7ac9da38b89bc5d61488cf744cb6b187197810fe"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_spec_export_refuses_to_silently_overwrite_the_target",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "790089ad83f86b85e1b2ff7113da50932d72947e5e00bbf6a55e0938c02f8600",
+   "fix_body": "790089ad83f86b85e1b2ff7113da50932d72947e5e00bbf6a55e0938c02f8600"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stable_order_uses_input_position",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5e519c902003c11def2f5893e8150dd9982ceb60ceeb5a458fc6ed626a5ae499",
+   "fix_body": "5e519c902003c11def2f5893e8150dd9982ceb60ceeb5a458fc6ed626a5ae499"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_state_cap",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "421128cee6044b65eb1df2571ed296c6e46a3cebfed90509730f859f45e77fdf",
+   "fix_body": "421128cee6044b65eb1df2571ed296c6e46a3cebfed90509730f859f45e77fdf"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_state_failure_policy_defaults_to_run_policy",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1a754965342e1842e079f438321994974aeac963f4e4b4b4ba41e06e4d3376c9",
+   "fix_body": "1a754965342e1842e079f438321994974aeac963f4e4b4b4ba41e06e4d3376c9"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_state_ids",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4616acab5ca806fe18e583f7940185fea28a1305b109bd453af807321ac7facc",
+   "fix_body": "4616acab5ca806fe18e583f7940185fea28a1305b109bd453af807321ac7facc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_states_required_and_must_be_a_list",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4ede4bed81115893df89262d1cfce426b61cbc00e440cb95197959ac2c0b0bed",
+   "fix_body": "4ede4bed81115893df89262d1cfce426b61cbc00e440cb95197959ac2c0b0bed"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_status_elapsed_excludes_paused_time",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4937b62eda2e23cfcc25e1522e4933b006d469fcef2648b672a2d6efda449cb1",
+   "fix_body": "4937b62eda2e23cfcc25e1522e4933b006d469fcef2648b672a2d6efda449cb1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_status_marks_events_delivered_and_unknown_run_raises",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a6bfe90709fec0235c0fcb58a6dfe74efc3febe4d28e6802816184a161957e28",
+   "fix_body": "a6bfe90709fec0235c0fcb58a6dfe74efc3febe4d28e6802816184a161957e28"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_status_stop_and_resume_refuse_with_the_exact_message",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b6b1b96a9f7afbae754c2de61359fb0f7e2f6be5baa8d25d55ee0411fbbbebb8",
+   "fix_body": "b6b1b96a9f7afbae754c2de61359fb0f7e2f6be5baa8d25d55ee0411fbbbebb8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_cancels_an_in_flight_earlier_entry_of_a_reentered_state",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f7fd82575ec7321069e4675344865dd497407ad41e2dfa811d7f173f4fe0e646",
+   "fix_body": "f7fd82575ec7321069e4675344865dd497407ad41e2dfa811d7f173f4fe0e646"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_cancels_children_and_pending_nodes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3e2998b205e414e0df433b6fcfa70d2ae3ca3f8e6776454896af232e1a4af613",
+   "fix_body": "3e2998b205e414e0df433b6fcfa70d2ae3ca3f8e6776454896af232e1a4af613"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_delete_receipts_with_cancelled_status_complete_cleanly",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a5493c1e2af4e98ffb4f53a619fc6c0fba5ed3aefb86e63b18cba291eed85f3b",
+   "fix_body": "a5493c1e2af4e98ffb4f53a619fc6c0fba5ed3aefb86e63b18cba291eed85f3b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_during_admission_backoff_cancels_the_instance",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "bcb234293345a223496ccf42586e32063a40e5796704fe023b9a65c1c78763f5",
+   "fix_body": "bcb234293345a223496ccf42586e32063a40e5796704fe023b9a65c1c78763f5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_during_an_in_flight_admission_that_fails_finishes_the_stop",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6f7ff1f6fc5b3edc7440044fc4dfc7d71b677861222f4d8f39adeffa559e7325",
+   "fix_body": "6f7ff1f6fc5b3edc7440044fc4dfc7d71b677861222f4d8f39adeffa559e7325"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_during_in_flight_admission_deletes_the_child",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "40b044c3d144187b00b0e7d09801e23e69e477c98668137fac1ca913c3c56c40",
+   "fix_body": "40b044c3d144187b00b0e7d09801e23e69e477c98668137fac1ca913c3c56c40"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_during_missing_answer_poll_preserves_cancellation",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "29b42984027326f184f83750951224c05f5b742fec279ce132f44cb6303af7aa",
+   "fix_body": "29b42984027326f184f83750951224c05f5b742fec279ce132f44cb6303af7aa"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_during_output_capture_preserves_cancelled_entry",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3efb8a4479ba4c7aed400c555f075abcd9aea794402757a2a6da9c88961e3f9a",
+   "fix_body": "3efb8a4479ba4c7aed400c555f075abcd9aea794402757a2a6da9c88961e3f9a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_kills_a_running_call",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e2b4c7b037dd2a4c9f7484289f9a2ea8adaecbc51fc1a27d0d6ae975931458ea",
+   "fix_body": "e2b4c7b037dd2a4c9f7484289f9a2ea8adaecbc51fc1a27d0d6ae975931458ea"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stop_window_admits_no_new_spawns_and_never_finalizes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ed11fd0dd7e7ef754cccbcc40727e7ceafc4a548d99c92bc86d2ffaf2e7de88e",
+   "fix_body": "ed11fd0dd7e7ef754cccbcc40727e7ceafc4a548d99c92bc86d2ffaf2e7de88e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_stored_entries_win_over_library_machines",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3b31e1b971ee5d63ca65f7de177f53d9dcede3fcbbef981bf135b0370e5afb8e",
+   "fix_body": "3b31e1b971ee5d63ca65f7de177f53d9dcede3fcbbef981bf135b0370e5afb8e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_subagent_forms",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "0a58a3c2bd6fddd35951c77dbbbeaae2980e95e79ba3a2a85035062b496ebe04",
+   "fix_body": "0a58a3c2bd6fddd35951c77dbbbeaae2980e95e79ba3a2a85035062b496ebe04"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_subagent_required",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "989c0c5a3eef195206be37d57710ea4e73f1d658746b8ccdcd4d20750abad331",
+   "fix_body": "989c0c5a3eef195206be37d57710ea4e73f1d658746b8ccdcd4d20750abad331"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_suffixed_labels_stay_within_the_host_cap",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b2bc67ea05cd2a10823051b7ecb83710a432a4d368f9d739e9b79048445f321d",
+   "fix_body": "b2bc67ea05cd2a10823051b7ecb83710a432a4d368f9d739e9b79048445f321d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_terminal_object_survives_prose_delimiters",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a7debc99a32e937cab52b629812c9e949f3c9489f8d2b71a1da0d3057134f6bf",
+   "fix_body": "a7debc99a32e937cab52b629812c9e949f3c9489f8d2b71a1da0d3057134f6bf"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_terminal_runs_evict_past_the_bound_oldest_first",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2a14dace02d155af61f94e10df70da43b9940d040827c375d8892d8fa4e401da",
+   "fix_body": "2a14dace02d155af61f94e10df70da43b9940d040827c375d8892d8fa4e401da"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_activity_lane_refuses_while_disabled",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "13090a0e3130bd3282a0df640bf4913367b310c7188f12f98e576f7b7bcee380",
+   "fix_body": "13090a0e3130bd3282a0df640bf4913367b310c7188f12f98e576f7b7bcee380"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_arm_door_survives_a_non_object_journal_line",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7b64dc41d6d00965c8b8cdb372bd81783aa9f2e36d6fe420be10ec104551244c",
+   "fix_body": "7b64dc41d6d00965c8b8cdb372bd81783aa9f2e36d6fe420be10ec104551244c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_arm_guard_row_reads_the_error_key",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "68f4e32cd36729e42a57ef44c3c15d31737011f455cf8baf0edc8bfe7a5764f1",
+   "fix_body": "68f4e32cd36729e42a57ef44c3c15d31737011f455cf8baf0edc8bfe7a5764f1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_belt_names_an_unreadable_marker",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "251feab785cb2cc64a912082bf2f854da5544acb1c6ab3167397cc10c1090a0e",
+   "fix_body": "251feab785cb2cc64a912082bf2f854da5544acb1c6ab3167397cc10c1090a0e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_boot_arm_arms_everything_past_a_corrupt_marker",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7cf7eb3084bb4c67a915be43a33b293924e0385f9c13fead56ad4750a55d863c",
+   "fix_body": "7cf7eb3084bb4c67a915be43a33b293924e0385f9c13fead56ad4750a55d863c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_cap_drops_terminal_rows_before_live_ones",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "6d30a87b19b13649e10a30f26fc2f76877df36d6d6990ad57000002616b2e893",
+   "fix_body": "6d30a87b19b13649e10a30f26fc2f76877df36d6d6990ad57000002616b2e893"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_cleaner_survives_deep_legal_json",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "23da7366eb9e02ad842f52bc38cc19222dd7fd8409d947ebe7da361262d834b5",
+   "fix_body": "23da7366eb9e02ad842f52bc38cc19222dd7fd8409d947ebe7da361262d834b5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_default_max_transitions_is_capped_at_the_host_bound",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e85b10993d1e6b2650ee4d18bceae59f1a73738a3f9d4c70ee56b78bfb84ed0a",
+   "fix_body": "e85b10993d1e6b2650ee4d18bceae59f1a73738a3f9d4c70ee56b78bfb84ed0a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_graph_guard_prints_once_per_run_per_boot",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "1a10b567cfa6b5667e6f97f5650f0e35e69da7428b91f3518ac4b48237360895",
+   "fix_body": "1a10b567cfa6b5667e6f97f5650f0e35e69da7428b91f3518ac4b48237360895"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_journal_replay_cleans_a_pending_batch",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e527ec571297179d49ab0bedde18637dcf7ac9cfbc2f1dd5c95378d67a4c87af",
+   "fix_body": "e527ec571297179d49ab0bedde18637dcf7ac9cfbc2f1dd5c95378d67a4c87af"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_lane_belt_refuses_a_lone_surrogate_frame",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b5cc1860c961b04b748f18a766eebda7facd162a86fac17dc60e03eaae373afe",
+   "fix_body": "b5cc1860c961b04b748f18a766eebda7facd162a86fac17dc60e03eaae373afe"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_ledger_caps_and_never_reuses_a_seq",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e97df22b46931b82bcaee02e6a3818eea5973b016145d50e54fbe3c859d5e32d",
+   "fix_body": "e97df22b46931b82bcaee02e6a3818eea5973b016145d50e54fbe3c859d5e32d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_loss_line_survives_an_undecodable_marker_name",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7050c4c8de3c0610fb874bacb2419c5e2e133649876347727a789ba89a5aec3e",
+   "fix_body": "7050c4c8de3c0610fb874bacb2419c5e2e133649876347727a789ba89a5aec3e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_opt_in_gate_refuses_library_runs_while_disabled",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b174116a63e8654f1d1a218f87b344e9f08271649c789aa23febfd2161adf32c",
+   "fix_body": "b174116a63e8654f1d1a218f87b344e9f08271649c789aa23febfd2161adf32c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_peek_lane_reads_a_rehydrated_run_without_arming_it",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "90ff95dc736ac1856d80d7a2275e1b623c0ef70136dd01c5a92b1133b258b486",
+   "fix_body": "90ff95dc736ac1856d80d7a2275e1b623c0ef70136dd01c5a92b1133b258b486"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_read_survives_its_first_call_and_rereads_on_a_rewrite",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f304f9babf5dbd1b79acbe89f385726198c4193aa9016bb8bb15342c6d2c8c71",
+   "fix_body": "f304f9babf5dbd1b79acbe89f385726198c4193aa9016bb8bb15342c6d2c8c71"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_real_kernel_arms_persisted_runs_at_boot",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b2adf3cefda8d1d9e532dde984f3b23faaf89cb6749da80a59737636a9234477",
+   "fix_body": "b2adf3cefda8d1d9e532dde984f3b23faaf89cb6749da80a59737636a9234477"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_rehydrate_surfaces_a_stale_persist_failed_marker",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ab6a9e342ecc88cf5b617ab9ff1d63112d1368b1b4589b748c8e309cc3b7f261",
+   "fix_body": "ab6a9e342ecc88cf5b617ab9ff1d63112d1368b1b4589b748c8e309cc3b7f261"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_restarted_resume_keeps_the_stashed_holds",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "34d749f1f8461d2478ab4ed81d868fb0d008c991fc12cd69e14ded8ac32b73d2",
+   "fix_body": "34d749f1f8461d2478ab4ed81d868fb0d008c991fc12cd69e14ded8ac32b73d2"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_retired_ledger_stays_bounded_and_answers_the_latest",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "01b50cdcb7f87559949a843f6072153f0d1a213829b2c0b0b04eaa2257aa0072",
+   "fix_body": "01b50cdcb7f87559949a843f6072153f0d1a213829b2c0b0b04eaa2257aa0072"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_snapshot_codec_round_trips_the_run_verbatim",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "e6a4da5dbdbd650742a7be1a79d7d7efd193e733799ba1384aba1511f8825bae",
+   "fix_body": "e6a4da5dbdbd650742a7be1a79d7d7efd193e733799ba1384aba1511f8825bae"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_the_status_lane_rehydrates_through_the_default_executor",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "fda0cf1c30c7c5c766dfdbc898525e77b11146670a9577f4b3601cc83c4a73d3",
+   "fix_body": "fda0cf1c30c7c5c766dfdbc898525e77b11146670a9577f4b3601cc83c4a73d3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_transitions_reference_existing_states",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "c04e0c08e34e4d570a0830170513784e1696e75bf2517a4580cb3d2807813ea6",
+   "fix_body": "c04e0c08e34e4d570a0830170513784e1696e75bf2517a4580cb3d2807813ea6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_two_parent_fan_in_binds_both_answers",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "dca378f9f7bbe28344d5e4b11ec5bab30d9ee9f23a251cc82de17d576de23d64",
+   "fix_body": "dca378f9f7bbe28344d5e4b11ec5bab30d9ee9f23a251cc82de17d576de23d64"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_two_runs_of_one_machine_do_not_collide_on_child_names",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a84ce4dcded9ec844cb0ef9c2d23c12b76bdc5839ae43cfb79e2d8ab753e0aef",
+   "fix_body": "a84ce4dcded9ec844cb0ef9c2d23c12b76bdc5839ae43cfb79e2d8ab753e0aef"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_two_runs_of_one_machine_never_share_a_label",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b2093d694e9839c865dda636e73c1df496589a44c23ea3e5b3444b8d4a73b7d9",
+   "fix_body": "b2093d694e9839c865dda636e73c1df496589a44c23ea3e5b3444b8d4a73b7d9"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_uncaptured_output_fails_the_producing_entry_instead_of_the_dependent",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3164333c9e2317572cc67a49af2c0b1cea014b1d260b57d4f7d052a62c282c09",
+   "fix_body": "3164333c9e2317572cc67a49af2c0b1cea014b1d260b57d4f7d052a62c282c09"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_unknown_names_report_the_library",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "802b38a00aec0009428679938e7571ff427fb9e7cf2191bb26a82fcf0508ce82",
+   "fix_body": "802b38a00aec0009428679938e7571ff427fb9e7cf2191bb26a82fcf0508ce82"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_unknown_targets_list_every_source",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "43db3f03659db8b7388aa280d695fcc93802d4c2a72905796ff63edb71ee3679",
+   "fix_body": "43db3f03659db8b7388aa280d695fcc93802d4c2a72905796ff63edb71ee3679"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_unknown_task_activity_pauses_unverified_without_replacing_child",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "69eabc2b8bcdbf6ef16226d52d72832f8b31ec1399146101a0be78a12ba2834c",
+   "fix_body": "69eabc2b8bcdbf6ef16226d52d72832f8b31ec1399146101a0be78a12ba2834c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_unparseable_output_fails_the_producer_and_never_spawns_the_dependent",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "7a50e8343a22470e631d0d07534df9ead0df45818add55c63e06f3a73b71adfd",
+   "fix_body": "7a50e8343a22470e631d0d07534df9ead0df45818add55c63e06f3a73b71adfd"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_unplaced_inputs_are_appended",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "eb66a835362be2467cc355de77cc677a6542aa5f8edddd4d020f6f24831e413c",
+   "fix_body": "eb66a835362be2467cc355de77cc677a6542aa5f8edddd4d020f6f24831e413c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_unscoped_graph_bounds_the_terminal_history",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "39aee709a198e2ac8b1bd85c2553289d17bd351a3c626ebcee6e8d98f5373f1b",
+   "fix_body": "39aee709a198e2ac8b1bd85c2553289d17bd351a3c626ebcee6e8d98f5373f1b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_unverified_task_activity_pause_excludes_time_from_run_budget",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "8f49a06042ef3b8f67c7b72d5682b588ad31d5977a8c7288c50d4645092b4d8b",
+   "fix_body": "8f49a06042ef3b8f67c7b72d5682b588ad31d5977a8c7288c50d4645092b4d8b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_valid_emit_with_unverified_activity_is_stored_but_holds_successor",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ffc6e1b01c11fc6bb175239a29662ef17038e64f523620a92259030bf00335ef",
+   "fix_body": "ffc6e1b01c11fc6bb175239a29662ef17038e64f523620a92259030bf00335ef"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_valid_machine_has_no_errors",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "41e973713bbd875de33c118450d10b550695dda26058309f0eeb581a1722261c",
+   "fix_body": "41e973713bbd875de33c118450d10b550695dda26058309f0eeb581a1722261c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_valid_spec_has_no_errors",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f20d0303493c8c89627f1c4b0bfed452a310fe913f387b91b0f725a66fd61a53",
+   "fix_body": "f20d0303493c8c89627f1c4b0bfed452a310fe913f387b91b0f725a66fd61a53"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_validate_answers_ok_or_the_exact_errors",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a205b01d14f4ea8b568e1b0963d68f6214817ce712a23cc151b0409142d18d67",
+   "fix_body": "a205b01d14f4ea8b568e1b0963d68f6214817ce712a23cc151b0409142d18d67"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_validation_reports_errors_and_never_raises",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a34b35dd76c5eec95d724e2a61c5ab4123ee728d59a4158a4f431cb5143efaad",
+   "fix_body": "a34b35dd76c5eec95d724e2a61c5ab4123ee728d59a4158a4f431cb5143efaad"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_wait_states_are_gated_until_the_communication_series",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "2a223067f20b90a2aa252e721ea2d2e8dfc7edb9ef9cf1575d9c07742a81bd59",
+   "fix_body": "2a223067f20b90a2aa252e721ea2d2e8dfc7edb9ef9cf1575d9c07742a81bd59"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_watch_blocks_until_the_run_changes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "f0c30fb5dcef2089260794d51f45ba9faadd4cc1085fc4480f10bbe505c3a709",
+   "fix_body": "f0c30fb5dcef2089260794d51f45ba9faadd4cc1085fc4480f10bbe505c3a709"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_watch_rejects_unknown_runs_and_bad_timeouts",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b8dc32cf487be9ffd8fd519cd77ed467a74ba429c3b02cec44156ca92cb2a56c",
+   "fix_body": "b8dc32cf487be9ffd8fd519cd77ed467a74ba429c3b02cec44156ca92cb2a56c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_watch_returns_the_snapshot_when_nothing_changes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b22c763883da2d35ad1911283b37422a502fd502d7c021071ca5960db64044ec",
+   "fix_body": "b22c763883da2d35ad1911283b37422a502fd502d7c021071ca5960db64044ec"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_watch_times_out_without_a_change",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "81a51c17415476b359bc0e21ee7019fbc29fc88ab85d0a8c08ccea385160f2f7",
+   "fix_body": "81a51c17415476b359bc0e21ee7019fbc29fc88ab85d0a8c08ccea385160f2f7"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_wide_fan_in_stays_one_join_per_target",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "dc3f3355ffe0ce709bab3586e71879ae0fbda1887af5f23a8a2344b4a5014dd6",
+   "fix_body": "dc3f3355ffe0ce709bab3586e71879ae0fbda1887af5f23a8a2344b4a5014dd6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_worker_death_recheck_adopts_a_live_settle",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "4b47deef5e97219dfb3a8d4c6d3407589d3c2b0fefa418af8e600d43fa2ae2b1",
+   "fix_body": "4b47deef5e97219dfb3a8d4c6d3407589d3c2b0fefa418af8e600d43fa2ae2b1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_worker_death_respawns_once_without_spending_retries_or_max_entries",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "65def2d43a2050b8818e5d5d43db97fb63283e224516530ab68a703cd869bf61",
+   "fix_body": "65def2d43a2050b8818e5d5d43db97fb63283e224516530ab68a703cd869bf61"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_owner_watchdog_windows_waits_on_process_handle",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "e6bd4556541e60abb426d7baa93b63772517ddbddbe46e1805e24ec0e3c65b0a",
+   "fix_body": "e6bd4556541e60abb426d7baa93b63772517ddbddbe46e1805e24ec0e3c65b0a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_payload_write_failure_returns_error_dict_and_cleans_temp",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "51a661b77fa5a92228c50d2b0833b81622f894cf04e63995771dd0b7abd2bd3e",
+   "fix_body": "51a661b77fa5a92228c50d2b0833b81622f894cf04e63995771dd0b7abd2bd3e"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

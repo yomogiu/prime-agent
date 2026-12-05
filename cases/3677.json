@@ -1,0 +1,543 @@
+{
+ "pr": 3677,
+ "title": "[RSI, bug] Fix: gate the bundled websearch skill on its Serper credential",
+ "parent": "1d9daf73b9946d34b8ba9a9f91b0beb899479c33",
+ "fix": "75ec606135c9734feb1f72d04e5beca9c98bf37d",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3677",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-cli/src/mcp_login.rs",
+  "crates/pa-core/src/packages/manager.rs",
+  "crates/pa-core/src/packages/resolve/auto.rs",
+  "crates/pa-core/src/packages/resolve/tests.rs",
+  "crates/pa-core/src/prompts/layers/core.md",
+  "crates/pa-core/tests/prompt_guards.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/src/mcp_login.rs",
+   "name": "logout_removes_the_credential_with_ts_wording",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "63272d4933318233c4cfc12c58b38eefdd772313a90163b39a4b8705a345689c",
+   "fix_body": "63272d4933318233c4cfc12c58b38eefdd772313a90163b39a4b8705a345689c"
+  },
+  {
+   "path": "crates/pa-cli/src/mcp_login.rs",
+   "name": "the_api_key_flow_stores_the_exact_runtime_contract",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "78098e0dd4cebfc2dcbd1a87359451f401c1f2c14b8651b944029471039ff76f",
+   "fix_body": "055eeb5d4eb5e3f46be823badc5a94cbffa92ff1c6997866154f9c9739b38ceb"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/provisioner.rs",
+   "name": "without_a_websearch_skill_no_serper_key_env",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "fb0640e9df95bf20a497691448d68fa28c262427a3819c80ef0e2ef94a1fe37f",
+   "fix_body": "fb0640e9df95bf20a497691448d68fa28c262427a3819c80ef0e2ef94a1fe37f"
+  },
+  {
+   "path": "crates/pa-core/src/models/registry/tests.rs",
+   "name": "a_stored_copilot_credential_rewrites_its_models_base_url",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "20ab892344a0bc2e9afd2a95e28b620e1679289e9428d6b101addd4bf40f4405",
+   "fix_body": "20ab892344a0bc2e9afd2a95e28b620e1679289e9428d6b101addd4bf40f4405"
+  },
+  {
+   "path": "crates/pa-core/src/models/registry/tests.rs",
+   "name": "rlm_searchable_models_gate_one_stale_provider_across_its_models",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "0541d64d91396a7ad4c421306403316abfbc6e5bafe6bf1b0ea64efeec2513db",
+   "fix_body": "0541d64d91396a7ad4c421306403316abfbc6e5bafe6bf1b0ea64efeec2513db"
+  },
+  {
+   "path": "crates/pa-core/src/packages/manager.rs",
+   "name": "duplicate_installs_are_settings_noops",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "0f72d244b45e1546048be6f758a849cd012a68ce34c265afac7ec87a24d5c6ec",
+   "fix_body": "0f72d244b45e1546048be6f758a849cd012a68ce34c265afac7ec87a24d5c6ec"
+  },
+  {
+   "path": "crates/pa-core/src/packages/manager.rs",
+   "name": "equivalent_local_path_forms_remove_by_identity",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "65514dd01436e449cda9648c8d5eb89e14c5537d0a956cb0bf44e897128b73d4",
+   "fix_body": "65514dd01436e449cda9648c8d5eb89e14c5537d0a956cb0bf44e897128b73d4"
+  },
+  {
+   "path": "crates/pa-core/src/packages/manager.rs",
+   "name": "install_and_remove_local_round_trip",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "e2493f304d3cb7a372264c64729b9545c1c733f124657d98b5a755c80ce46d5f",
+   "fix_body": "e2493f304d3cb7a372264c64729b9545c1c733f124657d98b5a755c80ce46d5f"
+  },
+  {
+   "path": "crates/pa-core/src/packages/manager.rs",
+   "name": "project_scope_persists_against_project_settings_base",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "f13642d8aba0fcc5a78c820dec83b0125a015258691b6c327b71271972cb41df",
+   "fix_body": "f13642d8aba0fcc5a78c820dec83b0125a015258691b6c327b71271972cb41df"
+  },
+  {
+   "path": "crates/pa-core/src/packages/manager.rs",
+   "name": "websearch_credential_presence_gates_the_skill",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:lib",
+   "parent_body": null,
+   "fix_body": "5745c1ebe74dbbb8cd0e5423858dcefabb23d42efe143098e4bd8eb0b09a39ec"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "agents_skills_ignores_root_markdown_files",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "3fbdbf79105eda62906c027c35110f4c4ae85e2d3e33f70061c075979a189c47",
+   "fix_body": "3fbdbf79105eda62906c027c35110f4c4ae85e2d3e33f70061c075979a189c47"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "agents_skills_scan_goes_to_fs_root_without_a_repo",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "4769cb1ecdd40742f403ddd47e2077be61d3960ad8e396d7c865fe6a6aed253c",
+   "fix_body": "4769cb1ecdd40742f403ddd47e2077be61d3960ad8e396d7c865fe6a6aed253c"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "agents_skills_scan_stops_at_git_repo_root",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "52bacc2b902c04657e243cdf371d4116b88553c905046143e36765df7ef15bd4",
+   "fix_body": "52bacc2b902c04657e243cdf371d4116b88553c905046143e36765df7ef15bd4"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "auto_discovers_project_prompts_with_overrides",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "c57b0e9efb9252fefea2c718aa20915c1b8d3d64996ecf6523cb22e81bb28f26",
+   "fix_body": "c57b0e9efb9252fefea2c718aa20915c1b8d3d64996ecf6523cb22e81bb28f26"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "auto_discovers_root_markdown_skills",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "12c51817951be1779988e644e5ad975d0fb3a35c938d70d30b191613e3daa494",
+   "fix_body": "12c51817951be1779988e644e5ad975d0fb3a35c938d70d30b191613e3daa494"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "auto_discovers_user_prompts_with_overrides",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "85f1b44d0b7c4df8948978ce879733d1f5900dbf44a5a461d74736ccb3dee5fe",
+   "fix_body": "85f1b44d0b7c4df8948978ce879733d1f5900dbf44a5a461d74736ccb3dee5fe"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "bundled_skills_collect_with_websearch_excluded_until_enabled",
+   "reason": "changed test",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "039b51e40130ba1a6f26a20a8bed7a0f4b66ba8040edab6de506bb454e19c430",
+   "fix_body": "3f87ea86666c64f3ad32eefb6af79eaff3296e1f4022a9b5b2a42b6c4fb30157"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "different_packages_in_both_scopes_both_resolve",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d7acfbbaab6b71dfe141b5d784594759b0fc3e2f3e746c5e1c342ed9b6db12ea",
+   "fix_body": "d7acfbbaab6b71dfe141b5d784594759b0fc3e2f3e746c5e1c342ed9b6db12ea"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "disabled_builtin_skills_are_not_collected",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "5ab192308300b4779527e4f4e0d95eeb5c404bd67109fdf39961b8a541987c48",
+   "fix_body": "5ab192308300b4779527e4f4e0d95eeb5c404bd67109fdf39961b8a541987c48"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "empty_bundled_skills_dir_warns",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "637d5d104c5dd089ed86ad02bc49bd5d909ad2dab374901d636dc0d8983ccb40",
+   "fix_body": "637d5d104c5dd089ed86ad02bc49bd5d909ad2dab374901d636dc0d8983ccb40"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "force_exclude_in_package_filters",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b4d0b28aa667a79c801bac5d067a426e4fcc472fb10fa80bdcc802b84ceaea7c",
+   "fix_body": "b4d0b28aa667a79c801bac5d067a426e4fcc472fb10fa80bdcc802b84ceaea7c"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "force_exclude_top_level_resources",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b22ee482c503bd4e7f50800e4b0852d3aa4524e5e8a266d89fd3170155b52423",
+   "fix_body": "b22ee482c503bd4e7f50800e4b0852d3aa4524e5e8a266d89fd3170155b52423"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "force_include_after_specific_exclusion",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d6e91c5fa6eea8adb2d3ed578b697475c87f583757dded864143f436e7686f7d",
+   "fix_body": "d6e91c5fa6eea8adb2d3ed578b697475c87f583757dded864143f436e7686f7d"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "force_include_in_manifest_patterns",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d2adcb72734b2efc0314c9a6da9317c564881b176f777288c6f93971de6d6405",
+   "fix_body": "d2adcb72734b2efc0314c9a6da9317c564881b176f777288c6f93971de6d6405"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "force_include_multiple_resources",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "348dcdd9f0b1404e87ec01749ed2a8790ae93753d0fb6961c3cc3379b658785e",
+   "fix_body": "348dcdd9f0b1404e87ec01749ed2a8790ae93753d0fb6961c3cc3379b658785e"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "force_include_overrides_exclude_in_package_filters",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b387ac52c950d60ec94d0245c536b42b709052f8ed62d10f1522dfc45a75218e",
+   "fix_body": "b387ac52c950d60ec94d0245c536b42b709052f8ed62d10f1522dfc45a75218e"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "force_include_prompts",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "6170374ebd85fe574e6f8cf61bc8db7de9e237d68ad6430a5f0b2072735ce91e",
+   "fix_body": "6170374ebd85fe574e6f8cf61bc8db7de9e237d68ad6430a5f0b2072735ce91e"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "force_include_themes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "290315d84682f7e92aab2826d9462be83873497d9b2313da7b47ecc02b7db87f",
+   "fix_body": "290315d84682f7e92aab2826d9462be83873497d9b2313da7b47ecc02b7db87f"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "home_agents_skills_stays_user_scoped_when_cwd_is_under_home",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "68323edeaba8f5915ef54ed88c817bb481e3f43e75a1667c3a8b68ac0de3e5de",
+   "fix_body": "68323edeaba8f5915ef54ed88c817bb481e3f43e75a1667c3a8b68ac0de3e5de"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "manifest_expands_positive_glob_entries_before_collecting_skills",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "87c72f42a09992d41bc425013e9f1e5935b8aa5e154d57d5ae1138740b628860",
+   "fix_body": "87c72f42a09992d41bc425013e9f1e5935b8aa5e154d57d5ae1138740b628860"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "manifest_supports_glob_patterns_for_skills",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b4be7908a0e7e01a1bb843062f5859fd4293b87cca7703bf454e9d15ae5a121e",
+   "fix_body": "b4be7908a0e7e01a1bb843062f5859fd4293b87cca7703bf454e9d15ae5a121e"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "offline_mode_skips_installing_missing_sources",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "0ec4e3991ff9962743d76699b10af25a5296c2c475f19895843e9610d15d3e41",
+   "fix_body": "0ec4e3991ff9962743d76699b10af25a5296c2c475f19895843e9610d15d3e41"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "on_missing_error_fails_resolution",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "ab014d0070bcf7490abe21c0c982409144a87f710ec94acaa9accb027897877c",
+   "fix_body": "ab014d0070bcf7490abe21c0c982409144a87f710ec94acaa9accb027897877c"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "on_missing_skip_leaves_the_source_out",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "e1f0c092fedd1b220c9845c6c00d60d207f4b941ae42bf638ced4549f3c99ab4",
+   "fix_body": "e1f0c092fedd1b220c9845c6c00d60d207f4b941ae42bf638ced4549f3c99ab4"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "package_filters_combine_include_and_exclude_patterns",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "c00e182261604beb8629cca77aafe5f62dbd41c72a8bef2a6c84ff2183d56560",
+   "fix_body": "c00e182261604beb8629cca77aafe5f62dbd41c72a8bef2a6c84ff2183d56560"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "package_filters_filter_themes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d765db51b679fe7c9a534843c60334643e31fa8e0d1b5ec37d05754066ae119c",
+   "fix_body": "d765db51b679fe7c9a534843c60334643e31fa8e0d1b5ec37d05754066ae119c"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "package_filters_work_with_direct_paths",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d7253c7c9db0742b1a417fb0cca941dfe7afb6ce418f3974b8ff70775249f4cf",
+   "fix_body": "d7253c7c9db0742b1a417fb0cca941dfe7afb6ce418f3974b8ff70775249f4cf"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "parent_gitignore_does_not_apply_to_auto_discovery",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "16f85bc63b6c99f4e90406d494708765c076f02381ee5b5ed85b723cf0095aad",
+   "fix_body": "16f85bc63b6c99f4e90406d494708765c076f02381ee5b5ed85b723cf0095aad"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "resolve_skill_paths_from_settings",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "263107320c354c064139f38e1c1b5a74d186c62a7abcb7557e37ccda893f98e5",
+   "fix_body": "263107320c354c064139f38e1c1b5a74d186c62a7abcb7557e37ccda893f98e5"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "resolve_without_configured_sources_returns_only_auto_resources",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d64d3ef9ea2b7682ff644f22d8e67d5b7fd124bc9b278d7a247afda41bf6b0fa",
+   "fix_body": "d64d3ef9ea2b7682ff644f22d8e67d5b7fd124bc9b278d7a247afda41bf6b0fa"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "resolves_project_paths_relative_to_project_config_dir",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b46dd6cd70e28b2b7e18d4aee867be645c375362baf864b5d9df9a5ef9289a44",
+   "fix_body": "b46dd6cd70e28b2b7e18d4aee867be645c375362baf864b5d9df9a5ef9289a44"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "resolves_symlinked_user_and_project_resources_once",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "2df864a833a486a9e6490e9b62cfc2f9792ddf28d0d09441024b49cff54bf9c7",
+   "fix_body": "2df864a833a486a9e6490e9b62cfc2f9792ddf28d0d09441024b49cff54bf9c7"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "same_local_package_in_both_scopes_resolves_once_with_project_scope",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "33a6de4ca804d8874156aca5f0220758f3b2ea047be1d0bbe7f17de0bc021152",
+   "fix_body": "33a6de4ca804d8874156aca5f0220758f3b2ea047be1d0bbe7f17de0bc021152"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "skill_directories_respect_gitignore",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "222a9703e65899948b74d8a64c7c0cf6ac606cfa324ece2812e9e710c168336b",
+   "fix_body": "222a9703e65899948b74d8a64c7c0cf6ac606cfa324ece2812e9e710c168336b"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "top_level_filters_prompts_with_exclusion_pattern",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b192c4e66389a71e6e0f3598829f970193b9fc061f77bdad5381d510114d277d",
+   "fix_body": "b192c4e66389a71e6e0f3598829f970193b9fc061f77bdad5381d510114d277d"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "top_level_filters_skills_with_exclusion_pattern",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "c93fbc79a17e43a9d8bddd177130b8cad222cb7714ced238b503cd4ff7f742a1",
+   "fix_body": "c93fbc79a17e43a9d8bddd177130b8cad222cb7714ced238b503cd4ff7f742a1"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "top_level_filters_themes_with_glob_patterns",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "1699c0cb81a8ac932c90d43f9f9e832d56f0d498a3a48a7f92a659172e4f6dcb",
+   "fix_body": "1699c0cb81a8ac932c90d43f9f9e832d56f0d498a3a48a7f92a659172e4f6dcb"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "user_filters_layer_on_top_of_manifest_filters",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "2610dfe792fcb3f6461e86404090c28f38d17d06adc551d77922942685d1d301",
+   "fix_body": "2610dfe792fcb3f6461e86404090c28f38d17d06adc551d77922942685d1d301"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resolve/tests.rs",
+   "name": "user_skill_entries_dedupe_when_agent_skills_symlinks_agents_skills",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "88a6a111488b49ed3532141c26896522651ed9e778274609a2242e2ace02fb96",
+   "fix_body": "88a6a111488b49ed3532141c26896522651ed9e778274609a2242e2ace02fb96"
+  },
+  {
+   "path": "crates/pa-core/src/packages/resource_config.rs",
+   "name": "toggling_a_bundled_skill_keys_off_the_bundled_dir",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d7208aa228e66a848879435fb32535bac98cc6ab03fcd0c684beffb206e86077",
+   "fix_body": "d7208aa228e66a848879435fb32535bac98cc6ab03fcd0c684beffb206e86077"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/skills_unavailable_notice.rs",
+   "name": "notice_names_each_failed_skill_and_its_error",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "4208db9e7eddeb913720840bfb092f6cf8aa4673e063c4e25c67eecd8b4ef0dc",
+   "fix_body": "4208db9e7eddeb913720840bfb092f6cf8aa4673e063c4e25c67eecd8b4ef0dc"
+  },
+  {
+   "path": "crates/pa-core/tests/prompt_guards.rs",
+   "name": "bounded_await_contract_renders_in_daemon_and_daemonless_sessions",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:prompt_guards",
+   "fix_unit": "pa-core:test:prompt_guards",
+   "parent_body": "26e1a9d975cf2262edc08255fb37e5c269cf7130f79395a4bcad6a09feeb083a",
+   "fix_body": "26e1a9d975cf2262edc08255fb37e5c269cf7130f79395a4bcad6a09feeb083a"
+  },
+  {
+   "path": "crates/pa-core/tests/prompt_guards.rs",
+   "name": "bundled_skills_match_the_ts_packaged_set",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:prompt_guards",
+   "fix_unit": "pa-core:test:prompt_guards",
+   "parent_body": "fc9216dbf02bb3334a3486e31d704927b718b31dab630a189e7276626c82e18e",
+   "fix_body": "fc9216dbf02bb3334a3486e31d704927b718b31dab630a189e7276626c82e18e"
+  },
+  {
+   "path": "crates/pa-core/tests/prompt_guards.rs",
+   "name": "cached_prefix_is_stable_across_sessions",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:prompt_guards",
+   "fix_unit": "pa-core:test:prompt_guards",
+   "parent_body": "2f4936dcb1dd23a76124c5e0a5d2f92715ebf29644506b2f1837fe4cc6a274bd",
+   "fix_body": "2f4936dcb1dd23a76124c5e0a5d2f92715ebf29644506b2f1837fe4cc6a274bd"
+  },
+  {
+   "path": "crates/pa-core/tests/prompt_guards.rs",
+   "name": "core_layer_documents_the_real_tool_surface",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:prompt_guards",
+   "fix_unit": "pa-core:test:prompt_guards",
+   "parent_body": "4d260179dcb04fbb2377941cb7d0aab2958756dafe44e108b8c62a92022de43d",
+   "fix_body": "4d260179dcb04fbb2377941cb7d0aab2958756dafe44e108b8c62a92022de43d"
+  },
+  {
+   "path": "crates/pa-core/tests/prompt_guards.rs",
+   "name": "generic_mcp_skill_renders_in_the_prompt_inventory",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:prompt_guards",
+   "fix_unit": "pa-core:test:prompt_guards",
+   "parent_body": "2e50b9982400955fac3cef24347da08680d70df19eefc7055635161ec77aee01",
+   "fix_body": "2e50b9982400955fac3cef24347da08680d70df19eefc7055635161ec77aee01"
+  },
+  {
+   "path": "crates/pa-core/tests/prompt_guards.rs",
+   "name": "static_layers_contain_no_dynamic_content",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:prompt_guards",
+   "fix_unit": "pa-core:test:prompt_guards",
+   "parent_body": "6a5c0ff34a0dda2a5a3ffe001b11feb16212cb112b4b90db9f152b1a3531a43c",
+   "fix_body": "6a5c0ff34a0dda2a5a3ffe001b11feb16212cb112b4b90db9f152b1a3531a43c"
+  },
+  {
+   "path": "crates/pa-core/tests/prompt_guards.rs",
+   "name": "usage_layer_ends_turns_on_the_done_notification_not_an_await_rule",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:prompt_guards",
+   "fix_unit": "pa-core:test:prompt_guards",
+   "parent_body": "8a6aa1f39b10f067a12880b3661c77f064b681300a041a671c8613b321eefb96",
+   "fix_body": "8a6aa1f39b10f067a12880b3661c77f064b681300a041a671c8613b321eefb96"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

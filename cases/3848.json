@@ -1,0 +1,98 @@
+{
+ "pr": 3848,
+ "title": "fix(cli): honor send --steer and --follow-up",
+ "parent": "b8591c5a1a30d81e4f7671790883b46a0a79e7fb",
+ "fix": "840c2b9428aca2d7a3eb0062565d71649f28fa06",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3848",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/send-delivery-mode.md",
+  "crates/pa-cli/src/daemon_command.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/src/daemon_command.rs",
+   "name": "send_args_match_ts_usage_rules",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "de8fb15981cc0645dc1c1c7f020fb82919fbf16c12a4b8c41ee29c43c54d2bbf",
+   "fix_body": "8b56349f3ead515666c888cbd051d51093c1a11ac37a5141b5163ee892b3da7f"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_command.rs",
+   "name": "send_follow_up_flag_requests_follow_up_delivery",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:lib",
+   "parent_body": null,
+   "fix_body": "ebccb0ebdd41557d30d32a390e6356b88de6023c0687aa45ee3c84e00263695a"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_command.rs",
+   "name": "send_steer_flag_requests_steer_delivery",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:lib",
+   "parent_body": null,
+   "fix_body": "4bf47988adb7fe49fad2e809e5cbec7865640b406cc9c15af1f35abf19e451b7"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_command.rs",
+   "name": "separator_passes_through_only_for_send_and_cron",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "9792a117aa397c7102b7a8e06a790cb225fc242ba881ebb3a256085c6638024f",
+   "fix_body": "9792a117aa397c7102b7a8e06a790cb225fc242ba881ebb3a256085c6638024f"
+  },
+  {
+   "path": "crates/pa-cli/tests/rpc_mode_e2e.rs",
+   "name": "rpc_steer_and_follow_up_queue_then_abort",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:rpc_mode_e2e",
+   "fix_unit": "pa-cli:test:rpc_mode_e2e",
+   "parent_body": "22b9b154e4278936f389a6f3e6564d3ef4fb54c3941f1ee14d91830693065870",
+   "fix_body": "22b9b154e4278936f389a6f3e6564d3ef4fb54c3941f1ee14d91830693065870"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/agent_messaging/tests.rs",
+   "name": "broadcast_without_family_is_empty_and_failures_settle",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "1640f86389dfa445484a422bbb7d9238e0c5939fef23a875f92402d6e45006c2",
+   "fix_body": "1640f86389dfa445484a422bbb7d9238e0c5939fef23a875f92402d6e45006c2"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/agent_messaging/tests.rs",
+   "name": "message_host_handler_round_trip",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "819da04b01ad6ead68db32cadf4b1b16d0b449a8c2e8497ec6277c62502f3819",
+   "fix_body": "819da04b01ad6ead68db32cadf4b1b16d0b449a8c2e8497ec6277c62502f3819"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/agent_messaging/tests.rs",
+   "name": "observe_list_returns_current_and_family_without_self",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "0665bcaad21a49eb311a9a486abc9f42fe3fd4b9ac26b69db75f690980e38590",
+   "fix_body": "0665bcaad21a49eb311a9a486abc9f42fe3fd4b9ac26b69db75f690980e38590"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/agent_messaging/tests.rs",
+   "name": "observe_recent_returns_the_ts_envelope",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "e98e3e76b2f259f424b8758a7fcd8cb5138ecb1122de813d985d7d807b03ac09",
+   "fix_body": "e98e3e76b2f259f424b8758a7fcd8cb5138ecb1122de813d985d7d807b03ac09"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

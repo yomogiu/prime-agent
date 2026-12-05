@@ -1,0 +1,98 @@
+{
+ "pr": 4351,
+ "title": "fix(models): never drop a served model for missing metadata",
+ "parent": "57958b4f254b9342522b2b37c0836e0e3a1f4856",
+ "fix": "ca6ffe9a1a06e98fe3e925f146bb1bde8a4930ae",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4351",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/never-drop-served-models-20261201.md",
+  "crates/pa-models/src/prime_inference.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-models/src/chain.rs",
+   "name": "mid_session_refresh_never_retargets_the_active_model",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "bec9700d9be8ce496d604e8ea9a9e87c4073386077ece56229b106ce18b19b41",
+   "fix_body": "bec9700d9be8ce496d604e8ea9a9e87c4073386077ece56229b106ce18b19b41"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "anthropic_entries_get_cache_economics",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "0797b43ab8c63a65c4cb60c9f21a47efe06af104f341a261032e7b5bf27ca4e2",
+   "fix_body": "0797b43ab8c63a65c4cb60c9f21a47efe06af104f341a261032e7b5bf27ca4e2"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "build_gates_on_coverage",
+   "reason": "changed test",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "77408f12e198cca5fa099ed6190d91347db4254db561cc1f0b63acabfe15fb72",
+   "fix_body": "6959003ce2d6f7e14039c9dca4203e1c10bf0b31ff94539ad30c1cea2c24cbd1"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "live_declarations_rebuild_reasoning_controls",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "8f9134e93ec0157a8cdf051fe44052f4d2fd9011758b2ffa2afbb0af1d1401b7",
+   "fix_body": "8f9134e93ec0157a8cdf051fe44052f4d2fd9011758b2ffa2afbb0af1d1401b7"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "null_specs_rows_fall_back_to_templates_and_pass_the_gate",
+   "reason": "changed test",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "c1a5dc18c5c9345ce2efd12ef5abba50aaf625dcdd9a1fe4665560e1444542cd",
+   "fix_body": "01f3b031584c97641002efcc156f54017713f1562022165c5a695787bb2078d4"
+  },
+  {
+   "path": "crates/pa-models/src/prime_inference.rs",
+   "name": "serving_class_parses_and_carries_into_the_built_model",
+   "reason": "calls affected function",
+   "parent_unit": "pa-models:lib",
+   "fix_unit": "pa-models:lib",
+   "parent_body": "6276a4d5cacaad95d1498873c24e8c4fcb31da4b7cf9dfa9f40b5e6e95f739eb",
+   "fix_body": "6276a4d5cacaad95d1498873c24e8c4fcb31da4b7cf9dfa9f40b5e6e95f739eb"
+  },
+  {
+   "path": "scripts/release/test_catalog_assets.py",
+   "name": "test_validator_rejects_models_missing_required_fields",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_catalog_assets.py",
+   "fix_unit": "python:scripts/release/test_catalog_assets.py",
+   "parent_body": "1146872277bc4a782da1a87a50b0b46bbc896c9549333e1d5f90f38f0bb38caa",
+   "fix_body": "1146872277bc4a782da1a87a50b0b46bbc896c9549333e1d5f90f38f0bb38caa"
+  },
+  {
+   "path": "scripts/release/test_release_publication.py",
+   "name": "test_failed_asset_publication_never_advances_tag_or_metadata",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_release_publication.py",
+   "fix_unit": "python:scripts/release/test_release_publication.py",
+   "parent_body": "e29c0dadb22b0ca45367bd6cbf99957ff9abbf142f39b73c3ae7f03874b070a2",
+   "fix_body": "e29c0dadb22b0ca45367bd6cbf99957ff9abbf142f39b73c3ae7f03874b070a2"
+  },
+  {
+   "path": "scripts/release/test_release_publication.py",
+   "name": "test_stale_refresh_never_moves_tag_or_metadata",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_release_publication.py",
+   "fix_unit": "python:scripts/release/test_release_publication.py",
+   "parent_body": "3b8c87e931938490d201988751cf4c995f65d099cc463813f1b9ac9a96cf4eb1",
+   "fix_body": "3b8c87e931938490d201988751cf4c995f65d099cc463813f1b9ac9a96cf4eb1"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

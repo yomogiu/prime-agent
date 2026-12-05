@@ -1,0 +1,81 @@
+{
+ "pr": 4331,
+ "title": "fix(daemon): keep websocket-cached when the transport is set",
+ "parent": "9d8d01025a16b90b1cfa0e2cfc4b22229685e51f",
+ "fix": "00aff3c01ba1766effff7ecc2e259baa362f6818",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4331",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/transport-websocket-cached.md",
+  "crates/pa-daemon/src/agent_engine/lifecycle.rs",
+  "crates/pa-daemon/src/setting_switches.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "cycle_model_on_a_non_switching_engine_fails_like_set_model",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "bfb7171fba3c867a273eb45747e07d25ae95cc242d3d1e4feba7590c5e9087ee",
+   "fix_body": "bfb7171fba3c867a273eb45747e07d25ae95cc242d3d1e4feba7590c5e9087ee"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_auto_compaction_fails_without_flipping_on_a_failed_save",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "adc76422eca58f151e66071fe0457a890f745e2f2d5a1a0c609989c684ab1f44",
+   "fix_body": "adc76422eca58f151e66071fe0457a890f745e2f2d5a1a0c609989c684ab1f44"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_auto_compaction_persists_the_toggle",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "e29fc485a49619ac69b290bd27c06d12736831d64bf9fbe8e76040a7c4c8d918",
+   "fix_body": "e29fc485a49619ac69b290bd27c06d12736831d64bf9fbe8e76040a7c4c8d918"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_auto_compaction_reaches_the_built_session",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "2748a1c0c86c19846596ffa48dcff7f419dba5472a8d191aa34fa5c0c055c73e",
+   "fix_body": "2748a1c0c86c19846596ffa48dcff7f419dba5472a8d191aa34fa5c0c055c73e"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_auto_retry_persists_the_toggle",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "35079dc591fe8f1b93339a108461dc90dfc73e7ab98cfb7c78223f0e9a70d29c",
+   "fix_body": "35079dc591fe8f1b93339a108461dc90dfc73e7ab98cfb7c78223f0e9a70d29c"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_service_tier_records_the_durable_row",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "a09afabc350dd3403d85d275444e176b087cce2ca45938267a690f89b6663252",
+   "fix_body": "a09afabc350dd3403d85d275444e176b087cce2ca45938267a690f89b6663252"
+  },
+  {
+   "path": "crates/pa-daemon/src/setting_switches.rs",
+   "name": "set_transport_persists_the_setting",
+   "reason": "changed test",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "808618e947c5683bef95b8ac9053cb16a6cb092d94c6a44ebb36f273815e0514",
+   "fix_body": "1a88cae5c80b1cb62fcea5d5223285e4f0db500e3500e436bcb966056946b409"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

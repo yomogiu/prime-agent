@@ -1,0 +1,99 @@
+{
+ "pr": 4057,
+ "title": "fix: correct the DeepSeek V4 Flash 0731 fallback catalog entry",
+ "parent": "4c66e777534c76a0aa9ef0752f15d95bf641e260",
+ "fix": "839841a9ad0f444a8c8c89a0aa2f2add5888c9b1",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4057",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-dsv4f0731-fallback-catalog.md",
+  "crates/pa-ai/src/models_generated.rs",
+  "crates/pa-ai/src/providers/openai_completions/params.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/models_generated.rs",
+   "name": "catalog_loads_at_the_ts_fallback_scale",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "57eb003b88cf267ebae9cfeb1fe4f621bbbf4d257e4dbcaaca5efd312fcc5d5b",
+   "fix_body": "57eb003b88cf267ebae9cfeb1fe4f621bbbf4d257e4dbcaaca5efd312fcc5d5b"
+  },
+  {
+   "path": "crates/pa-ai/src/models_generated.rs",
+   "name": "prime_inference_fallback_declares_no_reasoning_controls",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "dde78cae3a45af6c897dec974f996858764ffa7d4114bf689ec45093b56ca782",
+   "fix_body": "dde78cae3a45af6c897dec974f996858764ffa7d4114bf689ec45093b56ca782"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/params.rs",
+   "name": "compiled_deepseek_v4_flash_0731_offers_the_route_ladder",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "35b5a3cb33ffd5945dc24d6547460658bf20a4d346ec98aa1eb5fc6d4fc3803e"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/params.rs",
+   "name": "compiled_fallback_prime_inference_routes_send_no_reasoning_parameters",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "54fb25bc49594f64c830780a2516896bc9372159000c838de77e4ba16758aec8",
+   "fix_body": "54fb25bc49594f64c830780a2516896bc9372159000c838de77e4ba16758aec8"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/params.rs",
+   "name": "explicit_authorization_replaces_the_default_without_case_duplicates",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "476cd1729c88a02e091da82da2798ebbaeefbea8c3099fac24c348b442c6d527",
+   "fix_body": "476cd1729c88a02e091da82da2798ebbaeefbea8c3099fac24c348b442c6d527"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/params.rs",
+   "name": "keeps_the_zai_thinking_toggle_on_direct_zai_routes",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "0b14b7b9db02e1e7814760c9cfd62737d4c9d5d856f7d059ceb7dfe4d3198d83",
+   "fix_body": "0b14b7b9db02e1e7814760c9cfd62737d4c9d5d856f7d059ceb7dfe4d3198d83"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/params.rs",
+   "name": "prime_inference_adds_no_team_header_the_caller_did_not_pass",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "c390f4ac10e42cc06cbdae901e3b1da27958a1b279d56e2963f378579c5278bc",
+   "fix_body": "c390f4ac10e42cc06cbdae901e3b1da27958a1b279d56e2963f378579c5278bc"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_responses.rs",
+   "name": "explicit_authorization_replaces_the_default",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "9b18ba2b56179596357fd7284ff236d495a6297e3b0c614a8abbb60e05005cce",
+   "fix_body": "9b18ba2b56179596357fd7284ff236d495a6297e3b0c614a8abbb60e05005cce"
+  },
+  {
+   "path": "scripts/release/test_npm_bridge.py",
+   "name": "test_fallback_preserves_node_catalog_ipc_channel",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_npm_bridge.py",
+   "fix_unit": "python:scripts/release/test_npm_bridge.py",
+   "parent_body": "13a424f06125c404aea3e54c3cb706a85811d28c87126acda4bc049122f41961",
+   "fix_body": "13a424f06125c404aea3e54c3cb706a85811d28c87126acda4bc049122f41961"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

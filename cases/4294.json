@@ -1,0 +1,66 @@
+{
+ "pr": 4294,
+ "title": "fix: heartbeat countdowns refresh after each fire",
+ "parent": "32f83edb103fdc57d8fa90d623c95144c6a5156d",
+ "fix": "ea04357d445fd9b3ef30818e4a90f0c0bb88fee4",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4294",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/heartbeat-timers.md",
+  "crates/pa-core/src/cron/store/mod.rs",
+  "crates/pa-core/src/cron/store/rlm_heartbeat.rs",
+  "crates/pa-tui/src/interactive/run.rs",
+  "crates/pa-tui/src/session_ui/lifecycle.rs",
+  "crates/pa-tui/src/session_ui/panels.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/cron/store/rlm_heartbeat.rs",
+   "name": "a_fire_notifies_the_heartbeat_change_listeners",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:lib",
+   "parent_body": null,
+   "fix_body": "58bf49bc8c40fde26463568979ce8bf64e8b67b24fe69a0e65665b9f5d093ac9"
+  },
+  {
+   "path": "crates/pa-core/src/cron/store/rlm_heartbeat.rs",
+   "name": "rlm_heartbeat_management",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "f850ba54a43d84f47428a69e94d87c1904431e0f17a91e5a52dd2fddc86a87d3",
+   "fix_body": "f850ba54a43d84f47428a69e94d87c1904431e0f17a91e5a52dd2fddc86a87d3"
+  },
+  {
+   "path": "crates/pa-tui/src/heartbeats_picker/tests.rs",
+   "name": "the_dock_heartbeat_items_list_active_heartbeats_by_next_fire",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e6b8b6fac8c1d54d65d3a1268b568f355ed552a7954d13f322d9540dfee11552",
+   "fix_body": "e6b8b6fac8c1d54d65d3a1268b568f355ed552a7954d13f322d9540dfee11552"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_reload_outcome_leaves_the_settings_menu_open",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "9f90119f08f7babcf17862edc0a00f13af6243e3f6b1e9c618cdfdb853454819",
+   "fix_body": "9f90119f08f7babcf17862edc0a00f13af6243e3f6b1e9c618cdfdb853454819"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "the_countdown_tick_repaints_the_open_heartbeats_view",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "6c6195ac9df46d9ad128300848530538f10ad4770c5243aca1f196333e2afaa3"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

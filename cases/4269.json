@@ -1,0 +1,207 @@
+{
+ "pr": 4269,
+ "title": "fix(factory): convert keeps null guards and refuses a second join to one target",
+ "parent": "bbcaa2d796884773b008811f5758188d065205c6",
+ "fix": "460b76fb807e4e69548baca01b0c5a99f6a9bf00",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4269",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/sebastian-factory-convert-guards.md",
+  "crates/pa-factory/src/convert.rs",
+  "crates/pa-factory/src/load/tests.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "a_missing_file_still_reports_its_own_diagnostic",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "6bbfae929bd93bc45941066cc32691743ee662590a2dfc19794a39ae8ed8fb08",
+   "fix_body": "6bbfae929bd93bc45941066cc32691743ee662590a2dfc19794a39ae8ed8fb08"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "a_null_guard_is_an_unguarded_transition_and_two_joins_to_one_state_are_refused",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-factory:lib",
+   "parent_body": null,
+   "fix_body": "4bc2e826750a3d3112e784e361c06bba0f971cc302894d38769d17688b541abc"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "a_python_state_cannot_declare_a_file_output",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "2f46fc118c8bb61f769a7b697bc4bbdddad1fb2c08b6857a3e75ad45a03b1857",
+   "fix_body": "2f46fc118c8bb61f769a7b697bc4bbdddad1fb2c08b6857a3e75ad45a03b1857"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "a_state_id_that_is_not_a_file_name_is_refused_before_writing",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "e8e52ed3b231933e6bca17675ae4fd5d2e0a1135ff1f7c828451fad945d71941",
+   "fix_body": "e8e52ed3b231933e6bca17675ae4fd5d2e0a1135ff1f7c828451fad945d71941"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "a_state_without_outputs_still_carries_an_emit_contract",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "a15fb5da57df1b14a580d0480a3d7e96c66123710fcd3fe6ef1c69d0ba72b858",
+   "fix_body": "a15fb5da57df1b14a580d0480a3d7e96c66123710fcd3fe6ef1c69d0ba72b858"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "a_symlink_pointing_outside_the_dir_is_refused",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "ba30be8a600d978791f8c780468188306a1d13fe32df58969f09c21691e2f8b9",
+   "fix_body": "ba30be8a600d978791f8c780468188306a1d13fe32df58969f09c21691e2f8b9"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "a_template_binds_no_params",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "bbb2e239db57df39c147233517bea50f0ed36657f70bc1125000c8cbeb5649d8",
+   "fix_body": "bbb2e239db57df39c147233517bea50f0ed36657f70bc1125000c8cbeb5649d8"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "a_top_level_file_output_still_loads",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "60c2fadda5de840e0d8541f3220fd1d428df25c742fb7f887394ea6c91b73f69",
+   "fix_body": "60c2fadda5de840e0d8541f3220fd1d428df25c742fb7f887394ea6c91b73f69"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "compile_checks_params",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "13b6a344bca02d59a61ea324e1113ae3c36d7f951cb2380d319cedcce6b16ad8",
+   "fix_body": "13b6a344bca02d59a61ea324e1113ae3c36d7f951cb2380d319cedcce6b16ad8"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "compiles_the_base_machine_to_the_executor_spec",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "2cddf1ad991b21e7045b8a4046c6963be949b83ec8ac882129d5f1d2093964f4",
+   "fix_body": "2cddf1ad991b21e7045b8a4046c6963be949b83ec8ac882129d5f1d2093964f4"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "every_load_error_names_its_place",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "2de0b869e83c4f4f3fc63d097c446b969538fc813faf270d758bf05ad26da58c",
+   "fix_body": "2de0b869e83c4f4f3fc63d097c446b969538fc813faf270d758bf05ad26da58c"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "guard_free_bundled_seeds_convert_and_compile_to_the_same_machine",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "3d323cd7820d426f420200b32b2b1ad0eab3ad24fe6c85ffdf9896dfe27c1c3f",
+   "fix_body": "3d323cd7820d426f420200b32b2b1ad0eab3ad24fe6c85ffdf9896dfe27c1c3f"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "guards_are_refused_with_the_guard_spelled_out",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "b43e2f12d5e48043cb0b71fe103756c1617ba9614d8124ebeed6ccbdfa455381",
+   "fix_body": "b43e2f12d5e48043cb0b71fe103756c1617ba9614d8124ebeed6ccbdfa455381"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "params_are_refused_not_dropped",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "37be20f8ba10d272d5f43cfe6dd252a10d5fde1cedf752b8ec5f0c82529388ab",
+   "fix_body": "37be20f8ba10d272d5f43cfe6dd252a10d5fde1cedf752b8ec5f0c82529388ab"
+  },
+  {
+   "path": "crates/pa-factory/src/load/tests.rs",
+   "name": "unknown_subagent_keys_are_refused_not_dropped",
+   "reason": "same changed test file",
+   "parent_unit": "pa-factory:lib",
+   "fix_unit": "pa-factory:lib",
+   "parent_body": "880719d99b000130b4d0ab08a9473335da1839da07dfcf3d6e84c4f87eaa80bd",
+   "fix_body": "880719d99b000130b4d0ab08a9473335da1839da07dfcf3d6e84c4f87eaa80bd"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_a_restart_after_one_join_source_settled_still_fires_the_join",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "61a186f04eff20633d8b7c50e339027a685c3bc842f22cb0eb7a496e4e6cc000",
+   "fix_body": "61a186f04eff20633d8b7c50e339027a685c3bc842f22cb0eb7a496e4e6cc000"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_create_factory_refuses_while_disabled",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "fa67d32fd5ec208f8b75b37b29ec5a22976c9be7bcb79ee51933bebeb492e66f",
+   "fix_body": "fa67d32fd5ec208f8b75b37b29ec5a22976c9be7bcb79ee51933bebeb492e66f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_diamond_compiles_the_fan_in_to_one_join_transition",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "14fdd163f41aa9cfd77290b7a420f8ce0d9e69535a943a467ee852ad2f3f86a3",
+   "fix_body": "14fdd163f41aa9cfd77290b7a420f8ce0d9e69535a943a467ee852ad2f3f86a3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_export_refuses_a_symlinked_target_without_following_it",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "5a51e35e1b762f1cb081445ea37be1e0d35a303a7ea0f5d4f8fc562bf4fe1877",
+   "fix_body": "5a51e35e1b762f1cb081445ea37be1e0d35a303a7ea0f5d4f8fc562bf4fe1877"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_spec_export_refuses_to_silently_overwrite_the_target",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "790089ad83f86b85e1b2ff7113da50932d72947e5e00bbf6a55e0938c02f8600",
+   "fix_body": "790089ad83f86b85e1b2ff7113da50932d72947e5e00bbf6a55e0938c02f8600"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_wide_fan_in_stays_one_join_per_target",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "dc3f3355ffe0ce709bab3586e71879ae0fbda1887af5f23a8a2344b4a5014dd6",
+   "fix_body": "dc3f3355ffe0ce709bab3586e71879ae0fbda1887af5f23a8a2344b4a5014dd6"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

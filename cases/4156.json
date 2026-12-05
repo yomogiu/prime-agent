@@ -1,0 +1,90 @@
+{
+ "pr": 4156,
+ "title": "fix(pa-ai): keep Gemini reasoning details of different types apart",
+ "parent": "67902758843f11ca8970747f54e30110c3bec90a",
+ "fix": "b278a3b2a3873bcf0f059a0edb0ec22612c2d254",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4156",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-gemini-reasoning-details-key.md",
+  "crates/pa-ai/src/providers/openai_completions/stream.rs",
+  "crates/pa-ai/src/providers/openai_completions/stream_bench.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/providers/google_stream.rs",
+   "name": "signed_parts_survive_replay_without_merging",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "62f33f685effb76288481667da2e2ae0c487d1095fbc99dcddde4f821ef2b5f3",
+   "fix_body": "62f33f685effb76288481667da2e2ae0c487d1095fbc99dcddde4f821ef2b5f3"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/mistral/stream.rs",
+   "name": "usage_total_tokens_explicit_zero_falls_back_to_sum",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "83bca4056cf97ed2d0b8c724d3de7e8b3c484dff5a3a431daaddc90f3ffbdf87",
+   "fix_body": "83bca4056cf97ed2d0b8c724d3de7e8b3c484dff5a3a431daaddc90f3ffbdf87"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/stream_bench.rs",
+   "name": "one_detail_per_index_keeps_one_record_per_index",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "e45ecc5537f6165cece533de7236367331b0e51acecb85cb5b4bd0a22d7e1dc2"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/stream_bench.rs",
+   "name": "reasoning_details_merge_by_index",
+   "reason": "changed test",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "9939ce8fc97d3e8e036172273cdab0510a891ab0af58e2cb7823436569e4cde3",
+   "fix_body": "88ea1f084392ece20de4762f6436f897f28e61bf06f5d89c1757ccdb97490967"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/stream_bench.rs",
+   "name": "stream_delta_benchmark",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "7e409a2e6f376fce9e6db3bd1b5d7a48306e781fa104ccc404276db56323dc53",
+   "fix_body": "7e409a2e6f376fce9e6db3bd1b5d7a48306e781fa104ccc404276db56323dc53"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/stream_bench.rs",
+   "name": "stream_event_snapshots",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "4e8cc6a263d5da22a4df0dfda60a2cafe91314bf5c9681d7bdf8ed00f7b900a1",
+   "fix_body": "4e8cc6a263d5da22a4df0dfda60a2cafe91314bf5c9681d7bdf8ed00f7b900a1"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/stream_bench.rs",
+   "name": "text_and_encrypted_details_at_the_same_index_stay_separate_records",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "deac9367b6feb764ac9707cb3848c1a61ebaf91044dd423d2a34d7b4977aa42c"
+  },
+  {
+   "path": "crates/pa-ai/src/providers/openai_completions/stream_bench.rs",
+   "name": "text_fragments_with_the_same_type_and_index_concatenate",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "d29773183320e9b500faaa65c8b5d17675506dd8c5ce67645082dcc89e3f16a4"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

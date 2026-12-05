@@ -1,0 +1,97 @@
+{
+ "pr": 3305,
+ "title": "fix the daemon commands golden flake from a rare session id",
+ "parent": "8152191faa252d70f392c65f01a754f873740482",
+ "fix": "8c95ff5d7ef0a2382232e67fe0fed6622c57afeb",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3305",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-cli/tests/daemon_commands_e2e.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/tests/acp_mode_e2e.rs",
+   "name": "acp_daemon_attached_forwards_cli_session_options",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:acp_mode_e2e",
+   "fix_unit": "pa-cli:test:acp_mode_e2e",
+   "parent_body": "08f09ca94ba5c868ab83bedc443e7aa383e8c28499348584c33f29e916533a16",
+   "fix_body": "08f09ca94ba5c868ab83bedc443e7aa383e8c28499348584c33f29e916533a16"
+  },
+  {
+   "path": "crates/pa-cli/tests/acp_mode_e2e.rs",
+   "name": "acp_daemon_attached_image_only_prompt_reaches_the_session",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:acp_mode_e2e",
+   "fix_unit": "pa-cli:test:acp_mode_e2e",
+   "parent_body": "828f5859f7dde740f96f59b0e1eedbe0a795a3aef9aa50f86a009c66f0566f07",
+   "fix_body": "828f5859f7dde740f96f59b0e1eedbe0a795a3aef9aa50f86a009c66f0566f07"
+  },
+  {
+   "path": "crates/pa-cli/tests/acp_mode_e2e.rs",
+   "name": "acp_daemon_attached_serves_a_client_owned_session",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:acp_mode_e2e",
+   "fix_unit": "pa-cli:test:acp_mode_e2e",
+   "parent_body": "782792d8bdc4ec3034750311a7175d3a7c60225c775b7d0084ca57664afec2a2",
+   "fix_body": "782792d8bdc4ec3034750311a7175d3a7c60225c775b7d0084ca57664afec2a2"
+  },
+  {
+   "path": "crates/pa-cli/tests/continue_guard_e2e.rs",
+   "name": "print_continue_refuses_an_active_daemon_session",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:continue_guard_e2e",
+   "fix_unit": "pa-cli:test:continue_guard_e2e",
+   "parent_body": "eb8d7ecf96ec4532e2da4d8001acd31f54d12f82bee7872ac20d9a5a844a6009",
+   "fix_body": "eb8d7ecf96ec4532e2da4d8001acd31f54d12f82bee7872ac20d9a5a844a6009"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_commands_e2e.rs",
+   "name": "cli_connect_error_matches_ts_golden",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:daemon_commands_e2e",
+   "fix_unit": "pa-cli:test:daemon_commands_e2e",
+   "parent_body": "75b24d3e9f40ba21e2f4a7931e5ceadb386a1586cefdfc81f8135cf3cf16149f",
+   "fix_body": "75b24d3e9f40ba21e2f4a7931e5ceadb386a1586cefdfc81f8135cf3cf16149f"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_commands_e2e.rs",
+   "name": "hex_display_id_normalizes_as_a_timestamp_even_when_it_reads_as_an_age",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:test:daemon_commands_e2e",
+   "parent_body": null,
+   "fix_body": "412534ded4ede73212298107572d121ae0f32d48696667fcce73b0379adfbe91"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_commands_e2e.rs",
+   "name": "rust_daemon_cli_commands_end_to_end",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:daemon_commands_e2e",
+   "fix_unit": "pa-cli:test:daemon_commands_e2e",
+   "parent_body": "2ca6f9a523e57cb243da11a77f47e77ab022fe0ad619fbe39726ccaccc47918d",
+   "fix_body": "2ca6f9a523e57cb243da11a77f47e77ab022fe0ad619fbe39726ccaccc47918d"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_commands_e2e.rs",
+   "name": "schedule_usage_errors_and_valid_invocations",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:daemon_commands_e2e",
+   "fix_unit": "pa-cli:test:daemon_commands_e2e",
+   "parent_body": "067927580ebc1dae08a9bb33b0f5cc51637f2ec11b68ee1ee5d93db9ffd2e49c",
+   "fix_body": "067927580ebc1dae08a9bb33b0f5cc51637f2ec11b68ee1ee5d93db9ffd2e49c"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_commands_e2e.rs",
+   "name": "ts_daemon_differential_cli_output",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:daemon_commands_e2e",
+   "fix_unit": "pa-cli:test:daemon_commands_e2e",
+   "parent_body": "506e83c7f95503226b49d4cc11969b0edc88cee612837ceda812a84c30678496",
+   "fix_body": "506e83c7f95503226b49d4cc11969b0edc88cee612837ceda812a84c30678496"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

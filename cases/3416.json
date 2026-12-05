@@ -1,0 +1,52 @@
+{
+ "pr": 3416,
+ "title": "fix windows shutdown read timer panic",
+ "parent": "afe8d14c4526cf492c4ab17f8eb3e150d329fe8b",
+ "fix": "d0f6d78faa91964f060594d3e518d2c8c0ee1eee",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3416",
+ "prior_screen": "Existing tests on an additional platform",
+ "paths": [
+  "crates/pa-types/src/platform/windows_pipe.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/tests/acp_mode_e2e.rs",
+   "name": "acp_daemon_attached_close_stop_failure_fences_the_session",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:test:acp_mode_e2e",
+   "fix_unit": "pa-cli:test:acp_mode_e2e",
+   "parent_body": "cf0e862d033f7ce0596cda7a8b5b11b1c32025357909f94452aab87d99ea0d5a",
+   "fix_body": "cf0e862d033f7ce0596cda7a8b5b11b1c32025357909f94452aab87d99ea0d5a"
+  },
+  {
+   "path": "crates/pa-cli/tests/acp_mode_e2e.rs",
+   "name": "acp_daemon_attached_supervisor_loss_fails_the_prompt",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:test:acp_mode_e2e",
+   "fix_unit": "pa-cli:test:acp_mode_e2e",
+   "parent_body": "88d7cd43f255dbdb8950be379c44abb3e985547d76fb639decb3754830d9df4a",
+   "fix_body": "88d7cd43f255dbdb8950be379c44abb3e985547d76fb639decb3754830d9df4a"
+  },
+  {
+   "path": "crates/pa-types/src/platform/windows_pipe.rs",
+   "name": "blocking_client_deadline_then_roundtrip",
+   "reason": "historically identified test",
+   "parent_unit": "pa-types:lib",
+   "fix_unit": "pa-types:lib",
+   "parent_body": "f4d2d4126233c945f41884bb09a872386dd8ce88987e31a3023dc38a915c2441",
+   "fix_body": "639c247f531942f48baa0f1b2e70910db47ec9c319d921fa6837c1bccf591cce"
+  },
+  {
+   "path": "crates/pa-types/src/platform/windows_pipe.rs",
+   "name": "second_bind_on_a_live_pipe_name_fails",
+   "reason": "changed test",
+   "parent_unit": "pa-types:lib",
+   "fix_unit": "pa-types:lib",
+   "parent_body": "02749e938ad9b182a863469a354472d1928611066c51567d0bd9f6b1acd22b77",
+   "fix_body": "94684cdda6a0b721ce7dd2107bbac4ad12593eaf1bd2596ac975c3d6598eecb4"
+  }
+ ],
+ "jobs": [],
+ "platform": "windows-2022",
+ "scope": "targeted historical tests"
+}

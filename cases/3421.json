@@ -1,0 +1,35 @@
+{
+ "pr": 3421,
+ "title": "fix windows update file flush permissions",
+ "parent": "6c695aabee6e0ab038c90c9447ca2e90a0805eb6",
+ "fix": "a942de95d4edd536dda4d5d4c23ed293df63e5dd",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3421",
+ "prior_screen": "Existing tests on an additional platform",
+ "paths": [
+  "crates/pa-core/src/platform/fs.rs",
+  "crates/pa-core/src/update/download.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/update/download.rs",
+   "name": "never_reuses_a_damaged_release",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "c9ebd982684961d84f25fbc8ba0cd49ba2810306c5eacf921af632fac164067e",
+   "fix_body": "c9ebd982684961d84f25fbc8ba0cd49ba2810306c5eacf921af632fac164067e"
+  },
+  {
+   "path": "crates/pa-core/src/update/download.rs",
+   "name": "stages_and_revalidates_a_release",
+   "reason": "historically identified test",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "82cc6100219fcdfd7d8c2504c1870982d45f7c9b82413fc51ea8010ae6836faa",
+   "fix_body": "8b50cb3533a5e232cc3bbc7b979f10d41b24bad1e3b474cf50a32800e7ddb83d"
+  }
+ ],
+ "jobs": [],
+ "platform": "windows-2022",
+ "scope": "targeted historical tests"
+}

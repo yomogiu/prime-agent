@@ -1,0 +1,54 @@
+{
+ "pr": 3888,
+ "title": "fix(tui): keep the transcript following output across a suspend",
+ "parent": "b71a01879640bd1ac37e79ac84b0d130de63673a",
+ "fix": "c49d276bdc2f6445d8af23d3896a761232b3d391",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3888",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/tui-suspend-viewport-follow.md",
+  "crates/pa-tui/src/view/flush.rs",
+  "crates/pa-tui/src/view/lazy_tests.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-tui/src/selection.rs",
+   "name": "drag_across_one_transcript_row_copies_it",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "6a70f958136ad4014f13835e3545f00b3d6aeb5722a912f3c74ed98cc2c88846",
+   "fix_body": "6a70f958136ad4014f13835e3545f00b3d6aeb5722a912f3c74ed98cc2c88846"
+  },
+  {
+   "path": "crates/pa-tui/src/view/lazy_tests.rs",
+   "name": "frames_render_an_end_section_only_when_the_window_reaches_it",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ab4cda3f4e0d9e655f62910009d53a2620d0754d2e0aa1da83e70a6d763cf293",
+   "fix_body": "ab4cda3f4e0d9e655f62910009d53a2620d0754d2e0aa1da83e70a6d763cf293"
+  },
+  {
+   "path": "crates/pa-tui/src/view/lazy_tests.rs",
+   "name": "mid_transcript_scroll_frames_render_neither_end_section",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "02dc36f57822bef9abeb0f92a9e91e4d9011fefe8fd4d66f7f3b757900d8b2f4",
+   "fix_body": "02dc36f57822bef9abeb0f92a9e91e4d9011fefe8fd4d66f7f3b757900d8b2f4"
+  },
+  {
+   "path": "crates/pa-tui/src/view/lazy_tests.rs",
+   "name": "suspend_flush_keeps_the_following_viewport_on_new_output",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "5c3471c5443ab8dd6469844b798ad52ec552e956f2c819a02c44eecb38ada7dd"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

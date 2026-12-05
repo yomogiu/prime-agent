@@ -1,0 +1,107 @@
+{
+ "pr": 4314,
+ "title": "fix(pa-ai): a CRLF split across HTTP chunks is one line ending, not two (fixes #4299)",
+ "parent": "f0b1850746d2176ea150972c3ca2bbef51f7031c",
+ "fix": "dadffb7842bd93287a3a31b12784bf10b60d77b4",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4314",
+ "prior_screen": "Controls for missing, changed, or later coverage",
+ "paths": [
+  ".changes/sse-crlf-chunk-boundary.md",
+  "crates/pa-ai/src/utils_inner/sse.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/oauth/callback.rs",
+   "name": "a_request_split_across_reads_parses",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "55f5d06b7054876af6955759cb39fcf885f291c21c21f2d2723309d8bd9104dc",
+   "fix_body": "55f5d06b7054876af6955759cb39fcf885f291c21c21f2d2723309d8bd9104dc"
+  },
+  {
+   "path": "crates/pa-ai/src/utils_inner/http.rs",
+   "name": "next_text_rejoins_a_multi_byte_character_split_across_body_chunks",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "39c4227cec40cdc3182d250811092d843b2e928b39c11cfe536631225932add3",
+   "fix_body": "39c4227cec40cdc3182d250811092d843b2e928b39c11cfe536631225932add3"
+  },
+  {
+   "path": "crates/pa-ai/src/utils_inner/sse.rs",
+   "name": "a_crlf_split_across_chunks_is_one_line_ending_not_two",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-ai:lib",
+   "parent_body": null,
+   "fix_body": "fcb24776c6af6a6047437cd1d4f3186d6f482789cfaf3226b89fd4550e240eae"
+  },
+  {
+   "path": "crates/pa-ai/src/utils_inner/sse.rs",
+   "name": "decodes_prime_inference_capture",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "e18cd89ee69693ab986063946f5c058ac08a0264083473473a4d50c4d0520413",
+   "fix_body": "e18cd89ee69693ab986063946f5c058ac08a0264083473473a4d50c4d0520413"
+  },
+  {
+   "path": "crates/pa-ai/src/utils_inner/sse.rs",
+   "name": "flushes_trailing_event_at_eof",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "5ccdcda68b9d57480c2d7fd958beb19f09e37d37465ad598e768fca59c054ccb",
+   "fix_body": "5ccdcda68b9d57480c2d7fd958beb19f09e37d37465ad598e768fca59c054ccb"
+  },
+  {
+   "path": "crates/pa-ai/src/utils_inner/sse.rs",
+   "name": "preserves_fragmented_line_breaks_and_raw_lines",
+   "reason": "historically identified test",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "d097781f125890b7f81c32e8d086e082f6b73a5efd6eea9266fad1df1f965016",
+   "fix_body": "0acafac1b337994091463b24d3cfbc54f59cf80b7f8ab6d1369f97b26e2a4436"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_bash.py",
+   "name": "test_completion_marker_split_across_reads_is_removed",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_bash.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_bash.py",
+   "parent_body": "65fd814e66f16303043a2abb25525cda1a735e4370aeb3859671d5e815b20253",
+   "fix_body": "65fd814e66f16303043a2abb25525cda1a735e4370aeb3859671d5e815b20253"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_multiline_entry_content_exports_as_one_line",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "ccadefe9db2b931817ded47df877cde87f3985038475786911a5f987776b687b",
+   "fix_body": "ccadefe9db2b931817ded47df877cde87f3985038475786911a5f987776b687b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_two_runs_of_one_machine_never_share_a_label",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "b2093d694e9839c865dda636e73c1df496589a44c23ea3e5b3444b8d4a73b7d9",
+   "fix_body": "b2093d694e9839c865dda636e73c1df496589a44c23ea3e5b3444b8d4a73b7d9"
+  },
+  {
+   "path": "scripts/test_check_client_write_cleanup.py",
+   "name": "test_raw_read_keeps_json_spacing_and_line_ending",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/test_check_client_write_cleanup.py",
+   "fix_unit": "python:scripts/test_check_client_write_cleanup.py",
+   "parent_body": "6265ade8c0b791423d09341f62b5e38d6ce9f1caabca95e8ffffe153d76a6127",
+   "fix_body": "6265ade8c0b791423d09341f62b5e38d6ce9f1caabca95e8ffffe153d76a6127"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

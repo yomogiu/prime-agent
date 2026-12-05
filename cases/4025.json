@@ -1,0 +1,18 @@
+{
+ "pr": 4025,
+ "title": "fix: harden the autonomous-gate git snapshot against repo-configured commands",
+ "parent": "450314627b69d431977ed51384c37037aac5669f",
+ "fix": "a3e261c27232591fee999b87d0d61e1954f1a2a5",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4025",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  ".changes/security-autonomous-gates-git-safe-path.md",
+  "crates/pa-core/src/autonomous/gates.rs"
+ ],
+ "tests": [],
+ "jobs": [
+  "cargo-check:pa-core"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

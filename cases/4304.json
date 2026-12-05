@@ -1,0 +1,35 @@
+{
+ "pr": 4304,
+ "title": "fix(daemon): read the rollback tuple in the refine-crash test (unbreak main)",
+ "parent": "1ad75661b42ec0500cdcce1b01512bc9038455ed",
+ "fix": "79f3dc6fb0bde5533380977812905f6667cd3911",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4304",
+ "prior_screen": "Cases for merge timing and CI enforcement",
+ "paths": [
+  ".changes/unbreak-main-refine-tuple.md",
+  "crates/pa-daemon/src/refine_children.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-daemon/src/compact_autorefine.rs",
+   "name": "refine_session_command_refuses_without_the_daemon",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "91bd00f1f3feb0afe82dcac94dce8032b877ce75f68390ec687d6c0b70f7a9d6",
+   "fix_body": "91bd00f1f3feb0afe82dcac94dce8032b877ce75f68390ec687d6c0b70f7a9d6"
+  },
+  {
+   "path": "crates/pa-daemon/src/refine_children.rs",
+   "name": "a_child_that_ends_without_replying_fails_its_refinement",
+   "reason": "changed test",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "83c13f71bb98c123bbde540bd331388903d41ae4488ea0ed458c0b2262e93277",
+   "fix_body": "c4208f416dfc531641a5042d5779df37285fbe71aefdad72767d7a150c13fecb"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

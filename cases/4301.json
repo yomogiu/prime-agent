@@ -1,0 +1,82 @@
+{
+ "pr": 4301,
+ "title": "fix(ci): wait for the machine list before navigating in the factory navigation check",
+ "parent": "79f3dc6fb0bde5533380977812905f6667cd3911",
+ "fix": "5105499637f588d34fa60d7a3730ef13ed8b9a68",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4301",
+ "prior_screen": "Controls for missing, changed, or later coverage",
+ "paths": [
+  ".github/workflows/ci.yml",
+  "scripts/check_factory_navigation.py"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-ai/src/providers/bedrock/goaway.rs",
+   "name": "tracks_goaway_across_chunk_boundaries",
+   "reason": "calls affected function",
+   "parent_unit": "pa-ai:lib",
+   "fix_unit": "pa-ai:lib",
+   "parent_body": "86a65344c113ef610522a9e776be640fe4634fa0baf453d0f79ded01cb78d0db",
+   "fix_body": "86a65344c113ef610522a9e776be640fe4634fa0baf453d0f79ded01cb78d0db"
+  },
+  {
+   "path": "crates/pa-cli/tests/factory_python_env_e2e.rs",
+   "name": "the_machine_command_hint_names_a_real_factory_command",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:factory_python_env_e2e",
+   "fix_unit": "pa-cli:test:factory_python_env_e2e",
+   "parent_body": "0b9b8fca451d28569167a43fd1c10905ddcc1459faab168e06a62e189c89f451",
+   "fix_body": "0b9b8fca451d28569167a43fd1c10905ddcc1459faab168e06a62e189c89f451"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/factory_host/tests.rs",
+   "name": "factory_describe_answers_a_library_machine_by_name",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "6175cd38735a67c9ac1fef098034abff245b9c3841766c99cedf7c0e8b6c4755",
+   "fix_body": "6175cd38735a67c9ac1fef098034abff245b9c3841766c99cedf7c0e8b6c4755"
+  },
+  {
+   "path": "crates/pa-tui/src/mcp_view/tests.rs",
+   "name": "navigation_clamps_at_the_list_bounds",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "1905a930b891244802c9d16bb6e08ba7b9e596c1311e445d18d85e501c2f8779",
+   "fix_body": "1905a930b891244802c9d16bb6e08ba7b9e596c1311e445d18d85e501c2f8779"
+  },
+  {
+   "path": "crates/pa-tui/src/user_message_selector.rs",
+   "name": "navigation_wraps_around_the_list",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "3c2a212e9564146bbd6caf76ce493f90cd5af17e29e1d82921c8ae35334c6a8e",
+   "fix_body": "3c2a212e9564146bbd6caf76ce493f90cd5af17e29e1d82921c8ae35334c6a8e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_create_factory_with_machine_stores_arguments_machine",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "f736959357b0ab6c30d9daa32a65fc10c4a5f9e0fcd638a99e4f9ef67763d7bc",
+   "fix_body": "f736959357b0ab6c30d9daa32a65fc10c4a5f9e0fcd638a99e4f9ef67763d7bc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_harness.py",
+   "name": "test_update_factory_with_machine_replaces_the_spec",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_harness.py",
+   "parent_body": "9fe54e9b4e1e1be38f92eb197dfd819c074d3d1a38e8f33a7c3d2e04b9eb3c03",
+   "fix_body": "9fe54e9b4e1e1be38f92eb197dfd819c074d3d1a38e8f33a7c3d2e04b9eb3c03"
+  }
+ ],
+ "jobs": [
+  "lifecycle:check_factory_navigation.py"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

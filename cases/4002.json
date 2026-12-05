@@ -1,0 +1,201 @@
+{
+ "pr": 4002,
+ "title": "fix(tui): count every dispatched Ctrl+C as handled at the key entry",
+ "parent": "230fd9b02b7ad72c5bf28432e3264b4edff42d07",
+ "fix": "9838ff40fd63288e65edafdfe1924645202a791f",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4002",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/tui-ctrl-c-handled.md",
+  "crates/pa-cli/tests/slow_drain_exit_guard_e2e.rs",
+  "crates/pa-tui/src/agents_view/data_input.rs",
+  "crates/pa-tui/src/agents_view/persistent_shells.rs",
+  "crates/pa-tui/src/agents_view/rename.rs",
+  "crates/pa-tui/src/agents_view/reply.rs",
+  "crates/pa-tui/src/exit_guard.rs",
+  "crates/pa-tui/src/interactive/onboarding.rs",
+  "crates/pa-tui/src/session_ui/auth.rs",
+  "crates/pa-tui/src/session_ui/bash.rs",
+  "crates/pa-tui/src/session_ui/factory.rs",
+  "crates/pa-tui/src/session_ui/heartbeats.rs",
+  "crates/pa-tui/src/session_ui/keys.rs",
+  "crates/pa-tui/src/session_ui/model_picker.rs",
+  "crates/pa-tui/src/session_ui/panels.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/tests/interactive_daemon_e2e.rs",
+   "name": "tui_ctrl_s_stash_is_remappable_via_keybindings_json",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:interactive_daemon_e2e",
+   "fix_unit": "pa-cli:test:interactive_daemon_e2e",
+   "parent_body": "0e1251c2ef1fb1270f3c239925d085187dc7737fca3949860ab60c7b62ca4a99",
+   "fix_body": "0e1251c2ef1fb1270f3c239925d085187dc7737fca3949860ab60c7b62ca4a99"
+  },
+  {
+   "path": "crates/pa-cli/tests/interactive_daemon_e2e.rs",
+   "name": "tui_ctrl_s_stashes_and_restores_the_prompt_draft",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:interactive_daemon_e2e",
+   "fix_unit": "pa-cli:test:interactive_daemon_e2e",
+   "parent_body": "19c8040a09270f04a03bae7f9131efb0ce161e3be96027095ac20bca11d08ecd",
+   "fix_body": "19c8040a09270f04a03bae7f9131efb0ce161e3be96027095ac20bca11d08ecd"
+  },
+  {
+   "path": "crates/pa-cli/tests/slow_drain_exit_guard_e2e.rs",
+   "name": "a_ctrl_c_that_closes_settings_never_arms_the_force_quit",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:test:slow_drain_exit_guard_e2e",
+   "parent_body": null,
+   "fix_body": "cfe2e7a3be052d7ecb4f8a9e57017056d363809fbbd9b1961154dafa81d57261"
+  },
+  {
+   "path": "crates/pa-cli/tests/slow_drain_exit_guard_e2e.rs",
+   "name": "a_slow_drain_flushes_the_whole_transcript_without_forcing_the_exit",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:slow_drain_exit_guard_e2e",
+   "fix_unit": "pa-cli:test:slow_drain_exit_guard_e2e",
+   "parent_body": "5129fa4c03fb56ab850f647a7e3983b726c43361a3adac4219dd280342fde901",
+   "fix_body": "5129fa4c03fb56ab850f647a7e3983b726c43361a3adac4219dd280342fde901"
+  },
+  {
+   "path": "crates/pa-cli/tests/slow_drain_exit_guard_e2e.rs",
+   "name": "a_stalled_drain_still_fires_the_force_quit",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:slow_drain_exit_guard_e2e",
+   "fix_unit": "pa-cli:test:slow_drain_exit_guard_e2e",
+   "parent_body": "eac35477fbb6db2de98614e392a581db41cfbd4ef3dd4b40451321c721048db3",
+   "fix_body": "eac35477fbb6db2de98614e392a581db41cfbd4ef3dd4b40451321c721048db3"
+  },
+  {
+   "path": "crates/pa-cli/tests/slow_drain_exit_guard_e2e.rs",
+   "name": "slow_drain_child_mode",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:slow_drain_exit_guard_e2e",
+   "fix_unit": "pa-cli:test:slow_drain_exit_guard_e2e",
+   "parent_body": "e651753bf9ebd4f9079fb21e6487a0b58e8b89f1517b644810876f3713f91e9e",
+   "fix_body": "e651753bf9ebd4f9079fb21e6487a0b58e8b89f1517b644810876f3713f91e9e"
+  },
+  {
+   "path": "crates/pa-cli/tests/terminal_state_differential_e2e/main.rs",
+   "name": "parity_exit_through_the_ctrl_c_pair_restores_every_mode",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:terminal_state_differential_e2e",
+   "fix_unit": "pa-cli:test:terminal_state_differential_e2e",
+   "parent_body": "890970d1174d416002cbac7f7fabe27b7dd36d00e10c72bd4affda24d8955def",
+   "fix_body": "890970d1174d416002cbac7f7fabe27b7dd36d00e10c72bd4affda24d8955def"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "an_orphans_bash_list_consumes_hidden_row_clicks_and_scrolls_its_output",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "c8c640295a14bf7c91fa28050ed2b8545a949939e58c008fac494b0a81abac5a",
+   "fix_body": "c8c640295a14bf7c91fa28050ed2b8545a949939e58c008fac494b0a81abac5a"
+  },
+  {
+   "path": "crates/pa-tui/src/agents_view/tests/click_surface.rs",
+   "name": "unverified_persistent_group_stays_visible_without_an_unsafe_cancel",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "9ad554b599a8e774e24a2714c8bbada900bcbfc01510ad84c5a27ef1cbe5f8e4",
+   "fix_body": "9ad554b599a8e774e24a2714c8bbada900bcbfc01510ad84c5a27ef1cbe5f8e4"
+  },
+  {
+   "path": "crates/pa-tui/src/exit_guard.rs",
+   "name": "a_new_pair_re_arms_after_a_consumed_one",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d2244e7aca2f24d91789a5d165320e930f6cb5faa5ce58f4dd09b0209b2f0fa5",
+   "fix_body": "169b8e769bdd5a2fb424b99d44a2084710483071016a38834d03478edb7c3016"
+  },
+  {
+   "path": "crates/pa-tui/src/exit_guard.rs",
+   "name": "cancel_settles_and_disarms",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "f79ddf4adb250dc424e1b712abfc9c28df6bb68719a89caa936465397fa11f5d",
+   "fix_body": "f79ddf4adb250dc424e1b712abfc9c28df6bb68719a89caa936465397fa11f5d"
+  },
+  {
+   "path": "crates/pa-tui/src/exit_guard.rs",
+   "name": "handling_every_observed_press_without_exiting_disarms",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5b0cd6fbb5d1dda7cd620ed14253aa881952392e27f508fd20407ddb1a60871d",
+   "fix_body": "157696c422fa3b0b3875555cc46c3a4f83ddaeaa95052e91634df08dec0769da"
+  },
+  {
+   "path": "crates/pa-tui/src/exit_guard.rs",
+   "name": "non_ctrl_c_keys_never_count",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "4915bbe724b40b14d11972f6c8ec2c007d21151213296d9aac3657daf56c6cdc",
+   "fix_body": "4915bbe724b40b14d11972f6c8ec2c007d21151213296d9aac3657daf56c6cdc"
+  },
+  {
+   "path": "crates/pa-tui/src/exit_guard.rs",
+   "name": "single_press_never_arms_and_pairs_arm_at_the_second_press",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "bfb7371046c5632ca464547cec13c2a9e923bacd4d7188aecf5e889f919d819d",
+   "fix_body": "bfb7371046c5632ca464547cec13c2a9e923bacd4d7188aecf5e889f919d819d"
+  },
+  {
+   "path": "crates/pa-tui/src/interactive/onboarding.rs",
+   "name": "rejected_timing_marker_ends_active_login_flow",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "0b543ce8e43a96189f9049c45e53903974e034c21b341f23f92c238f39683e9d",
+   "fix_body": "0b543ce8e43a96189f9049c45e53903974e034c21b341f23f92c238f39683e9d"
+  },
+  {
+   "path": "crates/pa-tui/src/markdown/tests.rs",
+   "name": "block_cache_key_covers_every_render_input",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "e142f0854d54793cd275c4d7404e7b01a9964eb9ac827d03a66ca075fce91f1f",
+   "fix_body": "e142f0854d54793cd275c4d7404e7b01a9964eb9ac827d03a66ca075fce91f1f"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/bash.rs",
+   "name": "the_running_guard_names_the_clear_key",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "d1a845e40e1a6ba9fab51af0a90fdb2e2b3aa52a36e5a7d6107b8584c787a173",
+   "fix_body": "d1a845e40e1a6ba9fab51af0a90fdb2e2b3aa52a36e5a7d6107b8584c787a173"
+  },
+  {
+   "path": "crates/pa-tui/src/session_ui/lifecycle.rs",
+   "name": "a_rebind_drops_the_agents_view_panel_return",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "26045f0b8a60bcdf320678872d279df8cb27723c11e7fd604a8c90a7a3c03501",
+   "fix_body": "26045f0b8a60bcdf320678872d279df8cb27723c11e7fd604a8c90a7a3c03501"
+  },
+  {
+   "path": "crates/pa-tui/src/view/geometry.rs",
+   "name": "entry_rows_count_what_paint_draws",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "85c5f3a7f53d68484f1032c9d7d384fb8c07937b01a41052e79a41f80661cd07",
+   "fix_body": "85c5f3a7f53d68484f1032c9d7d384fb8c07937b01a41052e79a41f80661cd07"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

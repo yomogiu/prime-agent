@@ -1,0 +1,298 @@
+{
+ "pr": 3602,
+ "title": "fix: run the disconnect cleanup when a client write fails",
+ "parent": "3407a54d80704d3f7331596ede9a71a4075fc5de",
+ "fix": "3e141d105ccd2b3b267436b0fa4c6011a2c37d19",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3602",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  "crates/pa-daemon/src/supervisor/clients.rs",
+  "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+  "scripts/review_client_write_cleanup_parity.py",
+  "scripts/test_review_client_write_cleanup_parity.py"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/tests/print_inline_subagents_e2e.rs",
+   "name": "print_inline_delete_cancels_an_executing_child_and_removes_it",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "fix_unit": "pa-cli:test:print_inline_subagents_e2e",
+   "parent_body": "15dfdd60b9213693d8fb4db0ab7df011add7c5b4f995deb3c923f5a8b1b5007b",
+   "fix_body": "15dfdd60b9213693d8fb4db0ab7df011add7c5b4f995deb3c923f5a8b1b5007b"
+  },
+  {
+   "path": "crates/pa-daemon/src/rlm_ledger/tests.rs",
+   "name": "moved_edge_paths_resolve_through_the_session_id",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "f86ee814d0fe0363bd8f1f2250a2e628dc7841928058dff4990c16c567b093e0",
+   "fix_body": "f86ee814d0fe0363bd8f1f2250a2e628dc7841928058dff4990c16c567b093e0"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_client_owned_worker_stops_after_its_owner_s_last_connection_closes",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "04553ec0fcd0ae2e33676e3dd3fb960baa76c4c96d67de65c75e91424e02441b",
+   "fix_body": "04553ec0fcd0ae2e33676e3dd3fb960baa76c4c96d67de65c75e91424e02441b"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_lagged_client_event_stream_is_logged",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8a166da4043ace3fef51428d40cd78cd4b16655baa05900c0d4540944654cf93",
+   "fix_body": "8a166da4043ace3fef51428d40cd78cd4b16655baa05900c0d4540944654cf93"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_late_shutdown_cannot_send_into_a_retired_client_queue",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "e4c9f0d090f70c054b27b4ef33b1dff3b1f6427e9bd7147dea44af62dfcef2f0"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_shutdown_request_logs_its_client",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "8f241201125d20064465ca0586fd9dedc1580eefac1c7a26de1415ab5d28e2ad",
+   "fix_body": "8f241201125d20064465ca0586fd9dedc1580eefac1c7a26de1415ab5d28e2ad"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "reconnect_during_expired_cleanup_keeps_owned_worker",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "cdc9018552e3ea59f8706c36b4117e81f16400bf0cfecdff863b8a5bb09ebe42",
+   "fix_body": "cdc9018552e3ea59f8706c36b4117e81f16400bf0cfecdff863b8a5bb09ebe42"
+  },
+  {
+   "path": "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+   "name": "disconnect_mid_write_releases_the_held_input_pause",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "parent_body": null,
+   "fix_body": "ea6c4c100b22f32980efea03c980e985d44eeca757dd1c061b1e1422c756b3be"
+  },
+  {
+   "path": "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+   "name": "wave_b6_rlm_surface_wire_shapes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "fix_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "parent_body": "398c2be2a53bdded7de954638b6ff4b29c437ca73ee871bb193e024e592c0799",
+   "fix_body": "398c2be2a53bdded7de954638b6ff4b29c437ca73ee871bb193e024e592c0799"
+  },
+  {
+   "path": "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+   "name": "wave_b7_agent_messages_wire_shapes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "fix_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "parent_body": "d7664c6b2409eefe3b269aefe6758d87b1690539271b9e2d4c422660243801e9",
+   "fix_body": "d7664c6b2409eefe3b269aefe6758d87b1690539271b9e2d4c422660243801e9"
+  },
+  {
+   "path": "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+   "name": "wave_b8_held_pause_gates_queued_input",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "fix_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "parent_body": "dd61cd09e475d57cacf80b6a8169681dc459c0222598ca3ec8549873aee72707",
+   "fix_body": "dd61cd09e475d57cacf80b6a8169681dc459c0222598ca3ec8549873aee72707"
+  },
+  {
+   "path": "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+   "name": "wave_b8_session_input_pause_wire_shapes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "fix_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "parent_body": "d45c186dc7a41a2d117c6cb86f7497db824ba3b496ed259eecd55d285a214c07",
+   "fix_body": "d45c186dc7a41a2d117c6cb86f7497db824ba3b496ed259eecd55d285a214c07"
+  },
+  {
+   "path": "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+   "name": "wave_b9_owned_session_lifecycle_wire_shapes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "fix_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "parent_body": "805e32f87cfb8992176999c7955381b741267a8a5becb7f77c7ba464ba99298e",
+   "fix_body": "805e32f87cfb8992176999c7955381b741267a8a5becb7f77c7ba464ba99298e"
+  },
+  {
+   "path": "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+   "name": "wave_b9_prompt_admission_wire_shapes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "fix_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "parent_body": "c2bf5343aaf0189923a082836e7aa0ae3224d1f53d1e3eed1215fcba90a4c6ca",
+   "fix_body": "c2bf5343aaf0189923a082836e7aa0ae3224d1f53d1e3eed1215fcba90a4c6ca"
+  },
+  {
+   "path": "crates/pa-daemon/tests/protocol_breadth_b6_b9.rs",
+   "name": "wave_b9_session_navigation_wire_shapes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "fix_unit": "pa-daemon:test:protocol_breadth_b6_b9",
+   "parent_body": "8c21962732a2c1fae936f5ea197c3ae2fc40df2b80cf223b3a2fdb0a0e52ddac",
+   "fix_body": "8c21962732a2c1fae936f5ea197c3ae2fc40df2b80cf223b3a2fdb0a0e52ddac"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_in_flight_stall_fails_the_run_instead_of_wedging",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "a711e2e5ac9708f8c294808096b5926d73d73e497c675f624542bc1770ff381d",
+   "fix_body": "a711e2e5ac9708f8c294808096b5926d73d73e497c675f624542bc1770ff381d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_resident_saturated_cap_fails_the_run_instead_of_wedging",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "824e7e09b66d9fb4d5b7e77587d95e8ffbd976414cdf4aef0c10e094f9c0b508",
+   "fix_body": "824e7e09b66d9fb4d5b7e77587d95e8ffbd976414cdf4aef0c10e094f9c0b508"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_owner_death_kills_orphan_kernel",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "e011c1d55c265c440428348a9e1bfef9e0afba1e6a8b9db94b7f0566613ab55d",
+   "fix_body": "e011c1d55c265c440428348a9e1bfef9e0afba1e6a8b9db94b7f0566613ab55d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_owner_watchdog_windows_waits_on_process_handle",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "e6bd4556541e60abb426d7baa93b63772517ddbddbe46e1805e24ec0e3c65b0a",
+   "fix_body": "e6bd4556541e60abb426d7baa93b63772517ddbddbe46e1805e24ec0e3c65b0a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_payload_write_failure_returns_error_dict_and_cleans_temp",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "51a661b77fa5a92228c50d2b0833b81622f894cf04e63995771dd0b7abd2bd3e",
+   "fix_body": "51a661b77fa5a92228c50d2b0833b81622f894cf04e63995771dd0b7abd2bd3e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_snapshot_manifest_write_failure_fails_without_pruning",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "88f13172bf90d52b3e008d4857be0fbbc8edb6c821fb772fe4466e7c924c2280",
+   "fix_body": "88f13172bf90d52b3e008d4857be0fbbc8edb6c821fb772fe4466e7c924c2280"
+  },
+  {
+   "path": "scripts/release/test_npm_bridge.py",
+   "name": "test_signal_to_npm_launcher_reaches_native_child",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/release/test_npm_bridge.py",
+   "fix_unit": "python:scripts/release/test_npm_bridge.py",
+   "parent_body": "344f39834e63052087378b20b0d0d7ff598dc6a352b5beeb8102dfadb41fd7c2",
+   "fix_body": "344f39834e63052087378b20b0d0d7ff598dc6a352b5beeb8102dfadb41fd7c2"
+  },
+  {
+   "path": "scripts/release/test_release_publication.py",
+   "name": "test_metadata_failure_fails_run_and_same_version_retry_repairs_it",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_release_publication.py",
+   "fix_unit": "python:scripts/release/test_release_publication.py",
+   "parent_body": "541c050793483fc569294c9a79a779b10137697176b362e4439c68ce54963396",
+   "fix_body": "541c050793483fc569294c9a79a779b10137697176b362e4439c68ce54963396"
+  },
+  {
+   "path": "scripts/test_review_agent_bounce_parity.py",
+   "name": "test_client_skips_events_but_checks_correlated_command_failure",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/test_review_agent_bounce_parity.py",
+   "fix_unit": "python:scripts/test_review_agent_bounce_parity.py",
+   "parent_body": "52361eda9cf9a81305d3a0f5458a5d37e09d743591b8789a49e801ce5912aa7d",
+   "fix_body": "52361eda9cf9a81305d3a0f5458a5d37e09d743591b8789a49e801ce5912aa7d"
+  },
+  {
+   "path": "scripts/test_review_client_write_cleanup_parity.py",
+   "name": "test_nonowner_probe_does_not_hide_other_errors",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_client_write_cleanup_parity.py",
+   "parent_body": null,
+   "fix_body": "28608922ac254ea19c3fb5e5ba0392502bd83907c06c17ae293a7da1cc5ee6c0"
+  },
+  {
+   "path": "scripts/test_review_client_write_cleanup_parity.py",
+   "name": "test_only_pause_identity_is_normalized",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_client_write_cleanup_parity.py",
+   "parent_body": null,
+   "fix_body": "70d6c8ba4f30acb94934d46894659251ad06ff9b7b6747cb0b49c2efc8bdf56c"
+  },
+  {
+   "path": "scripts/test_review_client_write_cleanup_parity.py",
+   "name": "test_primary_failure_survives_a_shutdown_failure",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_client_write_cleanup_parity.py",
+   "parent_body": null,
+   "fix_body": "d42fd683b62745cf7c0238171dc88c600c9956eca169b61ca80858ea13237a9b"
+  },
+  {
+   "path": "scripts/test_review_client_write_cleanup_parity.py",
+   "name": "test_raw_read_keeps_json_spacing_and_line_ending",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_client_write_cleanup_parity.py",
+   "parent_body": null,
+   "fix_body": "6265ade8c0b791423d09341f62b5e38d6ce9f1caabca95e8ffffe153d76a6127"
+  },
+  {
+   "path": "scripts/test_review_client_write_cleanup_parity.py",
+   "name": "test_rename_trigger_deviation_rejects_unexpected_data",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_review_client_write_cleanup_parity.py",
+   "parent_body": null,
+   "fix_body": "9919550c138b2cf9123546da1613821ada5e1316d9269983b6d662b4fbd4eb02"
+  },
+  {
+   "path": "scripts/test_review_live_mcp_parity.py",
+   "name": "test_jsonl_client_preserves_fragmented_frames_and_protocol",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/test_review_live_mcp_parity.py",
+   "fix_unit": "python:scripts/test_review_live_mcp_parity.py",
+   "parent_body": "b3c50b916df4df45488d7c37ee71a55c54f9863d33a435d610becf947dcad0ff",
+   "fix_body": "b3c50b916df4df45488d7c37ee71a55c54f9863d33a435d610becf947dcad0ff"
+  },
+  {
+   "path": "scripts/test_review_shutdown_scope_parity.py",
+   "name": "test_cleanup_survival_fails_and_pid_reuse_is_not_signaled",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/test_review_shutdown_scope_parity.py",
+   "fix_unit": "python:scripts/test_review_shutdown_scope_parity.py",
+   "parent_body": "5586154fb9b0f9741ad56eb2c66b310bbca4a2b66b616bae01ac23d5368024a3",
+   "fix_body": "5586154fb9b0f9741ad56eb2c66b310bbca4a2b66b616bae01ac23d5368024a3"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

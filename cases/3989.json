@@ -1,0 +1,180 @@
+{
+ "pr": 3989,
+ "title": "fix(tui): a paste while /factory is open no longer lands in the hidden editor",
+ "parent": "0b1445fdbf80085b6d0e58156a74a045d5d0228b",
+ "fix": "5a6b64797f49e0e13a6887aa88deb05cf83013fd",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3989",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/tui-factory-paste.md",
+  "crates/pa-tui/src/view.rs",
+  "crates/pa-tui/tests/factory_command_headless.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-tui/src/auth_panel/tests.rs",
+   "name": "a_paste_payload_lands_in_the_mounted_field",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "ed1e612d7e4215873ebddfce1c95b1590f4cecbd04b1ecb7d385fb1be0cfc58d",
+   "fix_body": "ed1e612d7e4215873ebddfce1c95b1590f4cecbd04b1ecb7d385fb1be0cfc58d"
+  },
+  {
+   "path": "crates/pa-tui/src/settings_menu/menu_tests.rs",
+   "name": "a_paste_while_a_submenu_is_open_edits_nothing",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5b840a0cdd8e947fa2ad9a70c6885c269beac8646df32c3cfd482339cb01db05",
+   "fix_body": "5b840a0cdd8e947fa2ad9a70c6885c269beac8646df32c3cfd482339cb01db05"
+  },
+  {
+   "path": "crates/pa-tui/src/tree_selector.rs",
+   "name": "a_paste_reaches_the_open_input",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "a38511b545817c6ce167480bc26d700209656672afda240349d2e14589dd1c3e",
+   "fix_body": "a38511b545817c6ce167480bc26d700209656672afda240349d2e14589dd1c3e"
+  },
+  {
+   "path": "crates/pa-tui/src/view/tests.rs",
+   "name": "a_paste_never_reaches_the_editor_behind_an_overlay",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "a69a3c2a81abb436c20a031a947b55177f3d93af85662e67e8b927b7a973ba8b",
+   "fix_body": "a69a3c2a81abb436c20a031a947b55177f3d93af85662e67e8b927b7a973ba8b"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "a_closed_session_clears_the_open_factory_page",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "c17a6763af4e405169d77dbf7ffd0e0b048cd09e268477420f3cc4017b3ab85b",
+   "fix_body": "c17a6763af4e405169d77dbf7ffd0e0b048cd09e268477420f3cc4017b3ab85b"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "a_paste_on_the_factory_page_stays_out_of_the_hidden_editor",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": null,
+   "fix_body": "9766fabe5ca502007daa89d39c86df934a90dcf89af5db2331b38960aa42b91c"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "factory_off_proceeds_once_no_runs_are_live",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "d68aa0e18e568d117f1546ff1daa62ba5912286eb1fa6f63e58fea159d723d37",
+   "fix_body": "d68aa0e18e568d117f1546ff1daa62ba5912286eb1fa6f63e58fea159d723d37"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "factory_off_proceeds_when_the_kernel_is_not_running",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "395c7b5e2aeb17c1172ca247ea8d1111281fefbe6f24532f0d748c422e974754",
+   "fix_body": "395c7b5e2aeb17c1172ca247ea8d1111281fefbe6f24532f0d748c422e974754"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "factory_off_proceeds_when_the_lane_cannot_report",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "038722063ddefb8e1aba0520fb6db57334a0bf3ba57b22d3936ec38e819b0e4f",
+   "fix_body": "038722063ddefb8e1aba0520fb6db57334a0bf3ba57b22d3936ec38e819b0e4f"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "factory_off_refuses_on_a_client_whose_hello_predates_the_gate",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "32f74ab00ecc2cb694a7dacdafd8e23d3f3742381650b15614d577dd587beb79",
+   "fix_body": "32f74ab00ecc2cb694a7dacdafd8e23d3f3742381650b15614d577dd587beb79"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "factory_off_refuses_when_the_advertised_lane_cannot_count",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "febc4a1d6b28c6a13cc72a61b033c7fac91c1d5edc8a799bea5db34709e1f9d9",
+   "fix_body": "febc4a1d6b28c6a13cc72a61b033c7fac91c1d5edc8a799bea5db34709e1f9d9"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "factory_off_refuses_while_runs_are_live",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "8a153e255d8cd1e62e29d505d32f18369f1cbd62e3f4d46e0e1b2e5c2abc2109",
+   "fix_body": "8a153e255d8cd1e62e29d505d32f18369f1cbd62e3f4d46e0e1b2e5c2abc2109"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "factory_on_and_off_round_trip_the_gate_through_the_seam",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "8879969b1eeff2ca0a700a14470dd1df16a7cd6be9395cd4a551b67a56c09023",
+   "fix_body": "8879969b1eeff2ca0a700a14470dd1df16a7cd6be9395cd4a551b67a56c09023"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "factory_page_picker_keys_paint_the_moved_selection_on_the_key",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "ceb53f4db74402678fa65cd812d6c098470b7d98748919d177e0a44644013696",
+   "fix_body": "ceb53f4db74402678fa65cd812d6c098470b7d98748919d177e0a44644013696"
+  },
+  {
+   "path": "crates/pa-tui/tests/factory_command_headless.rs",
+   "name": "factory_status_reports_the_disabled_default_without_a_factory_group",
+   "reason": "same changed test file",
+   "parent_unit": "pa-tui:test:factory_command_headless",
+   "fix_unit": "pa-tui:test:factory_command_headless",
+   "parent_body": "21730e0617939b5b835563f9d755eb562d16637839eb95da39811a76dd404ed7",
+   "fix_body": "21730e0617939b5b835563f9d755eb562d16637839eb95da39811a76dd404ed7"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_create_factory_refuses_while_disabled",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "fa67d32fd5ec208f8b75b37b29ec5a22976c9be7bcb79ee51933bebeb492e66f",
+   "fix_body": "fa67d32fd5ec208f8b75b37b29ec5a22976c9be7bcb79ee51933bebeb492e66f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_factory_entry_updates_refuse_while_disabled",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "d72a35ab894916395395fcf23a06f2012648275f2e30a9b27e8993c43655a3c7",
+   "fix_body": "d72a35ab894916395395fcf23a06f2012648275f2e30a9b27e8993c43655a3c7"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_factory_activity_is_available_while_cell_is_running",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "75746bdc48091da9545ac8b267b1761df8c370e7588feb2b154bf7935e31b9a3",
+   "fix_body": "75746bdc48091da9545ac8b267b1761df8c370e7588feb2b154bf7935e31b9a3"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

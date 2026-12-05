@@ -1,0 +1,179 @@
+{
+ "pr": 3423,
+ "title": "fix daily stats delivery marker lookup",
+ "parent": "1e894a62c20f07311b39130fde6088fa72cecb5c",
+ "fix": "39835a1d2348c6e1473aefe6f306460f04f0bfc6",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3423",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".github/workflows/daily-stats.yml",
+  "scripts/test_daily_stats.py"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/auth/resolve_config_value.rs",
+   "name": "command_resolution_and_cache",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "175260e4d27864d5423329d75099b17f451ca29c7cda54b4ea7b1355a05f4431",
+   "fix_body": "175260e4d27864d5423329d75099b17f451ca29c7cda54b4ea7b1355a05f4431"
+  },
+  {
+   "path": "crates/pa-telemetry/src/catalog.rs",
+   "name": "counter_keys_cover_the_fixed_vocabularies",
+   "reason": "calls affected function",
+   "parent_unit": "pa-telemetry:lib",
+   "fix_unit": "pa-telemetry:lib",
+   "parent_body": "9b95480524cb31e73d65534e245935882e559bd29c0fe584b58c3fdb862d43bf",
+   "fix_body": "9b95480524cb31e73d65534e245935882e559bd29c0fe584b58c3fdb862d43bf"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_api_errors_stop_before_report_preparation_even_after_partial_results",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": null,
+   "fix_body": "cae73856161f84e96b427e2bf1ae9e7b4f9b8dc8cded62e213d638ea818d7bb2"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_day_uses_completed_utc_day_even_before_pacific_midnight",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "19d48b633e6638ec1d4d3cb74ca64e2005cd67d23cae3ccbe100c448a3ad8280",
+   "fix_body": "19d48b633e6638ec1d4d3cb74ca64e2005cd67d23cae3ccbe100c448a3ad8280"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_existing_markers_prevent_duplicate_delivery",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": null,
+   "fix_body": "00be08c391ad0e6e618f3327aa7eebfabafdd9c25197f274165120459468c36e"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_http_failures_never_expose_credentials_or_response_bodies",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "0fe4fcbbb7203611d72b53fbfc176b810556113cba07cac47986e96f0dd93422",
+   "fix_body": "0fe4fcbbb7203611d72b53fbfc176b810556113cba07cac47986e96f0dd93422"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_malformed_server_dates_are_not_logged",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "fffdba477e1e1cf3753c82a27e211a7ed3c822c41c096ea0c9223f52df17d572",
+   "fix_body": "fffdba477e1e1cf3753c82a27e211a7ed3c822c41c096ea0c9223f52df17d572"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_missing_posthog_key_stops_before_network_or_output",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "e62021795a713c933fd7aa75b80d2cc00e8605d41b42ef3c2a32553d55a52b1e",
+   "fix_body": "e62021795a713c933fd7aa75b80d2cc00e8605d41b42ef3c2a32553d55a52b1e"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_offline_prepare_never_sends_or_logs_metric_values",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "b8bef600ff95a42debd5715e4ea1fd565b364bb4e5e26ba25a96c970b0d537c2",
+   "fix_body": "b8bef600ff95a42debd5715e4ea1fd565b364bb4e5e26ba25a96c970b0d537c2"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_oversized_metric_is_rejected_without_traceback_or_output",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "f4943a39c17b5211ef0f180d8209b23feb17d95fe2d0917efcdd53e25cbac0d8",
+   "fix_body": "f4943a39c17b5211ef0f180d8209b23feb17d95fe2d0917efcdd53e25cbac0d8"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_percentage_changes_and_zero_baselines",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "eccea3a9d6eb287f29063949cd8facda43052c3dce9bcbc3bbef994a4a10daab",
+   "fix_body": "eccea3a9d6eb287f29063949cd8facda43052c3dce9bcbc3bbef994a4a10daab"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_prepare_api_uses_fresh_blocking_query",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "d33505030cce5eccc01966f5df911d43787e352f3b2a1aa2677705da4c93b034",
+   "fix_body": "d33505030cce5eccc01966f5df911d43787e352f3b2a1aa2677705da4c93b034"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_rejects_missing_or_malformed_data",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "0a483cb527c97b866b23e0a81230ebd12948fb76d4c259e3f28c9b77925feabb",
+   "fix_body": "0a483cb527c97b866b23e0a81230ebd12948fb76d4c259e3f28c9b77925feabb"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_report_compares_complete_rolling_windows_and_success_rate",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "01d7feba53e31406d589844686209ec86415aab7365c6661724ce86f61493bca",
+   "fix_body": "01d7feba53e31406d589844686209ec86415aab7365c6661724ce86f61493bca"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_series_order_does_not_depend_on_array_order",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "be0a3caf30116149a03602fe6325dcbf4e5ece0fb09b74d286a622260f60d51d",
+   "fix_body": "be0a3caf30116149a03602fe6325dcbf4e5ece0fb09b74d286a622260f60d51d"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_slack_requires_confirmation_without_retry",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "45c3f85f74258b59a8443c991a013cf530d1ffbf4d7f5a68b1c3fedaa27b5e76",
+   "fix_body": "45c3f85f74258b59a8443c991a013cf530d1ffbf4d7f5a68b1c3fedaa27b5e76"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_successful_empty_lookup_allows_report_preparation",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": null,
+   "fix_body": "1c5ad1d039e3f653738e5b78d803ec2532e92b0d6b815fc84cc17a135b4e592a"
+  },
+  {
+   "path": "scripts/test_daily_stats.py",
+   "name": "test_zero_runs_are_unavailable_rate",
+   "reason": "same changed test file",
+   "parent_unit": "python:scripts/test_daily_stats.py",
+   "fix_unit": "python:scripts/test_daily_stats.py",
+   "parent_body": "8542149b3c04b3e8ef64a7cb2de96c437cd77c3d11ea7b01b490053d6cc1951a",
+   "fix_body": "8542149b3c04b3e8ef64a7cb2de96c437cd77c3d11ea7b01b490053d6cc1951a"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

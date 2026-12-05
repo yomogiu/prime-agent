@@ -1,0 +1,19 @@
+{
+ "pr": 4032,
+ "title": "fix(runtime): require patched mcp, pyjwt, and opentelemetry-api",
+ "parent": "9923e3eb6c9a26abef6aaa4c2cdc87990c77522d",
+ "fix": "6cfce8a6f1968dbefbed068a866b98dfd971f797",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4032",
+ "prior_screen": "Dependency or security maintenance",
+ "paths": [
+  ".changes/runtime-py-deps.md",
+  "prime-agent-runtime/pyproject.toml",
+  "prime-agent-runtime/uv.lock"
+ ],
+ "tests": [],
+ "jobs": [
+  "python-lock"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

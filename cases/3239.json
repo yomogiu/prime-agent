@@ -1,0 +1,73 @@
+{
+ "pr": 3239,
+ "title": "fix the nightly refresh on green beta releases",
+ "parent": "55b4f89ae39ba8e1f98cf75343f706b9c62c98ba",
+ "fix": "a2fa2d8ea60d391056cb99e795524829ec2ac39b",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3239",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".github/workflows/release.yml",
+  "crates/pa-core/tests/release_channel_manifest.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/tests/release_channel_manifest.rs",
+   "name": "assembled_archives_carry_the_platform_alias_the_reader_demands",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:release_channel_manifest",
+   "fix_unit": "pa-core:test:release_channel_manifest",
+   "parent_body": "e05d831de0fae9e635ee976c0ee79503efed1b5c79cb8f5715d2e8fdc76b33e1",
+   "fix_body": "e05d831de0fae9e635ee976c0ee79503efed1b5c79cb8f5715d2e8fdc76b33e1"
+  },
+  {
+   "path": "crates/pa-core/tests/release_channel_manifest.rs",
+   "name": "the_producer_emits_a_nightly_manifest_the_reader_accepts",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:release_channel_manifest",
+   "fix_unit": "pa-core:test:release_channel_manifest",
+   "parent_body": "fac503a97df7f0ae0bddb16fce3e4bbcf461a05a819a38b3621361439470a4d0",
+   "fix_body": "fac503a97df7f0ae0bddb16fce3e4bbcf461a05a819a38b3621361439470a4d0"
+  },
+  {
+   "path": "crates/pa-core/tests/release_channel_manifest.rs",
+   "name": "the_producer_emits_a_stable_manifest_the_reader_accepts",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:release_channel_manifest",
+   "fix_unit": "pa-core:test:release_channel_manifest",
+   "parent_body": "c1ae7185502f198d8a66cb189f05e707f56ab929d3256251673c87ca6a3e8f4b",
+   "fix_body": "c1ae7185502f198d8a66cb189f05e707f56ab929d3256251673c87ca6a3e8f4b"
+  },
+  {
+   "path": "crates/pa-core/tests/release_channel_manifest.rs",
+   "name": "the_producer_refuses_rows_the_reader_rejects",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:release_channel_manifest",
+   "fix_unit": "pa-core:test:release_channel_manifest",
+   "parent_body": "7eef499e9211838485de409525dc3abc5543f6c872619ea4adc0f41348c348b2",
+   "fix_body": "7eef499e9211838485de409525dc3abc5543f6c872619ea4adc0f41348c348b2"
+  },
+  {
+   "path": "crates/pa-core/tests/release_channel_manifest.rs",
+   "name": "the_rolling_nightly_refresh_is_a_serialized_job",
+   "reason": "changed test",
+   "parent_unit": "pa-core:test:release_channel_manifest",
+   "fix_unit": "pa-core:test:release_channel_manifest",
+   "parent_body": "61abcfd3882b0174f239090d40921d69b4b5d5c6098094ef160a8ad2312fed91",
+   "fix_body": "e3173d0be2253c20f130a570f8d09dee70770b64becbc18da337055ef71de967"
+  },
+  {
+   "path": "crates/pa-core/tests/release_channel_manifest.rs",
+   "name": "the_workflow_wires_the_channel_manifest_producer",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:test:release_channel_manifest",
+   "fix_unit": "pa-core:test:release_channel_manifest",
+   "parent_body": "e0cb4035a09f36411ef0e566e07c0a9157a2e19ba6ed980f620c7db66c9abe9d",
+   "fix_body": "e0cb4035a09f36411ef0e566e07c0a9157a2e19ba6ed980f620c7db66c9abe9d"
+  }
+ ],
+ "jobs": [
+  "workflow-syntax:.github/workflows/release.yml"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

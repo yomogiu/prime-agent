@@ -1,0 +1,19 @@
+{
+ "pr": 4091,
+ "title": "fix: accept the home uv install when the launch boundary is home itself",
+ "parent": "b144261510b985ff12fdac7569630234584a950c",
+ "fix": "510d18c2b739eb4406fa9a4cd0c052301ba68966",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4091",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/windows-uv-discovery-20261118.md",
+  "crates/pa-core/src/kernel/bootstrap/venv/uv.rs",
+  "crates/pa-core/src/kernel/python_env.rs"
+ ],
+ "tests": [],
+ "jobs": [
+  "cargo-check:pa-core"
+ ],
+ "platform": "ubuntu-24.04",
+ "scope": "defensive compatibility or dependency check"
+}

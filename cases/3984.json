@@ -1,0 +1,263 @@
+{
+ "pr": 3984,
+ "title": "fix(discovery): see the default Linux daemon for uid 1000 and root",
+ "parent": "063e22d98db8ad6ff1ffb63e443458748c0072c7",
+ "fix": "6eca1ec47d7e49c903abc5d3af2b6148f376d6fe",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3984",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/fix-discovery-default-socket-dirs.md",
+  "crates/pa-cli/README.md",
+  "crates/pa-cli/src/daemon_discovery/kill.rs",
+  "crates/pa-cli/src/daemon_discovery/mod.rs",
+  "crates/pa-cli/src/daemon_discovery/scan.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/src/config.rs",
+   "name": "daemon_socket_resolution_prefers_flag_then_env_then_default",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "e55e626f650e2731ec5097cc6db709e92e5926227fe7ae2b68a3cb7fe36a3db3",
+   "fix_body": "e55e626f650e2731ec5097cc6db709e92e5926227fe7ae2b68a3cb7fe36a3db3"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/kill.rs",
+   "name": "force_kill_daemon_confirms_the_death_of_a_killable_process",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "a76512b93a24bd8aae962dd4181cd86b463703ca1b16c4ce0991c44beb4b539b",
+   "fix_body": "a76512b93a24bd8aae962dd4181cd86b463703ca1b16c4ce0991c44beb4b539b"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/kill.rs",
+   "name": "force_kill_daemon_escalates_to_sigkill_and_waits_for_the_death",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "4eecca1ac7660d0795e78c1ce0828def0566bfb9219ac339cee1a8a6f3a608bb",
+   "fix_body": "4eecca1ac7660d0795e78c1ce0828def0566bfb9219ac339cee1a8a6f3a608bb"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/kill.rs",
+   "name": "force_kill_daemon_reports_an_already_dead_pid_as_dead",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "d7fbc6248099fb3255446a93e1cf32455c5dddf7fbdd456de3804749c920f791",
+   "fix_body": "d7fbc6248099fb3255446a93e1cf32455c5dddf7fbdd456de3804749c920f791"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/kill.rs",
+   "name": "never_touch_socket_files_are_refused",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": null,
+   "parent_body": "2c7694876eca69c79ccc52c68657b0fb01771730e1e22cc6d053d6bdf0717619",
+   "fix_body": null
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/kill.rs",
+   "name": "residual_sweep_never_touches_a_never_touch_dir",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": null,
+   "parent_body": "ab1bdff3a65b037d03f3a70f7dedfcfa0c91493b29006643bcc042fb3601282c",
+   "fix_body": null
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/kill.rs",
+   "name": "residual_sweep_over_an_empty_fixture_root_reports_nothing",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "6cf3ee7315883f4f27e8f3f49055c4cacbea6051e06284c82959bdbe94103081",
+   "fix_body": "6cf3ee7315883f4f27e8f3f49055c4cacbea6051e06284c82959bdbe94103081"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/kill.rs",
+   "name": "terminate_verified_listener_confirms_the_death_of_a_live_listener",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "b34d529882318da67ff4b94cf6abfec386411b44798054cccc6be7d9f42a0262",
+   "fix_body": "b34d529882318da67ff4b94cf6abfec386411b44798054cccc6be7d9f42a0262"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/mod.rs",
+   "name": "a_pinned_root_claims_only_its_pinned_socket",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "13745808240eb9573f9f0019441b00420cb9cca3f286c1d945258193e9b06692",
+   "fix_body": "13745808240eb9573f9f0019441b00420cb9cca3f286c1d945258193e9b06692"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/mod.rs",
+   "name": "a_probe_never_connects_to_a_never_touch_path",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": null,
+   "parent_body": "830690c3a4372f0826991f331db9056d7fac35c72aff04a3a7d2838203ae08e0",
+   "fix_body": null
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/mod.rs",
+   "name": "a_scan_rooted_on_a_never_touch_dir_surfaces_no_listeners",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": null,
+   "parent_body": "e89f6c73291f4148a701545ceda0e81f8b63e4b8fdc88c9c79107013d6eae4f4",
+   "fix_body": null
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/mod.rs",
+   "name": "discovery_reports_orphan_files_inside_the_given_root_only",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "5af6e913ba70648fc4a7b54d110696211e903e75a4090cd13e420e12552bd589",
+   "fix_body": "5af6e913ba70648fc4a7b54d110696211e903e75a4090cd13e420e12552bd589"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/mod.rs",
+   "name": "named_pipe_discovery_probes_the_default_endpoint_without_tracked_workers",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "1f28a8bbe0605026aa9c16b035abcbec33f8da69fee972b3e0a21000900c9c60",
+   "fix_body": "1f28a8bbe0605026aa9c16b035abcbec33f8da69fee972b3e0a21000900c9c60"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/mod.rs",
+   "name": "never_touch_paths_are_excluded_even_when_the_root_points_at_them",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": null,
+   "parent_body": "45068142b43f922ad36766896181d91b1f235c5ba3fb069ddc9a81c098cd0e1a",
+   "fix_body": null
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/mod.rs",
+   "name": "state_root_matches_own_paths_only",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "853da662efc41b6617a50b77842131012dc56069e720b03c2b46bb344c8e9d39",
+   "fix_body": "853da662efc41b6617a50b77842131012dc56069e720b03c2b46bb344c8e9d39"
+  },
+  {
+   "path": "crates/pa-cli/src/daemon_discovery/mod.rs",
+   "name": "the_linux_default_socket_dir_belongs_to_its_root",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-cli:lib",
+   "parent_body": null,
+   "fix_body": "ffd611704508407f30204b95b59301814b51837af4c97ccb2c1b7ca10ad0472d"
+  },
+  {
+   "path": "crates/pa-cli/tests/acp_mode_e2e.rs",
+   "name": "acp_daemon_attached_default_session_persists_and_resumes",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:acp_mode_e2e",
+   "fix_unit": "pa-cli:test:acp_mode_e2e",
+   "parent_body": "5333a63d08ecf9db5f6ecb897d7b6e956e39831d5cae701b694b4a1d8e560944",
+   "fix_body": "5333a63d08ecf9db5f6ecb897d7b6e956e39831d5cae701b694b4a1d8e560944"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_discovery_e2e.rs",
+   "name": "discovery_and_shutdown_from_another_root_leave_a_foreign_daemon_alive",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:daemon_discovery_e2e",
+   "fix_unit": "pa-cli:test:daemon_discovery_e2e",
+   "parent_body": "b9047879113a78ebd513787ba93aaa49d5002eaf24bb76af58337a10197aaeb0",
+   "fix_body": "b9047879113a78ebd513787ba93aaa49d5002eaf24bb76af58337a10197aaeb0"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_discovery_e2e.rs",
+   "name": "doctor_lists_and_then_reaps_an_idle_root_owned_daemon",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:daemon_discovery_e2e",
+   "fix_unit": "pa-cli:test:daemon_discovery_e2e",
+   "parent_body": "9f7cc4c0157b67a13eae0e15f2844d3b32e92d7792d26e8afdcfe335d005364b",
+   "fix_body": "9f7cc4c0157b67a13eae0e15f2844d3b32e92d7792d26e8afdcfe335d005364b"
+  },
+  {
+   "path": "crates/pa-cli/tests/daemon_discovery_e2e.rs",
+   "name": "force_shutdown_from_an_env_pinned_root_stops_only_that_daemon_tree",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-cli:test:daemon_discovery_e2e",
+   "fix_unit": "pa-cli:test:daemon_discovery_e2e",
+   "parent_body": "942a4750066ed2eb83c0ab616240b7814ce3aa1623789a12299bb4d01ee3f89d",
+   "fix_body": "942a4750066ed2eb83c0ab616240b7814ce3aa1623789a12299bb4d01ee3f89d"
+  },
+  {
+   "path": "crates/pa-tui/src/direct_transport.rs",
+   "name": "worker_death_emits_direct_link_lost",
+   "reason": "calls affected function",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "5fa4c89fedff14f04d1ab3d4ee86bd69e79b3daf7e330be664522bf2db35d087",
+   "fix_body": "5fa4c89fedff14f04d1ab3d4ee86bd69e79b3daf7e330be664522bf2db35d087"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_owner_exit_wakes_the_wait_without_polling",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "24c7e0174849df20edf0766033ac0791aad246d03334045cbea35246e899cfe4",
+   "fix_body": "24c7e0174849df20edf0766033ac0791aad246d03334045cbea35246e899cfe4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_winjob.py",
+   "name": "test_job_process_close_deferred_while_wait_in_flight",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_winjob.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_winjob.py",
+   "parent_body": "9c9330938b458e461afad810a7293dddb115c6657b3c731f7e561f87b3a90dfb",
+   "fix_body": "9c9330938b458e461afad810a7293dddb115c6657b3c731f7e561f87b3a90dfb"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_winjob.py",
+   "name": "test_job_process_close_during_wait_caches_exit_before_deferred_close",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_winjob.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_winjob.py",
+   "parent_body": "d88438093e5eb2baccae8dd058730e5a79c966bfdd91426a114b7ccb20b0a0fe",
+   "fix_body": "d88438093e5eb2baccae8dd058730e5a79c966bfdd91426a114b7ccb20b0a0fe"
+  },
+  {
+   "path": "scripts/test_check_agent_bounce.py",
+   "name": "test_client_skips_events_but_checks_correlated_command_failure",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/test_check_agent_bounce.py",
+   "fix_unit": "python:scripts/test_check_agent_bounce.py",
+   "parent_body": "52361eda9cf9a81305d3a0f5458a5d37e09d743591b8789a49e801ce5912aa7d",
+   "fix_body": "52361eda9cf9a81305d3a0f5458a5d37e09d743591b8789a49e801ce5912aa7d"
+  },
+  {
+   "path": "scripts/test_check_live_mcp.py",
+   "name": "test_jsonl_client_preserves_fragmented_frames_and_protocol",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/test_check_live_mcp.py",
+   "fix_unit": "python:scripts/test_check_live_mcp.py",
+   "parent_body": "c828b0b189ac65619de4bab14543e9cea02013a5c14105098f0ad3c49d418114",
+   "fix_body": "c828b0b189ac65619de4bab14543e9cea02013a5c14105098f0ad3c49d418114"
+  },
+  {
+   "path": "scripts/test_check_reconnect_version.py",
+   "name": "test_restarted_catalog_response_waits_for_capture_release",
+   "reason": "calls affected function",
+   "parent_unit": "python:scripts/test_check_reconnect_version.py",
+   "fix_unit": "python:scripts/test_check_reconnect_version.py",
+   "parent_body": "7d5483a70f5bf22f1dd7034ad30542f3d56e47b35dc4801ba9d1e6de170b5970",
+   "fix_body": "7d5483a70f5bf22f1dd7034ad30542f3d56e47b35dc4801ba9d1e6de170b5970"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

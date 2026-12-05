@@ -1,0 +1,842 @@
+{
+ "pr": 4128,
+ "title": "fix(mcp): name the command that exists in the MCP skill, the OAuth errors, and the changelog",
+ "parent": "f4d6df49cc9eb6d349ddd8d904252764451efcd1",
+ "fix": "523e47817918249c2d85d1d5391560d01fd37e40",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4128",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/mcp-login-guidance-20261120.md",
+  "CHANGELOG.md",
+  "crates/pa-cli/README.md",
+  "crates/pa-cli/src/interactive_mode.rs",
+  "crates/pa-cli/src/mcp_login.rs",
+  "crates/pa-cli/tests/login_panel_pty_e2e.rs",
+  "crates/pa-core/src/mcp/oauth.rs",
+  "crates/pa-tui/README.md",
+  "crates/pa-tui/src/client_auth.rs",
+  "crates/pa-tui/src/interactive.rs",
+  "crates/pa-tui/src/session_ui/auth.rs",
+  "docs/google-workspace-mcp.md",
+  "docs/slack-mcp.md",
+  "prime-agent-runtime/src/rlm/mcp.py",
+  "prime-agent-runtime/src/rlm/mcp_base.py",
+  "prime-agent-runtime/test/test_mcp.py",
+  "skills/mcp/SKILL.md"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-cli/src/interactive_mode/tests.rs",
+   "name": "build_tui_options_opens_a_fork_as_the_startup_session",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "982b6e411a50fc80236ff71cb7a46670349c4b4f826cb6176b4fb1fee234eb12",
+   "fix_body": "982b6e411a50fc80236ff71cb7a46670349c4b4f826cb6176b4fb1fee234eb12"
+  },
+  {
+   "path": "crates/pa-cli/src/interactive_mode/tests.rs",
+   "name": "build_tui_options_reads_code_block_indent_settings",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "129fce901037a8533b8e9ff8a4fca4f85cd26ee04cf626313e99032951b3dbdb",
+   "fix_body": "129fce901037a8533b8e9ff8a4fca4f85cd26ee04cf626313e99032951b3dbdb"
+  },
+  {
+   "path": "crates/pa-cli/src/interactive_mode/tests.rs",
+   "name": "interactive_resume_restores_saved_cwd_and_project_settings_unless_overridden",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "243ea3bcb9c441460f21d4bdc7b66950553f75af27a0394b69e26e53cad473b9",
+   "fix_body": "243ea3bcb9c441460f21d4bdc7b66950553f75af27a0394b69e26e53cad473b9"
+  },
+  {
+   "path": "crates/pa-cli/src/mcp_login.rs",
+   "name": "cli_mcp_settings_stay_global_after_refresh",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "e7da66b0d269371250f60c6aa47c3e48d97ee784bca55d9971f026d2cf4f5e67",
+   "fix_body": "e7da66b0d269371250f60c6aa47c3e48d97ee784bca55d9971f026d2cf4f5e67"
+  },
+  {
+   "path": "crates/pa-cli/src/mcp_login.rs",
+   "name": "login_persists_endpoint_bound_creds_and_reports_connected",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "3a590dabba683c2d8d6853792ad214312f1fa93d3a46e2f50f6f5d1ad4404ef4",
+   "fix_body": "3a590dabba683c2d8d6853792ad214312f1fa93d3a46e2f50f6f5d1ad4404ef4"
+  },
+  {
+   "path": "crates/pa-cli/src/mcp_login.rs",
+   "name": "logout_removes_the_credential_with_ts_wording",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": null,
+   "parent_body": "63272d4933318233c4cfc12c58b38eefdd772313a90163b39a4b8705a345689c",
+   "fix_body": null
+  },
+  {
+   "path": "crates/pa-cli/src/mcp_login.rs",
+   "name": "the_api_key_flow_stores_the_exact_runtime_contract",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "055eeb5d4eb5e3f46be823badc5a94cbffa92ff1c6997866154f9c9739b38ceb",
+   "fix_body": "055eeb5d4eb5e3f46be823badc5a94cbffa92ff1c6997866154f9c9739b38ceb"
+  },
+  {
+   "path": "crates/pa-cli/src/provider_login/tests.rs",
+   "name": "a_stored_web_search_key_pairs_with_the_logout_row",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "ff41879923e9c6c0f7bc8ca5846b50745b509c2ebedfef62ebada750dcb219ab",
+   "fix_body": "ff41879923e9c6c0f7bc8ca5846b50745b509c2ebedfef62ebada750dcb219ab"
+  },
+  {
+   "path": "crates/pa-cli/src/provider_login/tests.rs",
+   "name": "login_stores_an_api_key_and_logout_removes_it",
+   "reason": "calls affected function",
+   "parent_unit": "pa-cli:lib",
+   "fix_unit": "pa-cli:lib",
+   "parent_body": "2d13aabcac854c55c1d08a9286798cbf10116b3ec67ecc4e3536f34a0f6ffee1",
+   "fix_body": "2d13aabcac854c55c1d08a9286798cbf10116b3ec67ecc4e3536f34a0f6ffee1"
+  },
+  {
+   "path": "crates/pa-cli/tests/login_panel_pty_e2e.rs",
+   "name": "login_panel_child_mode",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:login_panel_pty_e2e",
+   "fix_unit": "pa-cli:test:login_panel_pty_e2e",
+   "parent_body": "11a8cd4181ce03081bfb34a8bc8ebf9e9af7d43698c9bc886a4f5462c3eeff72",
+   "fix_body": "11a8cd4181ce03081bfb34a8bc8ebf9e9af7d43698c9bc886a4f5462c3eeff72"
+  },
+  {
+   "path": "crates/pa-cli/tests/login_panel_pty_e2e.rs",
+   "name": "login_panel_mcp_child_mode",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:login_panel_pty_e2e",
+   "fix_unit": "pa-cli:test:login_panel_pty_e2e",
+   "parent_body": "31e20acea6287498224dba0b1e1c48fd734e67f6c743555e0685bea1b9ec0690",
+   "fix_body": "31e20acea6287498224dba0b1e1c48fd734e67f6c743555e0685bea1b9ec0690"
+  },
+  {
+   "path": "crates/pa-cli/tests/login_panel_pty_e2e.rs",
+   "name": "mcp_view_enter_login_renders_inline_without_a_terminal_takeover",
+   "reason": "changed test",
+   "parent_unit": "pa-cli:test:login_panel_pty_e2e",
+   "fix_unit": "pa-cli:test:login_panel_pty_e2e",
+   "parent_body": "7192240feee89c30e899b789d2d9e28d8675e27482f42de14c130d1125c8f2ba",
+   "fix_body": "0145d01691beef7e64e0394092126eb528a537514c7b3484fa3b5c45651478f5"
+  },
+  {
+   "path": "crates/pa-cli/tests/login_panel_pty_e2e.rs",
+   "name": "model_picker_routes_the_sign_in_flow_and_applies_after_login",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:login_panel_pty_e2e",
+   "fix_unit": "pa-cli:test:login_panel_pty_e2e",
+   "parent_body": "c15c6e5c8c371cd747c0bf8af990f4d2b56dc35123aac5837066aa3f3c9475b7",
+   "fix_body": "c15c6e5c8c371cd747c0bf8af990f4d2b56dc35123aac5837066aa3f3c9475b7"
+  },
+  {
+   "path": "crates/pa-cli/tests/login_panel_pty_e2e.rs",
+   "name": "model_sign_in_child_mode",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:login_panel_pty_e2e",
+   "fix_unit": "pa-cli:test:login_panel_pty_e2e",
+   "parent_body": "d6a4d12e8e19d750881fb004e80673351ebe5868df65cb4a710d52fedfd08ea3",
+   "fix_body": "d6a4d12e8e19d750881fb004e80673351ebe5868df65cb4a710d52fedfd08ea3"
+  },
+  {
+   "path": "crates/pa-cli/tests/login_panel_pty_e2e.rs",
+   "name": "prime_login_renders_the_team_picker_without_a_terminal_takeover",
+   "reason": "same changed test file",
+   "parent_unit": "pa-cli:test:login_panel_pty_e2e",
+   "fix_unit": "pa-cli:test:login_panel_pty_e2e",
+   "parent_body": "1312030ec498b0ca4da58af9a009f6e70fb18171345d5056abad233621c73f58",
+   "fix_body": "1312030ec498b0ca4da58af9a009f6e70fb18171345d5056abad233621c73f58"
+  },
+  {
+   "path": "crates/pa-core/src/auth/manager/tests.rs",
+   "name": "set_and_remove_credentials",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "489fe8d7903b6bf67bf441cecb2c65deceab0c1691583787acfcec871289fe0a",
+   "fix_body": "489fe8d7903b6bf67bf441cecb2c65deceab0c1691583787acfcec871289fe0a"
+  },
+  {
+   "path": "crates/pa-core/src/mcp/login.rs",
+   "name": "mcp_oauth_refreshes_expired_credentials",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "c24d5167a1f97c9a50842df903ab971709abd79fa84d2309ab38f2be827be609",
+   "fix_body": "c24d5167a1f97c9a50842df903ab971709abd79fa84d2309ab38f2be827be609"
+  },
+  {
+   "path": "crates/pa-core/src/mcp/login.rs",
+   "name": "slack_login_persists_refreshes_and_can_login_again",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "2b6a6b04c8b7b439a194184c451a3504d92162137bd5fb0a9e9071bf93540685",
+   "fix_body": "2b6a6b04c8b7b439a194184c451a3504d92162137bd5fb0a9e9071bf93540685"
+  },
+  {
+   "path": "crates/pa-core/src/mcp/oauth.rs",
+   "name": "discovery_mode_change_requires_relogin",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "3fbed682d3398f0fd5411a87276ad83a2e98f859a6ec7a5fbe7c63a60b96045b",
+   "fix_body": "3fbed682d3398f0fd5411a87276ad83a2e98f859a6ec7a5fbe7c63a60b96045b"
+  },
+  {
+   "path": "crates/pa-core/src/mcp/oauth.rs",
+   "name": "redirected_token_post_rejected",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "8c4245bfa7e8bdf5b8a545fc468f5f63ce810556cbc73ad6b3df77d800fe9b4f",
+   "fix_body": "8c4245bfa7e8bdf5b8a545fc468f5f63ce810556cbc73ad6b3df77d800fe9b4f"
+  },
+  {
+   "path": "crates/pa-core/src/mcp/oauth.rs",
+   "name": "refresh_validates_audience_modes",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "0e014adbaf7cc6bd737f2a9c871eacb3bbdcbff14090e1edc1e2ad36ea31bea1",
+   "fix_body": "0e014adbaf7cc6bd737f2a9c871eacb3bbdcbff14090e1edc1e2ad36ea31bea1"
+  },
+  {
+   "path": "crates/pa-core/src/mcp/oauth.rs",
+   "name": "refresh_validates_bindings",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "0fd75e90a39597ef0b9e8bcc0e86c0110f5fb8f2e5f3d1ba40fcf3253c5ba8ad",
+   "fix_body": "0fd75e90a39597ef0b9e8bcc0e86c0110f5fb8f2e5f3d1ba40fcf3253c5ba8ad"
+  },
+  {
+   "path": "crates/pa-core/src/mcp/oauth.rs",
+   "name": "settled_browser_code_wins_over_paste_cancel_and_validation_errors",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "90158fa2d9ac8a587189d59b8a4ea2e60c2e2b952a4e498dcdc898ff7f54e4ec",
+   "fix_body": "90158fa2d9ac8a587189d59b8a4ea2e60c2e2b952a4e498dcdc898ff7f54e4ec"
+  },
+  {
+   "path": "crates/pa-core/src/mcp/oauth.rs",
+   "name": "zero_callback_port_fails_before_any_oauth_request",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "c9c060be953eb09622a76360e76292306a41089c742aa5562982163a73b58b6b",
+   "fix_body": "c9c060be953eb09622a76360e76292306a41089c742aa5562982163a73b58b6b"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/provider_adapter.rs",
+   "name": "an_aborted_refresh_never_resurrects_a_logout",
+   "reason": "calls affected function",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "78216b400f7f0f673128178d11c594d1b35f8bde675760397fb7dfd7f16e3ab8",
+   "fix_body": "78216b400f7f0f673128178d11c594d1b35f8bde675760397fb7dfd7f16e3ab8"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/tests.rs",
+   "name": "a_skill_command_prompt_expands_into_the_skill_block",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d2230fe986222b5915be6822e2daa967bffbbad397b11f1f82a8eebc063bc584",
+   "fix_body": "d2230fe986222b5915be6822e2daa967bffbbad397b11f1f82a8eebc063bc584"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/tests.rs",
+   "name": "an_unknown_skill_command_passes_through",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "5262e13b8186fb83020617296bc4f9fcb5f68314027fd0308cca9ebb4d47d4fc",
+   "fix_body": "5262e13b8186fb83020617296bc4f9fcb5f68314027fd0308cca9ebb4d47d4fc"
+  },
+  {
+   "path": "crates/pa-core/src/skills/mod.rs",
+   "name": "expands_a_known_skill_command_with_and_without_args",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "28773bc02108d7ac67269ee6a4f5581172332d431e716c41ece931ae59ff3d20",
+   "fix_body": "28773bc02108d7ac67269ee6a4f5581172332d431e716c41ece931ae59ff3d20"
+  },
+  {
+   "path": "crates/pa-daemon/src/agent_engine/tests/live_auth.rs",
+   "name": "a_mid_session_xai_login_switches_the_request_model_live",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "f2a4a9b8f7eaa72ae72117cbe46554bd0bdd3d325e2aa4f3204130b9546597cd",
+   "fix_body": "f2a4a9b8f7eaa72ae72117cbe46554bd0bdd3d325e2aa4f3204130b9546597cd"
+  },
+  {
+   "path": "crates/pa-tui/src/autocomplete/tests.rs",
+   "name": "skill_command_completes_into_the_argument_position",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": "pa-tui:lib",
+   "parent_body": "595d8408fdc7377f89cfb79e563568a4257c1555a78cf879504dff3d21beaeeb",
+   "fix_body": "595d8408fdc7377f89cfb79e563568a4257c1555a78cf879504dff3d21beaeeb"
+  },
+  {
+   "path": "crates/pa-tui/src/client_auth.rs",
+   "name": "login_and_logout_dispatch_with_ts_wording",
+   "reason": "changed test",
+   "parent_unit": "pa-tui:lib",
+   "fix_unit": null,
+   "parent_body": "b57a6d1800d0249a9a603fd4febadc17e2a20bce83e2d4ad74b44b8d4d65709c",
+   "fix_body": null
+  },
+  {
+   "path": "crates/pa-tui/src/client_auth.rs",
+   "name": "login_dispatches_with_ts_wording",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-tui:lib",
+   "parent_body": null,
+   "fix_body": "f4b953e8368f00856f9cf0c133a5a54f01abdbe7c22ccca83e484a2dffddce1c"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_name_rules_mirror_the_skill_library",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "3dc567daf724cd46700dbb20b41d7dfcdb644a96d889b25c75d1e30c805dbb83",
+   "fix_body": "3dc567daf724cd46700dbb20b41d7dfcdb644a96d889b25c75d1e30c805dbb83"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_acp_config_skips_oauth_identity_and_refresh",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "a9464d517fdc63f3cd0e9d9073e5bcfd50a0c22d5804d460986c04406fb0f0d6",
+   "fix_body": "a9464d517fdc63f3cd0e9d9073e5bcfd50a0c22d5804d460986c04406fb0f0d6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_acp_headers_never_consult_or_override_host_oauth",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "b47b06e951bf24deaebbdf6efa9c81f4d8abac219e83184404b37a55663abaa3",
+   "fix_body": "b47b06e951bf24deaebbdf6efa9c81f4d8abac219e83184404b37a55663abaa3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_acp_stdio_env_uses_literal_values_without_ambient_secrets",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "54a24257a749b248e3b3192fa237613e9b0fa639e9a782cf55cfc42a844d218e",
+   "fix_body": "54a24257a749b248e3b3192fa237613e9b0fa639e9a782cf55cfc42a844d218e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_boolean_timeout_is_rejected",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "20005415a8da5cf65a456e84d1890778f5129893b0390340c464aec74963c693",
+   "fix_body": "20005415a8da5cf65a456e84d1890778f5129893b0390340c464aec74963c693"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_call_timeout_cancels_request",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "4372b2a3099a4f63c831ca12fa77c254f12eb2c734f16328ef50aecfd82aa8b5",
+   "fix_body": "4372b2a3099a4f63c831ca12fa77c254f12eb2c734f16328ef50aecfd82aa8b5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_cancelled_close_can_be_retried",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "b09dc7276611f716c24153de629fdb4e749bb1d2c121ca6253dab30f4dd20444",
+   "fix_body": "b09dc7276611f716c24153de629fdb4e749bb1d2c121ca6253dab30f4dd20444"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_close_is_idempotent",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "af6cf3747872caad1bafa2a208a67cde9236e7ee9503ed1eab1a1ac583ab9ec4",
+   "fix_body": "af6cf3747872caad1bafa2a208a67cde9236e7ee9503ed1eab1a1ac583ab9ec4"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_close_waits_for_inflight_startup",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "870578937279c31af069f5aaf2811dca98209f9cae54da92da7d5fd5ef64d5ca",
+   "fix_body": "870578937279c31af069f5aaf2811dca98209f9cae54da92da7d5fd5ef64d5ca"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_config_failure_preserves_cached_generation",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "afb6d5777b82a81ee8d6969ec099fd548b71fd4a936d25376f9834dbed94d40a",
+   "fix_body": "afb6d5777b82a81ee8d6969ec099fd548b71fd4a936d25376f9834dbed94d40a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_cross_loop_dispatch_does_not_impose_a_second_deadline",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "3e87f1a89dbcbad40a98213ebcd917d93606e5192690bad0b7e19829522b04b3",
+   "fix_body": "3e87f1a89dbcbad40a98213ebcd917d93606e5192690bad0b7e19829522b04b3"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_describe_tool_returns_schema_copy",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "af9cfd287cc5463f83e99abaa4b742812c0133ac59e7c433395c8401ddbb6c5a",
+   "fix_body": "af9cfd287cc5463f83e99abaa4b742812c0133ac59e7c433395c8401ddbb6c5a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_diagnostics_do_not_contain_headers_or_env_secrets",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "79c4426744779d9a290154b41404f8043048cbfcf4472af03ad47ee319987f7a",
+   "fix_body": "79c4426744779d9a290154b41404f8043048cbfcf4472af03ad47ee319987f7a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_discover_cursor_paging_is_honest",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "fa7c9f6b6fe228ad2efc74c979247fe0a1a9bbf2ca29c08300cb9b1d4dc4f42d",
+   "fix_body": "fa7c9f6b6fe228ad2efc74c979247fe0a1a9bbf2ca29c08300cb9b1d4dc4f42d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_enabled_then_disabled_filters_listing_and_dispatch",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "f6342cd3508e1d3111bd54c2b13afb9e0fa0197a0b706425c7ac9f912c8f0b94",
+   "fix_body": "f6342cd3508e1d3111bd54c2b13afb9e0fa0197a0b706425c7ac9f912c8f0b94"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_endpoint_bound_credential_never_attaches_to_another_url",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "d46bfa255c141e06fa7fdc7cedd7b21b8860a8f177104fecf8dff5ca65430d81",
+   "fix_body": "d46bfa255c141e06fa7fdc7cedd7b21b8860a8f177104fecf8dff5ca65430d81"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_host_inventory_failures_never_expose_the_original_exception",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "b24d9375bf2d6bc6cb09b2fac7b931b2ce1f6b2170ed693f4eb3157cc1a6d6ef",
+   "fix_body": "b24d9375bf2d6bc6cb09b2fac7b931b2ce1f6b2170ed693f4eb3157cc1a6d6ef"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_host_inventory_timeouts_report_a_fixed_message",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "4f9ad3d94f0cea2f77f7735a0132b3b6a3ce55baac3653a7f0d9e47614287147",
+   "fix_body": "4f9ad3d94f0cea2f77f7735a0132b3b6a3ce55baac3653a7f0d9e47614287147"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_inventory_wraps_host_failures_without_echoing_them",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "956438b8526a0fc4bb21d3847211588d399206811f7822efde5d88ebae2f600a",
+   "fix_body": "956438b8526a0fc4bb21d3847211588d399206811f7822efde5d88ebae2f600a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_list_connections_passes_through_and_scrubs_secret_keys",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "c2ba63c33841d5fc3c50a7e40323779041188ef43e2247ee7529adf2a263017b",
+   "fix_body": "c2ba63c33841d5fc3c50a7e40323779041188ef43e2247ee7529adf2a263017b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_list_connections_rejects_malformed_host_data",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "c8b6bfbd05eaa9657d75f2705b35b74f78d9b2859ab0c9c000e6a643fd673bc9",
+   "fix_body": "c8b6bfbd05eaa9657d75f2705b35b74f78d9b2859ab0c9c000e6a643fd673bc9"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_list_plugins_forwards_filters_limit_and_cursor",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "200081b598122e82db44cb94452fefd371f0b708818fa0a1769269ed6fd73cdc",
+   "fix_body": "200081b598122e82db44cb94452fefd371f0b708818fa0a1769269ed6fd73cdc"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_list_plugins_validates_inputs_and_host_shapes",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "60934a238a90e53e44305c553b1f76cfadd10cb54e52ede7c662fecaf708f85b",
+   "fix_body": "60934a238a90e53e44305c553b1f76cfadd10cb54e52ede7c662fecaf708f85b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_list_tools_returns_isolated_copies",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "da92fd0b88e42279e1a801af399748eea5eebe8f2db323b91d892aa263237678",
+   "fix_body": "da92fd0b88e42279e1a801af399748eea5eebe8f2db323b91d892aa263237678"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_open_cancellation_after_ready_closes_lifecycle",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "2f257ae9dc61621bb8c7a82995bd19105ad33bf8259a439f8302a1cf5291bfdf",
+   "fix_body": "2f257ae9dc61621bb8c7a82995bd19105ad33bf8259a439f8302a1cf5291bfdf"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_open_http_builds_client_for_http_client_signature",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "e00df99ec5dffee23496c60e8ed036e4590e223904eb347c1323d04b4a8c80e5",
+   "fix_body": "e00df99ec5dffee23496c60e8ed036e4590e223904eb347c1323d04b4a8c80e5"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_open_http_passes_headers_for_headers_signature",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "c837fbc1995e6057ac9b65cd8a1e3b3a27676ecf76ed2af5b3b15f92fb422d70",
+   "fix_body": "c837fbc1995e6057ac9b65cd8a1e3b3a27676ecf76ed2af5b3b15f92fb422d70"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_real_acp_stdio_preserves_cwd_and_exact_env",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "fbd75aa8f610c32c148293f32224297c7eb0770353b33747d03432c99f3003ae",
+   "fix_body": "fbd75aa8f610c32c148293f32224297c7eb0770353b33747d03432c99f3003ae"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_real_anonymous_streamable_http",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "aeed0a2e8499a6a1034beb02ebbef76944b9d63106b115d4cee75dbf1a839d9d",
+   "fix_body": "aeed0a2e8499a6a1034beb02ebbef76944b9d63106b115d4cee75dbf1a839d9d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_real_stdio_argv_cwd_env_and_raw_tool",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "20f1ca82492620fb56ee49fa5e811cfd184a948073f5c9e4b5ae3ae43d61ff55",
+   "fix_body": "20f1ca82492620fb56ee49fa5e811cfd184a948073f5c9e4b5ae3ae43d61ff55"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_real_stdio_startup_diagnostic_is_safe_bounded_and_reaped",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "cf66cbeced99cc394026c2ff5a6fa0ce49ae2a8ac0282d53771a8aeb8b781c55",
+   "fix_body": "cf66cbeced99cc394026c2ff5a6fa0ce49ae2a8ac0282d53771a8aeb8b781c55"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_reload_reaps_real_acp_stdio_process",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "5b5f8f2612d50c855a386de8ed9cc1d9cfa9e7154ba8fdcba64a7e2fb833de18",
+   "fix_body": "5b5f8f2612d50c855a386de8ed9cc1d9cfa9e7154ba8fdcba64a7e2fb833de18"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_reload_remains_reusable_but_shutdown_is_terminal",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "da3ec94fe6ffb9eef30257462a89a1b6769c5b9f7de0b5a49d00a7fd993388e0",
+   "fix_body": "da3ec94fe6ffb9eef30257462a89a1b6769c5b9f7de0b5a49d00a7fd993388e0"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_reload_waits_for_in_flight_first_open",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "098001c69b764cc3100cdae937b29ddc8f6fbee49272bc59e439815db76c8594",
+   "fix_body": "098001c69b764cc3100cdae937b29ddc8f6fbee49272bc59e439815db76c8594"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_reuses_generation_and_closes_before_replacement",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "d4d6f2a7aaae3759c46ef767af1b3791b32ec99d037bb1d22b7a32732cce4fb9",
+   "fix_body": "d4d6f2a7aaae3759c46ef767af1b3791b32ec99d037bb1d22b7a32732cce4fb9"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_schema_alias_and_exact_names",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "834d6c1d192f03c7b7581f3b88c7e812de99ac2d91d265015deac5aa569fead8",
+   "fix_body": "834d6c1d192f03c7b7581f3b88c7e812de99ac2d91d265015deac5aa569fead8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_sdk_result_aliases_preserve_structured_output_and_errors",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "36e68ce5a7c4f412bc14d3a17396e2722662492ec37b9657db4a11d70bae8607",
+   "fix_body": "36e68ce5a7c4f412bc14d3a17396e2722662492ec37b9657db4a11d70bae8607"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_search_plugins_sends_query_and_limit",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "767a60e4ad8dc816500401304d7c2fc94b144d6e611c96f7459ab46769a4fe74",
+   "fix_body": "767a60e4ad8dc816500401304d7c2fc94b144d6e611c96f7459ab46769a4fe74"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_search_tools_bounds_servers_and_reports_truncation",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "ad4825826450746591b6bfa9bb8159791c5294c6c1b72b8560d0a46287c274b6",
+   "fix_body": "ad4825826450746591b6bfa9bb8159791c5294c6c1b72b8560d0a46287c274b6"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_search_tools_scoped_connection_matches_policy_and_limit",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "3c54147d7937cb51d96b81ec981a83691a34167018562a0482649025607a9bc7",
+   "fix_body": "3c54147d7937cb51d96b81ec981a83691a34167018562a0482649025607a9bc7"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_search_tools_without_connection_searches_connected_only",
+   "reason": "changed test",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "c5ff90cbb6b5449bd6bdb30a5aba628206c8232ad4b13db152802d3094124d04",
+   "fix_body": "68a58955feb4e55340f13407098fab28484784b6583654a5173ef590795a6dad"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_search_unavailable_never_echoes_raw_exception_text",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "1d700bbfa57d99af54dd4597274b60115f4401f4c71b19f6563b31b37a7048c1",
+   "fix_body": "1d700bbfa57d99af54dd4597274b60115f4401f4c71b19f6563b31b37a7048c1"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_short_secret_omits_all_child_details",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "ebe350b716e792d971981220f8a479410cb093689d67adc629303c6a6ab76c43",
+   "fix_body": "ebe350b716e792d971981220f8a479410cb093689d67adc629303c6a6ab76c43"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_shutdown_closes_servers_concurrently_with_one_deadline",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "d898d29f851d00779c86d5d3b902c2d2f93a17611c85ff4761ebff999585b1a8",
+   "fix_body": "d898d29f851d00779c86d5d3b902c2d2f93a17611c85ff4761ebff999585b1a8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_startup_cancellation_is_not_wrapped",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "73425635ae543df47ab2779877a52ea125210c5897a9bada08b42cecf36afe8e",
+   "fix_body": "73425635ae543df47ab2779877a52ea125210c5897a9bada08b42cecf36afe8e"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_startup_cleanup_does_not_consume_handshake_deadline",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "78028f1f1a827c0b99c04511d9d473c772fab95941610ffcc1330e2281b97b15",
+   "fix_body": "78028f1f1a827c0b99c04511d9d473c772fab95941610ffcc1330e2281b97b15"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_startup_failure_cleanup_and_server_isolation",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "772a5934a12f15de57df957db60e87362270309db0e6bd2467b4170c85ac1a5d",
+   "fix_body": "772a5934a12f15de57df957db60e87362270309db0e6bd2467b4170c85ac1a5d"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_static_token_auth_identity_hashes_the_bound_bearer",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "3e125ec4f51bd9ec926856d2712a76ea24f69a5abebfc232aeda7ba694909773",
+   "fix_body": "3e125ec4f51bd9ec926856d2712a76ea24f69a5abebfc232aeda7ba694909773"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_static_token_bearer_is_never_env_or_command_resolved",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "6b14140c34a63e6e936c0859c361ba867b91cd08a5832c3ac190fafe21497334",
+   "fix_body": "6b14140c34a63e6e936c0859c361ba867b91cd08a5832c3ac190fafe21497334"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_static_token_failure_is_the_kernel_unavailable_error",
+   "reason": "changed test",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "7318012601f5eb3e6702488a2631c8688ec0429647c171c197b0c66270918485",
+   "fix_body": "80f9b8b0f6be5b1b954df0bd2b4c6bf075457eb635796e2d0d8a15aee15b91a8"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_static_token_headers_attach_only_from_the_bound_credential",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "4c983096e408ade19a7afe675c8e9c72113f0272b234d86d53d24dfcc5bbc3ae",
+   "fix_body": "4c983096e408ade19a7afe675c8e9c72113f0272b234d86d53d24dfcc5bbc3ae"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_status_isolates_failures_and_timeouts",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "897c9a9d660789aeacbae165571432d3eeff6dd5d441615a1d42e42392b55ead",
+   "fix_body": "897c9a9d660789aeacbae165571432d3eeff6dd5d441615a1d42e42392b55ead"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_status_reports_tools_and_errors_per_server",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "a8f9a7df82618f0e5a7a3f958cb3c614ba86678bb0e70a19b36c8bc50053123b",
+   "fix_body": "a8f9a7df82618f0e5a7a3f958cb3c614ba86678bb0e70a19b36c8bc50053123b"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_stdio_env_is_scrubbed_and_tagged",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "d1854225904fe991417becc12cf3db38847b644ffe894edc3693ec4ae0cbe98f",
+   "fix_body": "d1854225904fe991417becc12cf3db38847b644ffe894edc3693ec4ae0cbe98f"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_successful_stdio_discards_startup_stderr",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "714831e801d4312acc36b77e4069ea955d98bb0b566cdb1f49bf914efe9c61ce",
+   "fix_body": "714831e801d4312acc36b77e4069ea955d98bb0b566cdb1f49bf914efe9c61ce"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_mcp.py",
+   "name": "test_unbound_credential_requires_relogin",
+   "reason": "same changed test file",
+   "parent_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_mcp.py",
+   "parent_body": "274f0d62b83e98e5bec92b7f4862bf8d6cff0253f8982e9af6d55f1827f67845",
+   "fix_body": "274f0d62b83e98e5bec92b7f4862bf8d6cff0253f8982e9af6d55f1827f67845"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_owner_watchdog_windows_waits_on_process_handle",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "e6bd4556541e60abb426d7baa93b63772517ddbddbe46e1805e24ec0e3c65b0a",
+   "fix_body": "e6bd4556541e60abb426d7baa93b63772517ddbddbe46e1805e24ec0e3c65b0a"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_repl.py",
+   "name": "test_payload_write_failure_returns_error_dict_and_cleans_temp",
+   "reason": "calls affected function",
+   "parent_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_repl.py",
+   "parent_body": "51a661b77fa5a92228c50d2b0833b81622f894cf04e63995771dd0b7abd2bd3e",
+   "fix_body": "51a661b77fa5a92228c50d2b0833b81622f894cf04e63995771dd0b7abd2bd3e"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

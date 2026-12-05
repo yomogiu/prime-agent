@@ -1,0 +1,288 @@
+{
+ "pr": 4095,
+ "title": "fix: retry a failed shadowing uninstall on the next session",
+ "parent": "523e47817918249c2d85d1d5391560d01fd37e40",
+ "fix": "a28a821a6da10d49b96005118157fa17bc4044b1",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/4095",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/venv-uninstall-fallthrough-20261118.md",
+  "crates/pa-core/src/kernel/bootstrap/venv.rs",
+  "crates/pa-core/src/kernel/bootstrap/venv/tests.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "custom_override_never_touches_the_disk_memo",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "42e8786b9dc0276465673a8bcafa5830682e63d638eccd71d797b9cf8853d7dc",
+   "fix_body": "42e8786b9dc0276465673a8bcafa5830682e63d638eccd71d797b9cf8853d7dc"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "dependency_names_parse",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b252ad4c4d88fd095deb01e74c6f34dc5ec95d131135b748c71e97f61b2de4dc",
+   "fix_body": "b252ad4c4d88fd095deb01e74c6f34dc5ec95d131135b748c71e97f61b2de4dc"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "disk_memo_damage_across_processes_misses_and_reprobes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "c7941fc5f3f9632f1ab6edc25a33b04f1c6510bd1439f822f7d710fc77831556",
+   "fix_body": "c7941fc5f3f9632f1ab6edc25a33b04f1c6510bd1439f822f7d710fc77831556"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "disk_memo_hits_across_a_fresh_process_with_zero_probes",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "40f4df779bdd52559577e561b6c1a14cb8e40e7271b896fc2769c48489884e3c",
+   "fix_body": "40f4df779bdd52559577e561b6c1a14cb8e40e7271b896fc2769c48489884e3c"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "disk_memo_late_write_after_invalidate_is_benign",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "cc1c48e5dd861a6f7664a027bc0ac4bb0f5cb61d210fbfeba085770f819fa5fe",
+   "fix_body": "cc1c48e5dd861a6f7664a027bc0ac4bb0f5cb61d210fbfeba085770f819fa5fe"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "disk_memo_masked_class_hits_across_processes_until_invalidation",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "bbb933443a1521d8462ef5537dfbc89959abfc3caa7fe8f4d78cfecb9d0b6249",
+   "fix_body": "bbb933443a1521d8462ef5537dfbc89959abfc3caa7fe8f4d78cfecb9d0b6249"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "extra_recorded_skills_do_not_force_reinstall",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "31bc2c8eec51ecddfd12fde87b16bfad7161b7a4b55db82cb6a68e9dae6992d0",
+   "fix_body": "31bc2c8eec51ecddfd12fde87b16bfad7161b7a4b55db82cb6a68e9dae6992d0"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "failed_shadowing_uninstall_keeps_the_retry_records",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-core:lib",
+   "parent_body": null,
+   "fix_body": "d17c8edabbfc2a8c32250e6c315878f3c2ef58933261c5fdcbd004ad639db4ea"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "installing_a_skill_drops_records_displaced_by_distribution_identity",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "fbf917e1e2fa9d80991349729330b8a8f60a755de34885faf922cc667fafac2d",
+   "fix_body": "fbf917e1e2fa9d80991349729330b8a8f60a755de34885faf922cc667fafac2d"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "live_probe_closure_is_stdlib_or_rlm_relative",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "df8be88313b826e48112510129dafbfa5e78654ab014dda94b330bf7cfd7ab05",
+   "fix_body": "df8be88313b826e48112510129dafbfa5e78654ab014dda94b330bf7cfd7ab05"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "live_probe_memo_reprobes_when_installed_rlm_is_removed",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "058d88cfbfa4873908533cecf777434bdb2a3fa0a6ecedaf32b2ac9025c97521",
+   "fix_body": "058d88cfbfa4873908533cecf777434bdb2a3fa0a6ecedaf32b2ac9025c97521"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "previous_schema_is_rejected_before_running_a_persisted_venv",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "93b02d8d9ebf4e21c24958803c69e2f652ac4e9b3c5007e1d80152ed2153b91d",
+   "fix_body": "93b02d8d9ebf4e21c24958803c69e2f652ac4e9b3c5007e1d80152ed2153b91d"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "probe_memo_key_distinguishes_every_input_and_drops_on_invalidate",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "20ffe7d1390ac7267b2b50a9eb7dad9211e85a3b7726083b1ee417fd2f3d614d",
+   "fix_body": "20ffe7d1390ac7267b2b50a9eb7dad9211e85a3b7726083b1ee417fd2f3d614d"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "probe_memo_misses_on_out_of_band_venv_mutation",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b8b722b22f68826abb8eb9d3b18736aba65b3ba2f2d10217d2a6eaae83be0268",
+   "fix_body": "b8b722b22f68826abb8eb9d3b18736aba65b3ba2f2d10217d2a6eaae83be0268"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "sha256_witnesses_are_lowercase_hex",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "573ae92a9bb900631812adb20776c55892d59699be8a946ff7bdded668673210",
+   "fix_body": "573ae92a9bb900631812adb20776c55892d59699be8a946ff7bdded668673210"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "skill_sync_batches_missing_installs_into_one_uv_call",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "a645e0d73fb8b5b376f1192c7e4240f60c9e3c23c8aedf77677c2af7e824a1c5",
+   "fix_body": "a645e0d73fb8b5b376f1192c7e4240f60c9e3c23c8aedf77677c2af7e824a1c5"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "skill_sync_falls_back_to_per_skill_installs_on_batch_failure",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "6111b5a0574c29a75329d7b80eefafd1380fdf9d426d305634d3134d1f5d7fbd",
+   "fix_body": "6111b5a0574c29a75329d7b80eefafd1380fdf9d426d305634d3134d1f5d7fbd"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "switching_a_skill_between_sources_replaces_the_other_install",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "50ca6c4d875e554103e5436d3de70450277ff811ae7ac2e0925def70b025516e",
+   "fix_body": "50ca6c4d875e554103e5436d3de70450277ff811ae7ac2e0925def70b025516e"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "unwritable_stale_venv_names_the_venv_and_both_env_overrides",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b79d5631e7c604b6a56c80868c0caeb665f8d126974453625751e4463dc78801",
+   "fix_body": "b79d5631e7c604b6a56c80868c0caeb665f8d126974453625751e4463dc78801"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "unwritable_venv_disables_uncovered_skills_instead_of_failing",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "604cd691cebc4c49781278f23291228d99ecbe8f62d1ce0dce484dc8d123ac0f",
+   "fix_body": "604cd691cebc4c49781278f23291228d99ecbe8f62d1ce0dce484dc8d123ac0f"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "venv_dir_honors_override",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "ed6d5c2cd42063b252f8893897a4f4789b4418e4a86b49f6b8012bc85deed478",
+   "fix_body": "ed6d5c2cd42063b252f8893897a4f4789b4418e4a86b49f6b8012bc85deed478"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "version_file_round_trips",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "07bfa7fce4773a5087a0ee59ae629a70cbc66368aead3c02cdb85e1f9f992154",
+   "fix_body": "07bfa7fce4773a5087a0ee59ae629a70cbc66368aead3c02cdb85e1f9f992154"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "windows_executable_candidates_default_order",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "36422d9fd05d61ad6129fdc3004805c021cf5fce4837d61a14361c0f7f923232",
+   "fix_body": "36422d9fd05d61ad6129fdc3004805c021cf5fce4837d61a14361c0f7f923232"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "windows_executable_candidates_follows_pathext_order",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "c14a854ef83babf62657bfde6e740b640f55092535777518f0d00a74e7ab9db5",
+   "fix_body": "c14a854ef83babf62657bfde6e740b640f55092535777518f0d00a74e7ab9db5"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "windows_executable_candidates_skips_suffix_and_duplicates",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "fc6280dca91d12ba9aa72b30c244a50f266583323e18ca7edbd25ef1fca07987",
+   "fix_body": "fc6280dca91d12ba9aa72b30c244a50f266583323e18ca7edbd25ef1fca07987"
+  },
+  {
+   "path": "crates/pa-core/src/kernel/bootstrap/venv/tests.rs",
+   "name": "windows_layout_venv_rlm_is_witnessed",
+   "reason": "same changed test file",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "d57331f53c964613a41ceb0dbde31990933bbb2b54d4b3abfeda40681ec580a4",
+   "fix_body": "d57331f53c964613a41ceb0dbde31990933bbb2b54d4b3abfeda40681ec580a4"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/rlm_usage.rs",
+   "name": "a_failed_append_leaves_the_base_for_the_retry",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "b365974900e268662aac9c7d9d82251cf20e9b3222bb3c5a0604ac68a229da88",
+   "fix_body": "b365974900e268662aac9c7d9d82251cf20e9b3222bb3c5a0604ac68a229da88"
+  },
+  {
+   "path": "crates/pa-core/src/session_engine/telemetry/tests.rs",
+   "name": "a_cancelled_retry_never_absorbs_the_next_turn",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-core:lib",
+   "fix_unit": "pa-core:lib",
+   "parent_body": "9d0f380ec60f44b8e76c230795e67e1939b3f5d29b4593e17c8a80da27ca0f99",
+   "fix_body": "9d0f380ec60f44b8e76c230795e67e1939b3f5d29b4593e17c8a80da27ca0f99"
+  },
+  {
+   "path": "prime-agent-runtime/test/test_factory.py",
+   "name": "test_failed_calls_retry_then_apply_the_failure_policy",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "fix_unit": "python:prime-agent-runtime/test/test_factory.py",
+   "parent_body": "0154a8bcebe11669fc4ada4f1055aa96038ba7fa9644a3af8b1d705b18dbe24e",
+   "fix_body": "0154a8bcebe11669fc4ada4f1055aa96038ba7fa9644a3af8b1d705b18dbe24e"
+  },
+  {
+   "path": "scripts/release/test_release_publication.py",
+   "name": "test_failed_tag_update_stops_metadata_and_same_version_retry_repairs_it",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "python:scripts/release/test_release_publication.py",
+   "fix_unit": "python:scripts/release/test_release_publication.py",
+   "parent_body": "19c7d22879f14795322d22f5e7fcc124b4f1d651605db55f3d1cccbdbaba08c3",
+   "fix_body": "19c7d22879f14795322d22f5e7fcc124b4f1d651605db55f3d1cccbdbaba08c3"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}

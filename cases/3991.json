@@ -1,0 +1,156 @@
+{
+ "pr": 3991,
+ "title": "fix(daemon): a lost worker connection clears its command channel",
+ "parent": "5a6b64797f49e0e13a6887aa88deb05cf83013fd",
+ "fix": "981a6401ddb719e9c30c2f79aac27ed83d1bd8ef",
+ "pr_url": "https://github.com/PrimeIntellect-ai/prime-agent/pull/3991",
+ "prior_screen": "Screened \u00b7 causal pair unverified",
+ "paths": [
+  ".changes/retry-crashed-worker-relaunch.md",
+  "crates/pa-daemon/src/ownership.rs",
+  "crates/pa-daemon/src/registry.rs",
+  "crates/pa-daemon/src/supervisor/handshake_tests.rs",
+  "crates/pa-daemon/src/supervisor/supervision.rs",
+  "crates/pa-daemon/src/supervisor/update_restart.rs"
+ ],
+ "tests": [
+  {
+   "path": "crates/pa-daemon/src/registry.rs",
+   "name": "adoption_guard_serializes_same_worker",
+   "reason": "same changed source file and behavior term",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "2e007421a07cefabed4c4e1a500da05ec7a475636ed4a0199ac0bad5cc06f580",
+   "fix_body": "2e007421a07cefabed4c4e1a500da05ec7a475636ed4a0199ac0bad5cc06f580"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/clients.rs",
+   "name": "a_client_owned_worker_stops_after_its_owner_s_last_connection_closes",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "04553ec0fcd0ae2e33676e3dd3fb960baa76c4c96d67de65c75e91424e02441b",
+   "fix_body": "04553ec0fcd0ae2e33676e3dd3fb960baa76c4c96d67de65c75e91424e02441b"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/handshake_tests.rs",
+   "name": "a_lost_worker_connection_fails_its_in_flight_route",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "9602acb01c1ded14f6376280668083b98ebe8371c02dfff53174c7af7516c334",
+   "fix_body": "9602acb01c1ded14f6376280668083b98ebe8371c02dfff53174c7af7516c334"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/handshake_tests.rs",
+   "name": "a_mid_handshake_registration_cannot_kill_the_handshake",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "252c85d378777451809f836d0b7967c0b5301cd58b4205ebf44b24c705f11d3b",
+   "fix_body": "252c85d378777451809f836d0b7967c0b5301cd58b4205ebf44b24c705f11d3b"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/handshake_tests.rs",
+   "name": "a_retry_after_a_lost_connection_relaunches_the_worker",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "a152cb3ebf8a5cce56b88a73866369e7643bd00086a033f04abc967d2fac968d"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/handshake_tests.rs",
+   "name": "a_stale_epoch_never_overwrites_the_installed_channel",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "f16460dcaee1bb316a67cdfc50a3a144226b28b4c4b07bd6c0e8efc54bc27d0a",
+   "fix_body": "f16460dcaee1bb316a67cdfc50a3a144226b28b4c4b07bd6c0e8efc54bc27d0a"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/handshake_tests.rs",
+   "name": "an_ended_connection_never_installs_its_channel",
+   "reason": "changed test",
+   "parent_unit": null,
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": null,
+   "fix_body": "9b425e7f6f624b729b0301f523c4cd950fde9313ed35ff9ff92b588036e5595d"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/handshake_tests.rs",
+   "name": "cancelled_auth_closes_socket_without_leaving_pending",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "62bf6ecfa566195464c585fdeaa88e2ee26c6adf7dd2448776e7bb8f3c22ce6c",
+   "fix_body": "62bf6ecfa566195464c585fdeaa88e2ee26c6adf7dd2448776e7bb8f3c22ce6c"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/handshake_tests.rs",
+   "name": "handshake_channel_stays_private_until_auth_answers",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "5c3d88a5277bbec3aafdd49b970e692f14765fbaf9398430f86126f3b98b198d",
+   "fix_body": "5c3d88a5277bbec3aafdd49b970e692f14765fbaf9398430f86126f3b98b198d"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/handshake_tests.rs",
+   "name": "silent_peer_stop_auth_closes_socket_without_leaving_pending",
+   "reason": "same changed test file",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "bd69271d5ff4b31d52b11f5682bc503d8ad225fc8f408eddf689e7de2666cf8e",
+   "fix_body": "bd69271d5ff4b31d52b11f5682bc503d8ad225fc8f408eddf689e7de2666cf8e"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/tests.rs",
+   "name": "an_abandoned_updates_failed_relaunch_arms_supervision_again",
+   "reason": "calls affected function",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "54ef0a6728211f4f74218833ace59a8d2a797222a1703c48fa719a4479fe0f91",
+   "fix_body": "54ef0a6728211f4f74218833ace59a8d2a797222a1703c48fa719a4479fe0f91"
+  },
+  {
+   "path": "crates/pa-daemon/src/supervisor/worker_lifecycle.rs",
+   "name": "a_live_worker_keeps_its_orphan_journal",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:lib",
+   "fix_unit": "pa-daemon:lib",
+   "parent_body": "41b89bc49968e541a6eb1eb147113afa23dbd2bbfdda07286ce7638188424024",
+   "fix_body": "41b89bc49968e541a6eb1eb147113afa23dbd2bbfdda07286ce7638188424024"
+  },
+  {
+   "path": "crates/pa-daemon/tests/fd_lifecycle_e2e.rs",
+   "name": "worker_fd_table_stable_across_client_connection_churn",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:fd_lifecycle_e2e",
+   "fix_unit": "pa-daemon:test:fd_lifecycle_e2e",
+   "parent_body": "4c59da7ad9db42d03388e2b72bc034919d501dbf6db104bc447ba8f29a2f8054",
+   "fix_body": "4c59da7ad9db42d03388e2b72bc034919d501dbf6db104bc447ba8f29a2f8054"
+  },
+  {
+   "path": "crates/pa-daemon/tests/launch_env_e2e.rs",
+   "name": "the_client_launch_env_reaches_only_its_own_worker",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:launch_env_e2e",
+   "fix_unit": "pa-daemon:test:launch_env_e2e",
+   "parent_body": "a81599a0cd35dc855f39d25a626da895f664ccb71b0dda4da9734f9ad41ec574",
+   "fix_body": "a81599a0cd35dc855f39d25a626da895f664ccb71b0dda4da9734f9ad41ec574"
+  },
+  {
+   "path": "crates/pa-daemon/tests/worker_orphan_exit_e2e.rs",
+   "name": "worker_with_a_reachable_supervisor_survives_the_lost_window",
+   "reason": "nearest existing behavioral test name",
+   "parent_unit": "pa-daemon:test:worker_orphan_exit_e2e",
+   "fix_unit": "pa-daemon:test:worker_orphan_exit_e2e",
+   "parent_body": "1303c272baf580eca92096ccd14bd46f40e12867a5963e26b6e3c6bf5d0b68fd",
+   "fix_body": "1303c272baf580eca92096ccd14bd46f40e12867a5963e26b6e3c6bf5d0b68fd"
+  }
+ ],
+ "jobs": [],
+ "platform": "ubuntu-24.04",
+ "scope": "targeted historical tests"
+}
