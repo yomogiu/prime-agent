@@ -6,6 +6,10 @@ on:
         description: 'Comma-separated fix PRs, or leave empty to replay all 139'
         type: string
         required: false
+      repeat:
+        description: 'Repeat the timing-sensitive tests in fixes 4074 and 4231'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -20,12 +24,16 @@ jobs:
       - id: cases
         env:
           SELECTED_PRS: ${{ inputs.prs }}
+          REPEAT: ${{ inputs.repeat }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import os,pathlib,json
           rows=[json.loads(p.read_text()) for p in sorted(pathlib.Path('cases').glob('*.json'))]
           assert len(rows)==len(set(r['pr'] for r in rows))==139
           requested={int(n.strip()) for n in os.getenv('SELECTED_PRS','').split(',') if n.strip()}
+          if os.getenv('REPEAT')=='true':
+            requested=requested or {4074,4231}
+            assert requested <= {4074,4231}
           assert requested <= {r['pr'] for r in rows}
           if requested: rows=[r for r in rows if r['pr'] in requested]
           print('matrix='+json.dumps({'include':[{'pr':r['pr'],'fix':r['fix'],'os':r['platform']} for r in rows]},separators=(',',':')))
@@ -68,12 +76,16 @@ jobs:
             echo "$RUNNER_TEMP/replay-uv/bin" >> "$GITHUB_PATH"
           fi
       - name: Replay the repair and eligible introducing revisions
+        if: ${{ !inputs.repeat }}
         run: python experiment/replay.py ${{ matrix.pr }}
+      - name: Repeat historical race tests
+        if: ${{ inputs.repeat }}
+        run: python experiment/repeat.py ${{ matrix.pr }}
       - name: Retain outcomes and command logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: fix-${{ matrix.pr }}
+          name: ${{ inputs.repeat && 'repeat' || 'fix' }}-${{ matrix.pr }}
           path: evidence
           retention-days: 14
           if-no-files-found: warn

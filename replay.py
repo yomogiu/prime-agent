@@ -131,7 +131,7 @@ def run_phase(phase):
    assert tomllib.loads(trimmed)==original
    manifest.write_text(trimmed)
    shutil.copy2(src/'Cargo.lock',standalone/'Cargo.lock')
-   cargo=['cargo','test','--manifest-path',str(standalone/'Cargo.toml'),'--lib',test_name]
+   cargo=['cargo','test','--manifest-path',str(standalone/'Cargo.toml'),'--lib',test_name,'--','--color','never']
    # The resize fixture reads the terminal size. Supply a controlling PTY with a known size.
    env=dict(env,TERM='xterm-256color')
    argv=['script','--quiet','--return','--command','stty rows 24 cols 80 && '+shlex.join(cargo),os.devnull]
