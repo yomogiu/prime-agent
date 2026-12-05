@@ -1,0 +1,127 @@
+[
+  {
+    "pr": 4231,
+    "run": "47469221282",
+    "artifact_id": 15910444778,
+    "platform": "ubuntu-24.04",
+    "url": "https://github.com/yomogiu/prime-agent/actions/runs/47469221282/job/145513533119",
+    "parallel_processes": 8,
+    "phases": {
+      "parent": {
+        "sha": "337232f308f288a3bed5089163bda02d07c81729",
+        "trials": 80,
+        "exit_codes": {
+          "0": 80
+        },
+        "observations": {
+          "agent_engine::tests::compaction::requested_compaction_aborted_mid_run_records_the_cancelled_outcome": {
+            "ok": 78
+          },
+          "agent_engine::tests::compaction::threshold_compaction_aborted_mid_run_records_the_cancelled_outcome": {
+            "ok": 76
+          },
+          "overflow_compaction::tests::overflow_recovery_aborted_mid_run_records_the_cancelled_outcome": {
+            "ok": 74
+          }
+        }
+      },
+      "fix": {
+        "sha": "324fb57f9928392c4d58e99897cdd76c4be106c2",
+        "trials": 80,
+        "exit_codes": {
+          "0": 80
+        },
+        "observations": {
+          "agent_engine::tests::compaction::requested_compaction_aborted_mid_run_records_the_cancelled_outcome": {
+            "ok": 79
+          },
+          "agent_engine::tests::compaction::threshold_compaction_aborted_mid_run_records_the_cancelled_outcome": {
+            "ok": 77
+          },
+          "overflow_compaction::tests::overflow_recovery_aborted_mid_run_records_the_cancelled_outcome": {
+            "ok": 68
+          }
+        }
+      }
+    }
+  },
+  {
+    "pr": 4074,
+    "run": "47469221282",
+    "artifact_id": 15911167221,
+    "platform": "ubuntu-24.04",
+    "url": "https://github.com/yomogiu/prime-agent/actions/runs/47469221282/job/145513533116",
+    "parallel_processes": 6,
+    "phases": {
+      "parent": {
+        "sha": "6679f881da7e4f70a35ee32fbef9979eac0a2285",
+        "trials": 120,
+        "exit_codes": {
+          "0": 118,
+          "124": 2
+        },
+        "observations": {
+          "concurrent_spawns_prompt_exactly_once_across_a_worker_replacement": {
+            "ok": 118
+          }
+        }
+      },
+      "fix": {
+        "sha": "94435a3d4f726c3c913d42ed5ee3eba30e82688e",
+        "trials": 120,
+        "exit_codes": {
+          "0": 120
+        },
+        "observations": {
+          "concurrent_spawns_prompt_exactly_once_across_a_worker_replacement": {
+            "ok": 120
+          }
+        }
+      }
+    }
+  },
+  {
+    "pr": 4074,
+    "run": "47470148719",
+    "artifact_id": 15911896600,
+    "platform": "ubuntu-24.04",
+    "url": "https://github.com/yomogiu/prime-agent/actions/runs/47470148719/job/145516519440",
+    "parallel_processes": 6,
+    "phases": {
+      "parent": {
+        "sha": "6679f881da7e4f70a35ee32fbef9979eac0a2285",
+        "trials": 240,
+        "exit_codes": {
+          "0": 235,
+          "101": 5
+        },
+        "observations": {
+          "concurrent_spawns_prompt_exactly_once_across_a_worker_replacement": {
+            "ok": 235,
+            "FAILED": 5
+          }
+        },
+        "harness_totals_when_logged": {
+          "passed": 235,
+          "failed": 5
+        }
+      },
+      "fix": {
+        "sha": "94435a3d4f726c3c913d42ed5ee3eba30e82688e",
+        "trials": 240,
+        "exit_codes": {
+          "0": 240
+        },
+        "observations": {
+          "concurrent_spawns_prompt_exactly_once_across_a_worker_replacement": {
+            "ok": 240
+          }
+        },
+        "harness_totals_when_logged": {
+          "passed": 240,
+          "failed": 0
+        }
+      }
+    }
+  }
+]

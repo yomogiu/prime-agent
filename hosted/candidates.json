@@ -1,0 +1,38 @@
+[
+  {
+    "pr": 3416,
+    "unit": "pa-types:lib",
+    "test": "platform::windows_pipe::tests::blocking_client_deadline_then_roundtrip",
+    "path": "crates/pa-types/src/platform/windows_pipe.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3416,
+    "unit": "pa-types:lib",
+    "test": "platform::windows_pipe::tests::second_bind_on_a_live_pipe_name_fails",
+    "path": "crates/pa-types/src/platform/windows_pipe.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3421,
+    "unit": "pa-core:lib",
+    "test": "update::download::tests::never_reuses_a_damaged_release",
+    "path": "crates/pa-core/src/update/download.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3421,
+    "unit": "pa-core:lib",
+    "test": "update::download::tests::stages_and_revalidates_a_release",
+    "path": "crates/pa-core/src/update/download.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  }
+]

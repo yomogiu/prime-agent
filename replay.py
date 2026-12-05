@@ -105,7 +105,7 @@ def run_phase(phase):
   else:
    # PTY fixtures can print a terminal mode sequence directly before libtest's verdict.
    log=re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]','',log)
-   actual=dict(re.findall(r'^test ([\w:]+) \.\.\. (ok|FAILED|ignored[^\n]*)',log,re.M))
+   actual=dict(re.findall(r'^test ([\w:]+)(?: - should panic)? \.\.\. (ok|FAILED|ignored[^\n]*)',log,re.M))
    saw='test result:' in log
   norm={k:('pass' if v=='ok' else 'skip' if v.startswith(('ignored','skipped')) else 'fail') for k,v in actual.items()}
   unrelated=[q for q in norm if re.split(r'::|\.',q)[-1] not in filters]

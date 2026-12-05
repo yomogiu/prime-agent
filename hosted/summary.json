@@ -1,0 +1,30 @@
+{
+  "cases_with_receipts": 138,
+  "distinct_cases_with_a_named_test_both_sides": 120,
+  "cases_with_fully_observed_planned_names_both_sides": 99,
+  "totals": {
+    "assertions_pass": 12803,
+    "assertions_fail": 100,
+    "build_setup_errors": 2,
+    "timeouts": 0,
+    "parent_planned": 6301,
+    "parent_observed": 6175,
+    "fix_planned": 6723,
+    "fix_observed": 6645
+  },
+  "matrix_attempts": 142,
+  "matrix_seconds": 50984.0,
+  "matrix_seconds_by_platform": {
+    "ubuntu-24.04": 49210.0,
+    "windows-2022": 1774.0
+  },
+  "median_matrix_seconds": 350.5,
+  "including_enumeration_seconds": 51035.0,
+  "followed_origin": 6,
+  "repair_pair_candidates": 4,
+  "original_matrix_seconds": 49872.0,
+  "targeted_verification_seconds": 1112.0,
+  "timing_study_seconds": 1502.0,
+  "all_jobs_seconds_including_setup_jobs": 52545.0,
+  "original_run_elapsed_seconds": 3237
+}

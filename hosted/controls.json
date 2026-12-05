@@ -1,0 +1,385 @@
+[
+  {
+    "fix_pr": 4053,
+    "run_id": "47465874227",
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47465874227/job/145502526556",
+    "phases": {
+      "parent": {
+        "sha": "12a5081aca4248e8651f9f24ee4b01c249de6492",
+        "checks": [
+          {
+            "unit": "workspace-all-targets",
+            "status": "fail",
+            "rc": 101,
+            "seconds": 53.33,
+            "matched": {},
+            "first_diagnostic": "error[E0062]: field `cwd` specified more than once"
+          }
+        ]
+      },
+      "fix": {
+        "sha": "46cd1b8af8e2da9d4dd8169b7709d422c59043a8",
+        "checks": [
+          {
+            "unit": "workspace-all-targets",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 53.79,
+            "matched": {}
+          }
+        ]
+      },
+      "intro_parent": {
+        "sha": "aa13637d7d684a241d9c4e46d7c533661a0d74dd",
+        "checks": [
+          {
+            "unit": "workspace-all-targets",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 60.74,
+            "matched": {}
+          }
+        ]
+      },
+      "intro": {
+        "sha": "12a5081aca4248e8651f9f24ee4b01c249de6492",
+        "checks": [
+          {
+            "unit": "workspace-all-targets",
+            "status": "fail",
+            "rc": 101,
+            "seconds": 60.66,
+            "matched": {},
+            "first_diagnostic": "error[E0062]: field `cwd` specified more than once"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "fix_pr": 4304,
+    "run_id": "47465874227",
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47465874227/job/145502534248",
+    "phases": {
+      "parent": {
+        "sha": "1ad75661b42ec0500cdcce1b01512bc9038455ed",
+        "checks": [
+          {
+            "unit": "workspace-all-targets",
+            "status": "fail",
+            "rc": 101,
+            "seconds": 79.78,
+            "matched": {},
+            "first_diagnostic": "error[E0599]: no method named `expect_err` found for tuple `(RefinementSource, Result<CommittedRefinement, Error>)` in the current scope"
+          }
+        ]
+      },
+      "fix": {
+        "sha": "79f3dc6fb0bde5533380977812905f6667cd3911",
+        "checks": [
+          {
+            "unit": "workspace-all-targets",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 79.53,
+            "matched": {}
+          }
+        ]
+      },
+      "intro_parent": {
+        "sha": "4b347d96dccc774dbf99dfe8373afe9d461a2c4c",
+        "checks": [
+          {
+            "unit": "workspace-all-targets",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 89.77,
+            "matched": {}
+          }
+        ]
+      },
+      "intro": {
+        "sha": "98dfc81a451f8c33796ceeaceaebe27ee5f187c7",
+        "checks": [
+          {
+            "unit": "workspace-all-targets",
+            "status": "fail",
+            "rc": 101,
+            "seconds": 88.42,
+            "matched": {},
+            "first_diagnostic": "error[E0599]: no method named `expect_err` found for tuple `(RefinementSource, Result<CommittedRefinement, Error>)` in the current scope"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "fix_pr": 3716,
+    "run_id": "47465874227",
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47465874227/job/145502521524",
+    "phases": {
+      "parent": {
+        "sha": "d3a11eecce7bd3767b0a5d7c0607d7a6fd800eca",
+        "checks": [
+          {
+            "unit": "cold-workspace-lock-refresh",
+            "status": "fail",
+            "rc": 101,
+            "seconds": 0.03,
+            "matched": {},
+            "first_diagnostic": "error: no matching package named `anyhow` found"
+          }
+        ]
+      },
+      "fix": {
+        "sha": "2efd2d6ff4907baa3c3bad1a759ffd904f97c7fe",
+        "checks": [
+          {
+            "unit": "cold-workspace-lock-refresh",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 0.92,
+            "matched": {}
+          }
+        ]
+      },
+      "intro_parent": {
+        "sha": "d9fd4dfb19f46dde9d3922c1db41dc74afe98809",
+        "checks": [
+          {
+            "unit": "cold-workspace-lock-refresh",
+            "status": "absent",
+            "rc": null,
+            "matched": {}
+          }
+        ]
+      },
+      "intro": {
+        "sha": "48dcf9973c292810b4a0a1f798a42e51813a5ffb",
+        "checks": [
+          {
+            "unit": "cold-workspace-lock-refresh",
+            "status": "fail",
+            "rc": 101,
+            "seconds": 0.03,
+            "matched": {},
+            "first_diagnostic": "error: no matching package named `anyhow` found"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "fix_pr": 4260,
+    "run_id": "47465874227",
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47465874227/job/145502532919",
+    "phases": {
+      "parent": {
+        "sha": "76216b27412dc5c5846b44804501b31ddb3f82a8",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "fail",
+            "rc": 1,
+            "seconds": 35.69,
+            "matched": {},
+            "fixture_verified": false,
+            "fixture_stage_error": "dock"
+          }
+        ]
+      },
+      "fix": {
+        "sha": "4bf10f811c6872a57c028513aaefda31386abe7e",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 11.04,
+            "matched": {},
+            "fixture_verified": true
+          }
+        ]
+      },
+      "intro_parent": {
+        "sha": "45ca05cfbd30d299bef193464ffabbca771c0fbb",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "fail",
+            "rc": 1,
+            "seconds": 35.7,
+            "matched": {},
+            "fixture_verified": false,
+            "fixture_stage_error": "dock"
+          }
+        ]
+      },
+      "intro": {
+        "sha": "48246141c6a7d8e9855d0a555024cc9895eb8129",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "fail",
+            "rc": 1,
+            "seconds": 35.69,
+            "matched": {},
+            "fixture_verified": false,
+            "fixture_stage_error": "dock"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "fix_pr": 4301,
+    "run_id": "47465874227",
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47465874227/job/145502534126",
+    "phases": {
+      "parent": {
+        "sha": "79f3dc6fb0bde5533380977812905f6667cd3911",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 11.13,
+            "matched": {},
+            "fixture_verified": true
+          }
+        ]
+      },
+      "fix": {
+        "sha": "5105499637f588d34fa60d7a3730ef13ed8b9a68",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 11.04,
+            "matched": {},
+            "fixture_verified": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "fix_pr": 4260,
+    "run_id": "47470393721",
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47470393721/job/145517355845",
+    "phases": {
+      "parent": {
+        "sha": "76216b27412dc5c5846b44804501b31ddb3f82a8",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "fail",
+            "rc": 1,
+            "seconds": 35.72,
+            "matched": {},
+            "fixture_verified": false,
+            "fixture_stage_error": "dock"
+          }
+        ]
+      },
+      "fix": {
+        "sha": "4bf10f811c6872a57c028513aaefda31386abe7e",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 11.1,
+            "matched": {},
+            "fixture_verified": true
+          },
+          {
+            "unit": "frozen-lifecycle-fixture",
+            "status": "fail",
+            "rc": 1,
+            "seconds": 35.73,
+            "matched": {},
+            "fixture_verified": false,
+            "fixture_stage_error": "dock"
+          }
+        ]
+      },
+      "intro_parent": {
+        "sha": "f87e5dcc7610cc42fe37625c545e71a22b45d802",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 11.2,
+            "matched": {},
+            "fixture_verified": true
+          }
+        ]
+      },
+      "intro": {
+        "sha": "223af1e430d472a51f01b762b1ae77d015c04f92",
+        "checks": [
+          {
+            "unit": "lifecycle:check_factory_navigation.py",
+            "status": "fail",
+            "rc": 1,
+            "seconds": 35.72,
+            "matched": {},
+            "fixture_verified": false,
+            "fixture_stage_error": "dock"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "fix_pr": 3704,
+    "run_id": "47468252298",
+    "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47468252298/job/145510460167",
+    "phases": {
+      "parent": {
+        "sha": "824da28927b5f1825b46d547cf18b27167ff6963",
+        "checks": [
+          {
+            "unit": "lifecycle:check_private_default_frames.py",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 10.24,
+            "matched": {},
+            "fixture_verified": null
+          },
+          {
+            "unit": "vendor-keystroke-test",
+            "status": "absent",
+            "rc": null,
+            "matched": {}
+          }
+        ]
+      },
+      "fix": {
+        "sha": "8d58cc8fa205f746988dd81348b448640ee70bfa",
+        "checks": [
+          {
+            "unit": "lifecycle:check_private_default_frames.py",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 10.44,
+            "matched": {},
+            "fixture_verified": null
+          },
+          {
+            "unit": "vendor-keystroke-test",
+            "status": "pass",
+            "rc": 0,
+            "seconds": 10.55,
+            "matched": {
+              "event::source::unix::mio::tests::a_keystroke_in_the_same_poll_as_a_resize_arrives": "pass"
+            }
+          }
+        ]
+      }
+    }
+  }
+]
