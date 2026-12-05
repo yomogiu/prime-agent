@@ -23,7 +23,8 @@
           "overflow_compaction::tests::overflow_recovery_aborted_mid_run_records_the_cancelled_outcome": {
             "ok": 74
           }
-        }
+        },
+        "harness_totals_when_logged": {}
       },
       "fix": {
         "sha": "324fb57f9928392c4d58e99897cdd76c4be106c2",
@@ -41,7 +42,8 @@
           "overflow_compaction::tests::overflow_recovery_aborted_mid_run_records_the_cancelled_outcome": {
             "ok": 68
           }
-        }
+        },
+        "harness_totals_when_logged": {}
       }
     }
   },
@@ -64,7 +66,8 @@
           "concurrent_spawns_prompt_exactly_once_across_a_worker_replacement": {
             "ok": 118
           }
-        }
+        },
+        "harness_totals_when_logged": {}
       },
       "fix": {
         "sha": "94435a3d4f726c3c913d42ed5ee3eba30e82688e",
@@ -76,7 +79,8 @@
           "concurrent_spawns_prompt_exactly_once_across_a_worker_replacement": {
             "ok": 120
           }
-        }
+        },
+        "harness_totals_when_logged": {}
       }
     }
   },

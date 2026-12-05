@@ -34,5 +34,644 @@
     "edited_at_fix": true,
     "intro_parent": null,
     "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:agents_view_flash_e2e",
+    "test": "the_first_agents_view_render_is_clean_behind_hundreds_of_dead_subagents",
+    "path": "crates/pa-cli/tests/agents_view_flash_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_copy_emits_the_ts_osc52_sequence",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_login_and_logout_run_the_provider_flows",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_logout_with_no_stored_credentials_reports_the_ts_status",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_prime_login_escape_keeps_the_default_team_status",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_prime_login_renders_the_inline_team_picker",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_traces_login_enables_and_uploads",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_traces_renders_status_and_toggles_the_setting",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_copy_toast_coalesces_consecutive_copies_and_auto_dismisses",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_traces_upload_all_sweeps_with_live_progress",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_update_failure_lands_the_error_row",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_traces_without_a_credential_runs_the_login_flow",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_import_replaces_the_session_from_a_fixture",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:clipboard_auth_commands_e2e",
+    "test": "tui_update_runs_out_of_band_during_a_turn",
+    "path": "crates/pa-cli/tests/clipboard_auth_commands_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:daemon_discovery_e2e",
+    "test": "force_shutdown_from_an_env_pinned_root_stops_only_that_daemon_tree",
+    "path": "crates/pa-cli/tests/daemon_discovery_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:export_share_e2e",
+    "test": "tui_export_and_share_surface",
+    "path": "crates/pa-cli/tests/export_share_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:installer_update_e2e",
+    "test": "rollback_check_answers_synchronously_without_touching_the_payload",
+    "path": "crates/pa-cli/tests/installer_update_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:interactive_fork_e2e",
+    "test": "interactive_fork_launch_copies_and_the_daemon_opens_the_fork",
+    "path": "crates/pa-cli/tests/interactive_fork_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:kitty_exit_routes_e2e",
+    "test": "every_exit_route_restores_the_kitty_mode",
+    "path": "crates/pa-cli/tests/kitty_exit_routes_e2e/main.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:lock_compat_e2e",
+    "test": "rust_binary_reclaims_stale_lock_directory_artifact",
+    "path": "crates/pa-cli/tests/lock_compat_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:lock_compat_e2e",
+    "test": "rust_binary_heals_stale_lock_file_artifact",
+    "path": "crates/pa-cli/tests/lock_compat_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:mcp_view_e2e",
+    "test": "get_mcp_connections_answers_instantly_mid_turn",
+    "path": "crates/pa-cli/tests/mcp_view_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:mcp_view_e2e",
+    "test": "mcp_view_lists_the_configured_mock_connection",
+    "path": "crates/pa-cli/tests/mcp_view_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:packaged_layout_e2e",
+    "test": "packaging_dry_run_produces_artifact",
+    "path": "crates/pa-cli/tests/packaged_layout_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:print_runtime_e2e",
+    "test": "print_mode_fork_imports_a_global_session_into_this_cwd",
+    "path": "crates/pa-cli/tests/print_runtime_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:print_runtime_e2e",
+    "test": "print_mode_persists_a_session_file_by_default",
+    "path": "crates/pa-cli/tests/print_runtime_e2e.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:session_stop_dock_e2e",
+    "test": "stopping_the_attached_session_clears_its_shells_from_the_dock",
+    "path": "crates/pa-cli/tests/session_stop_dock_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:subagent_panel_nav_e2e",
+    "test": "down_arrow_focuses_the_dock_and_enter_opens_the_scoped_agents_view",
+    "path": "crates/pa-cli/tests/subagent_panel_nav_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:subagent_panel_nav_e2e",
+    "test": "the_title_bills_a_passive_subagents_spend",
+    "path": "crates/pa-cli/tests/subagent_panel_nav_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-cli:test:suspend_signal_e2e",
+    "test": "ctrl_g_hands_the_terminal_to_the_external_editor",
+    "path": "crates/pa-cli/tests/suspend_signal_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-core:lib",
+    "test": "packages::tests::exe_dir_of_resolves_a_launcher_symlink",
+    "path": "crates/pa-core/src/packages/tests.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-core:lib",
+    "test": "update::install::tests::anchors_the_running_release_directory",
+    "path": "crates/pa-core/src/update/install.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-core:test:kernel_startup_memo",
+    "test": "dispose_after_a_kill_waits_the_doomed_boot",
+    "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-core:test:kernel_startup_memo",
+    "test": "doomed_settle_keeps_the_newer_boot_listener_state",
+    "path": "crates/pa-core/tests/kernel_startup_memo.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-daemon:test:create_reuse_e2e",
+    "test": "create_over_a_dead_workers_file_launches_and_rebinds",
+    "path": "crates/pa-daemon/tests/create_reuse_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-daemon:test:rlm_roster_walk_e2e",
+    "test": "open_resume_publishes_the_family_in_the_first_subscribe_snapshot",
+    "path": "crates/pa-daemon/tests/rlm_roster_walk_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-daemon:test:rlm_roster_walk_e2e",
+    "test": "list_all_returns_the_full_synthetic_thousand_child_roster",
+    "path": "crates/pa-daemon/tests/rlm_roster_walk_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-daemon:test:session_rebind_e2e",
+    "test": "stale_active_id_rebinds_after_worker_replacement",
+    "path": "crates/pa-daemon/tests/session_rebind_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-daemon:test:supervisor_restart_e2e",
+    "test": "revival::plain_boot_still_revives_fresh_busy_evidence",
+    "path": "crates/pa-daemon/tests/supervisor_restart_e2e/revival.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "pass"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-daemon:test:worker_orphan_exit_e2e",
+    "test": "orphaned_worker_exits_when_the_supervisor_socket_never_answers",
+    "path": "crates/pa-daemon/tests/worker_orphan_exit_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-daemon:test:worker_stderr_e2e",
+    "test": "never_ready_worker_failure_carries_the_captured_stderr_tail",
+    "path": "crates/pa-daemon/tests/worker_stderr_e2e.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-models:lib",
+    "test": "bundled::tests::a_launcher_symlink_resolves_to_the_real_payload_dir",
+    "path": "crates/pa-models/src/bundled.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:lib",
+    "test": "agents_view::tests::reply::the_reply_hints_follow_the_target_state",
+    "path": "crates/pa-tui/src/agents_view/tests/reply.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:lib",
+    "test": "hotkeys::tests::guide_renders_default_keys",
+    "path": "crates/pa-tui/src/hotkeys.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:lib",
+    "test": "hotkeys::tests::guide_renders_disabled_binding_with_empty_key_cell",
+    "path": "crates/pa-tui/src/hotkeys.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:lib",
+    "test": "hotkeys::tests::guide_renders_user_overrides",
+    "path": "crates/pa-tui/src/hotkeys.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:lib",
+    "test": "keybindings::tests::formats_key_text",
+    "path": "crates/pa-tui/src/keybindings/tests.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:lib",
+    "test": "model_picker::tests::scope_toggles_between_the_scoped_list_and_the_catalog",
+    "path": "crates/pa-tui/src/model_picker/tests.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:lib",
+    "test": "session_ui::stream::streaming_tray_hint_tests::the_hint_names_the_follow_up_key_over_a_draft",
+    "path": "crates/pa-tui/src/session_ui/stream.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:lib",
+    "test": "provider_auth::tests::the_api_key_prompt_renders_the_ts_login_dialog_frame",
+    "path": "crates/pa-tui/src/provider_auth.rs",
+    "edited_at_fix": true,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:bash_bang_headless",
+    "test": "a_cancelled_run_marks_the_card_cancelled",
+    "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:bash_bang_headless",
+    "test": "a_side_conversation_bash_run_mounts_in_the_pane_and_seeds_follow_ups",
+    "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:bash_bang_headless",
+    "test": "the_running_guard_blocks_and_a_bare_bang_is_inert",
+    "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:bash_bang_headless",
+    "test": "a_bang_during_a_streaming_turn_holds_then_flushes",
+    "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:bash_bang_headless",
+    "test": "a_long_truncated_run_previews_the_tail_and_names_the_spill_file",
+    "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:bash_bang_headless",
+    "test": "a_main_run_after_a_settled_pane_run_owns_its_output",
+    "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:bash_bang_headless",
+    "test": "bang_runs_the_command_and_mounts_the_bash_card",
+    "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:bash_bang_headless",
+    "test": "an_update_restart_settles_the_held_bang_card_on_reattach",
+    "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_rejection_headless",
+    "test": "a_permanent_create_failure_after_the_window_surfaces_unmasked",
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_rejection_headless",
+    "test": "dead_connection_on_prompt_keeps_the_draft_consumed_and_arms_the_reconnect",
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_rejection_headless",
+    "test": "slash_fallthrough_follow_up_keeps_the_follow_up_lane",
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": "fail"
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_rejection_headless",
+    "test": "an_agents_view_open_waits_through_the_update_restart_window",
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_rejection_headless",
+    "test": "empty_follow_up_is_a_silent_noop_and_the_client_stays_alive",
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_rejection_headless",
+    "test": "refused_saved_session_create_falls_back_to_the_agents_view",
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_rejection_headless",
+    "test": "rejected_mid_turn_submission_renders_the_error_row_and_keeps_running",
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_rejection_headless",
+    "test": "close_after_rebind_keeps_the_outlived_prompt_consumed",
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_rejection_headless",
+    "test": "refused_saved_session_create_names_the_holder_and_next_steps",
+    "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_shutdown_reconnect_headless",
+    "test": "an_announced_shutdown_reconnects_when_the_daemon_comes_back",
+    "path": "crates/pa-tui/tests/daemon_shutdown_reconnect_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:daemon_shutdown_turn_end_headless",
+    "test": "a_turn_settling_with_the_shutdown_does_not_stall_the_recovery",
+    "path": "crates/pa-tui/tests/daemon_shutdown_turn_end_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:wake_inventory_headless",
+    "test": "the_first_frame_paints_on_a_fully_quiet_link",
+    "path": "crates/pa-tui/tests/wake_inventory_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
+  },
+  {
+    "pr": 3871,
+    "unit": "pa-tui:test:wake_inventory_headless",
+    "test": "a_wait_render_barrier_times_out_on_a_quiet_surface",
+    "path": "crates/pa-tui/tests/wake_inventory_headless.rs",
+    "edited_at_fix": false,
+    "intro_parent": null,
+    "intro": null
   }
 ]

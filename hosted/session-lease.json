@@ -1,0 +1,3942 @@
+{
+  "introducing_pr": 2545,
+  "base_branch": "rust",
+  "merged_at": "2026-09-23T09:03:27Z",
+  "repair_pr": 3871,
+  "original_submitted_sha": "8148ba8cbaccae5bc3b19722bd9930c17b615a4f",
+  "original_checks": [
+    {
+      "name": "benchmark",
+      "conclusion": "failure",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35840648948/job/107114742677",
+      "runner": "ubuntu-24.04",
+      "started_at": "2026-09-23T09:03:34Z",
+      "completed_at": "2026-09-23T09:04:13Z",
+      "failed_step": "Benchmark main and PR in Prime sandboxes"
+    },
+    {
+      "name": "request",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/actions/runs/35840648948/job/107114628410"
+    },
+    {
+      "name": "Cursor Bugbot",
+      "conclusion": "success",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/runs/107114643337"
+    },
+    {
+      "name": "Macroscope - Correctness Check",
+      "conclusion": "skipped",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent/runs/107114618445"
+    }
+  ],
+  "selection_evidence": "The submitted SHA has these four check runs and no commit statuses. The recorded Actions workflow was benchmarks.yml. Its benchmark log ends with 'failed or incomplete'.",
+  "path_control": "On Linux both TMPDIR values point to the same physical directory. The symlink changes how the temp path is spelled; the product binaries and test executable are identical between the two invocations.",
+  "runs": [
+    {
+      "run": "47474192196",
+      "url": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196",
+      "jobs": [
+        {
+          "phase": "fix",
+          "sha": "12a5081aca4248e8651f9f24ee4b01c249de6492",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/job/145529642241",
+          "setup": [
+            [
+              "binaries",
+              0,
+              86.19
+            ],
+            [
+              "bootstrap",
+              0,
+              6.55
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "macos-15",
+          "job_seconds": 219.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/artifacts/15913083760",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "c2fd1afc290fd8af4d37c62104352f27756633f72da23dbd0ae6dbde49b3fc70",
+              "build_exit": 0,
+              "build_seconds": 68.46,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.57
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.22
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.16
+                }
+              ]
+            },
+            {
+              "label": "revival-native",
+              "target": "supervisor_restart_e2e",
+              "test": "revival::plain_boot_still_revives_fresh_busy_evidence",
+              "complete_test_file_sha256": "72cea36f2edac15b70b4c639d86950c90a0b7293fb7a5a9d35cdfe1941de6588",
+              "build_exit": 0,
+              "build_seconds": 1.7,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 15.19
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 15.21
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.4
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.4
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/supervisor_restart_e2e/revival.rs:280:9: fresh-busy worker did not revive": 2
+              }
+            },
+            {
+              "label": "lease-frozen-introduction",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 1.29,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.24
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.11
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.22
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:281:5: assertion `left == right` failed \u2014 session path spelling": 3
+              }
+            },
+            {
+              "label": "lease-frozen-repair-parent",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "1011e611a4a7c57bfc740125ca1a2e85549c3c9789bbdaa102e7de59823adaef",
+              "build_exit": 0,
+              "build_seconds": 0.99,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.16
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.16
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.17
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:289:5: assertion `left == right` failed \u2014 session path spelling": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "integrated",
+          "sha": "fc013684ebb68daaef36df6e09b4457ec57b537f",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/job/145529642424",
+          "setup": [
+            [
+              "binaries",
+              101,
+              52.67
+            ]
+          ],
+          "job_conclusion": "failure",
+          "runner": "macos-15",
+          "job_seconds": 90.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/artifacts/15912618909",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 101,
+              "build_seconds": 15.98,
+              "trials": [],
+              "build_error": "cannot find value `OLCUC` in crate `libc`"
+            }
+          ]
+        },
+        {
+          "phase": "parent",
+          "sha": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/job/145529642486",
+          "setup": [
+            [
+              "binaries",
+              101,
+              41.6
+            ]
+          ],
+          "job_conclusion": "failure",
+          "runner": "macos-15",
+          "job_seconds": 74.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/artifacts/15912609511",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 101,
+              "build_seconds": 12.42,
+              "trials": [],
+              "build_error": "cannot find value `OLCUC` in crate `libc`"
+            }
+          ]
+        },
+        {
+          "phase": "port",
+          "sha": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/job/145529642466",
+          "setup": [
+            [
+              "binaries",
+              0,
+              125.21
+            ],
+            [
+              "bootstrap",
+              0,
+              6.65
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "macos-15",
+          "job_seconds": 231.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/artifacts/15913044226",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3a45c194c40f8d9f2506216a8a5f9bff55b76ad65f9e23da8a562eb28bf64ece",
+              "build_exit": 0,
+              "build_seconds": 67.81,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.26
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.26
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.17
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:277:5 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "revival-native",
+              "target": "supervisor_restart_e2e",
+              "test": "revival::plain_boot_still_revives_fresh_busy_evidence",
+              "complete_test_file_sha256": "bd4033a091a0b968faf7e09ff808579bd37c18736e54b4c9dee290aeb9d677db",
+              "build_exit": 0,
+              "build_seconds": 2.42,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.67
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.42
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.46
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "repair-parent",
+          "sha": "aa13637d7d684a241d9c4e46d7c533661a0d74dd",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/job/145529642401",
+          "setup": [
+            [
+              "binaries",
+              0,
+              137.86
+            ],
+            [
+              "bootstrap",
+              0,
+              8.22
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "macos-15",
+          "job_seconds": 294.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/artifacts/15913406544",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "1011e611a4a7c57bfc740125ca1a2e85549c3c9789bbdaa102e7de59823adaef",
+              "build_exit": 0,
+              "build_seconds": 85.31,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.35
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.26
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.19
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:262:5 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "revival-native",
+              "target": "supervisor_restart_e2e",
+              "test": "revival::plain_boot_still_revives_fresh_busy_evidence",
+              "complete_test_file_sha256": "72cea36f2edac15b70b4c639d86950c90a0b7293fb7a5a9d35cdfe1941de6588",
+              "build_exit": 0,
+              "build_seconds": 2.21,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 3.31
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 15.25
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.8
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 15.48
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/supervisor_restart_e2e/revival.rs:280:9: fresh-busy worker did not revive": 2
+              }
+            }
+          ]
+        },
+        {
+          "phase": "submitted",
+          "sha": "8148ba8cbaccae5bc3b19722bd9930c17b615a4f",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/job/145529642474",
+          "setup": [
+            [
+              "binaries",
+              101,
+              45.0
+            ]
+          ],
+          "job_conclusion": "failure",
+          "runner": "macos-15",
+          "job_seconds": 80.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474192196/artifacts/15912614642",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 101,
+              "build_seconds": 14.16,
+              "trials": [],
+              "build_error": "cannot find value `OLCUC` in crate `libc`"
+            }
+          ]
+        }
+      ],
+      "runner_seconds": 988.0
+    },
+    {
+      "run": "47474550107",
+      "url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107",
+      "jobs": [
+        {
+          "phase": "fix",
+          "sha": "12a5081aca4248e8651f9f24ee4b01c249de6492",
+          "mode": "linux-path-control",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/job/145530794784",
+          "setup": [
+            [
+              "binaries",
+              0,
+              65.56
+            ],
+            [
+              "bootstrap",
+              0,
+              2.74
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 144.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/artifacts/15913900613",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "c2fd1afc290fd8af4d37c62104352f27756633f72da23dbd0ae6dbde49b3fc70",
+              "build_exit": 0,
+              "build_seconds": 39.85,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.08
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.11
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.09
+                }
+              ]
+            },
+            {
+              "label": "lease-physical-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "c2fd1afc290fd8af4d37c62104352f27756633f72da23dbd0ae6dbde49b3fc70",
+              "build_exit": 0,
+              "build_seconds": 0.15,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.08
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.26
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.08
+                }
+              ]
+            },
+            {
+              "label": "lease-symlink-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "c2fd1afc290fd8af4d37c62104352f27756633f72da23dbd0ae6dbde49b3fc70",
+              "build_exit": 0,
+              "build_seconds": 0.14,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.11
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.11
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.14
+                }
+              ]
+            },
+            {
+              "label": "lease-symlink-frozen-introduction",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 0.61,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.19
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.06
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.06
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:281:5: assertion `left == right` failed \u2014 session path spelling": 3
+              }
+            },
+            {
+              "label": "lease-symlink-frozen-repair-parent",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "1011e611a4a7c57bfc740125ca1a2e85549c3c9789bbdaa102e7de59823adaef",
+              "build_exit": 0,
+              "build_seconds": 0.62,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.09
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.06
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.11
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:289:5: assertion `left == right` failed \u2014 session path spelling": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "integrated",
+          "sha": "fc013684ebb68daaef36df6e09b4457ec57b537f",
+          "mode": "linux-path-control",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/job/145530794744",
+          "setup": [
+            [
+              "binaries",
+              0,
+              60.5
+            ],
+            [
+              "bootstrap",
+              0,
+              3.57
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 118.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/artifacts/15913027652",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 33.22,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.14
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.15
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "label": "lease-physical-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 0.15,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.26
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.28
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.43
+                }
+              ]
+            },
+            {
+              "label": "lease-symlink-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 0.15,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.23
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.29
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.23
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:252:5 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "parent",
+          "sha": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "mode": "linux-path-control",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/job/145530794816",
+          "setup": [
+            [
+              "binaries",
+              0,
+              61.51
+            ],
+            [
+              "bootstrap",
+              0,
+              2.87
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 119.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/artifacts/15913037615",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 33.41,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.5
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.29
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.27
+                }
+              ]
+            },
+            {
+              "label": "lease-physical-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 0.15,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.27
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.29
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.26
+                }
+              ]
+            },
+            {
+              "label": "lease-symlink-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 0.16,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.26
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.28
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.19
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:281:5: assertion `left == right` failed \u2014 session path spelling": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "port",
+          "sha": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
+          "mode": "linux-path-control",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/job/145530794756",
+          "setup": [
+            [
+              "binaries",
+              0,
+              86.47
+            ],
+            [
+              "bootstrap",
+              0,
+              3.03
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 159.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/artifacts/15913069385",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3a45c194c40f8d9f2506216a8a5f9bff55b76ad65f9e23da8a562eb28bf64ece",
+              "build_exit": 0,
+              "build_seconds": 50.25,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.12
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.19
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.17
+                }
+              ]
+            },
+            {
+              "label": "lease-physical-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3a45c194c40f8d9f2506216a8a5f9bff55b76ad65f9e23da8a562eb28bf64ece",
+              "build_exit": 0,
+              "build_seconds": 0.22,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.15
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.15
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.23
+                }
+              ]
+            },
+            {
+              "label": "lease-symlink-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3a45c194c40f8d9f2506216a8a5f9bff55b76ad65f9e23da8a562eb28bf64ece",
+              "build_exit": 0,
+              "build_seconds": 0.2,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.1
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.1
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.1
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:277:5 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "repair-parent",
+          "sha": "aa13637d7d684a241d9c4e46d7c533661a0d74dd",
+          "mode": "linux-path-control",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/job/145530794692",
+          "setup": [
+            [
+              "binaries",
+              0,
+              83.46
+            ],
+            [
+              "bootstrap",
+              0,
+              3.16
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 159.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/artifacts/15913640762",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "1011e611a4a7c57bfc740125ca1a2e85549c3c9789bbdaa102e7de59823adaef",
+              "build_exit": 0,
+              "build_seconds": 49.57,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.11
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.14
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.16
+                }
+              ]
+            },
+            {
+              "label": "lease-physical-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "1011e611a4a7c57bfc740125ca1a2e85549c3c9789bbdaa102e7de59823adaef",
+              "build_exit": 0,
+              "build_seconds": 0.21,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.11
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.14
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.15
+                }
+              ]
+            },
+            {
+              "label": "lease-symlink-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "1011e611a4a7c57bfc740125ca1a2e85549c3c9789bbdaa102e7de59823adaef",
+              "build_exit": 0,
+              "build_seconds": 0.25,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.08
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.2
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.06
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:262:5 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "submitted",
+          "sha": "8148ba8cbaccae5bc3b19722bd9930c17b615a4f",
+          "mode": "linux-path-control",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/job/145530794806",
+          "setup": [
+            [
+              "binaries",
+              0,
+              70.22
+            ],
+            [
+              "bootstrap",
+              0,
+              3.29
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 140.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/artifacts/15913915136",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 39.97,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.17
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.17
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.17
+                }
+              ]
+            },
+            {
+              "label": "lease-physical-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 0.19,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.27
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.16
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.17
+                }
+              ]
+            },
+            {
+              "label": "lease-symlink-path",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 0.18,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.09
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.36
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.09
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:252:5 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "integrated",
+          "sha": "fc013684ebb68daaef36df6e09b4457ec57b537f",
+          "mode": "mac-compile-control",
+          "compile_adapter": {
+            "file": "crates/pa-types/src/platform/terminal.rs",
+            "original": "attrs.c_oflag &= !(libc::OCRNL | libc::OLCUC | libc::OFILL);",
+            "compiled": "attrs.c_oflag &= !(libc::OCRNL | libc::OFILL);",
+            "historical_basis": "#2616 uses a zero OLCUC mask on macOS"
+          },
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/job/145530794834",
+          "setup": [
+            [
+              "binaries",
+              0,
+              123.07
+            ],
+            [
+              "bootstrap",
+              0,
+              7.63
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "macos-15",
+          "job_seconds": 228.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/artifacts/15913685885",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 68.94,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.29
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.2
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.22
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:252:5 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "parent",
+          "sha": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "mode": "mac-compile-control",
+          "compile_adapter": {
+            "file": "crates/pa-types/src/platform/terminal.rs",
+            "original": "attrs.c_oflag &= !(libc::OCRNL | libc::OLCUC | libc::OFILL);",
+            "compiled": "attrs.c_oflag &= !(libc::OCRNL | libc::OFILL);",
+            "historical_basis": "#2616 uses a zero OLCUC mask on macOS"
+          },
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/job/145530794523",
+          "setup": [
+            [
+              "binaries",
+              0,
+              100.42
+            ],
+            [
+              "bootstrap",
+              0,
+              4.7
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "macos-15",
+          "job_seconds": 172.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/artifacts/15912962906",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 41.54,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.3
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.19
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.27
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:281:5: assertion `left == right` failed \u2014 session path spelling": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "submitted",
+          "sha": "8148ba8cbaccae5bc3b19722bd9930c17b615a4f",
+          "mode": "mac-compile-control",
+          "compile_adapter": {
+            "file": "crates/pa-types/src/platform/terminal.rs",
+            "original": "attrs.c_oflag &= !(libc::OCRNL | libc::OLCUC | libc::OFILL);",
+            "compiled": "attrs.c_oflag &= !(libc::OCRNL | libc::OFILL);",
+            "historical_basis": "#2616 uses a zero OLCUC mask on macOS"
+          },
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/job/145530794785",
+          "setup": [
+            [
+              "binaries",
+              0,
+              95.25
+            ],
+            [
+              "bootstrap",
+              0,
+              5.33
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "macos-15",
+          "job_seconds": 174.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47474550107/artifacts/15913940560",
+          "scenarios": [
+            {
+              "label": "lease-native",
+              "target": "session_rebind_e2e",
+              "test": "stale_active_id_rebinds_after_worker_replacement",
+              "complete_test_file_sha256": "3332029db22f5488cf1b80512aaeef397dac3f1e7cffff1d927fe79d0ed933c8",
+              "build_exit": 0,
+              "build_seconds": 48.93,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.15
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.22
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.22
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/session_rebind_e2e.rs:252:5 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        }
+      ],
+      "runner_seconds": 1413.0
+    },
+    {
+      "run": "47475051614",
+      "url": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614",
+      "jobs": [
+        {
+          "phase": "fix",
+          "sha": "12a5081aca4248e8651f9f24ee4b01c249de6492",
+          "mode": "frozen-daemon-tests",
+          "frozen_tests_ref": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/job/145532401268",
+          "setup": [
+            [
+              "binaries",
+              0,
+              74.29
+            ],
+            [
+              "bootstrap",
+              0,
+              2.72
+            ]
+          ],
+          "job_conclusion": "failure",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 165.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/artifacts/15913506781",
+          "scenarios": [
+            {
+              "label": "agents_view_roster_e2e-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 101,
+              "build_seconds": 45.96,
+              "trials": [],
+              "build_error": "this function takes 5 arguments but 3 arguments were supplied"
+            },
+            {
+              "label": "agents_view_roster_e2e-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 101,
+              "build_seconds": 0.3,
+              "trials": [],
+              "build_error": "this function takes 5 arguments but 3 arguments were supplied"
+            },
+            {
+              "label": "saved_session_wake_e2e-physical",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.74,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 2.11
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.48
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.72
+                }
+              ]
+            },
+            {
+              "label": "saved_session_wake_e2e-symlink",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.17,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.8
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.74
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.33
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-physical",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 101,
+              "build_seconds": 0.31,
+              "trials": [],
+              "build_error": "mismatched types"
+            },
+            {
+              "label": "session_archive_e2e-symlink",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 101,
+              "build_seconds": 0.31,
+              "trials": [],
+              "build_error": "mismatched types"
+            },
+            {
+              "label": "thinking_level_e2e-physical",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.77,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.71
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.91
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.63
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-symlink",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.16,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.81
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.53
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.45
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "integrated",
+          "sha": "fc013684ebb68daaef36df6e09b4457ec57b537f",
+          "mode": "frozen-daemon-tests",
+          "frozen_tests_ref": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/job/145532401355",
+          "setup": [
+            [
+              "binaries",
+              0,
+              60.06
+            ],
+            [
+              "bootstrap",
+              0,
+              2.66
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 146.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/artifacts/15913372372",
+          "scenarios": [
+            {
+              "label": "agents_view_roster_e2e-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 33.48,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.41
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.33
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.3
+                }
+              ]
+            },
+            {
+              "label": "agents_view_roster_e2e-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0.14,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.33
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.3
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.37
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/agents_view_roster_e2e.rs:273:5 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "saved_session_wake_e2e-physical",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.64,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.78
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.85
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.81
+                }
+              ]
+            },
+            {
+              "label": "saved_session_wake_e2e-symlink",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.15,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.9
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.79
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.85
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-physical",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 0,
+              "build_seconds": 0.69,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 2.09
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 2.0
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 2.08
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-symlink",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 0,
+              "build_seconds": 0.16,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.58
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.8
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.83
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-physical",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.76,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.8
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.82
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.95
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-symlink",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.15,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 2.1
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.83
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.57
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "isolated-fix",
+          "sha": "fc013684ebb68daaef36df6e09b4457ec57b537f",
+          "mode": "frozen-daemon-tests",
+          "product_change": "Only canonical_session_path from the merged #3871 tree was transplanted into the integrated #2545 tree.",
+          "frozen_tests_ref": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/job/145532401414",
+          "setup": [
+            [
+              "binaries",
+              0,
+              55.63
+            ],
+            [
+              "bootstrap",
+              0,
+              3.04
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 145.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/artifacts/15913078241",
+          "scenarios": [
+            {
+              "label": "agents_view_roster_e2e-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 31.46,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.52
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.25
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.26
+                }
+              ]
+            },
+            {
+              "label": "agents_view_roster_e2e-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0.12,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.25
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.26
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.25
+                }
+              ]
+            },
+            {
+              "label": "saved_session_wake_e2e-physical",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.57,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.64
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.49
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.6
+                }
+              ]
+            },
+            {
+              "label": "saved_session_wake_e2e-symlink",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.12,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.65
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.62
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.65
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-physical",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 0,
+              "build_seconds": 0.61,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.6
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.64
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.64
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-symlink",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 0,
+              "build_seconds": 0.13,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.57
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.59
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.59
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-physical",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.62,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.64
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.45
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.66
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-symlink",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.12,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.66
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.64
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.64
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "parent",
+          "sha": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "mode": "frozen-daemon-tests",
+          "frozen_tests_ref": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/job/145532401466",
+          "setup": [
+            [
+              "binaries",
+              0,
+              69.09
+            ],
+            [
+              "bootstrap",
+              0,
+              3.22
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 164.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/artifacts/15913214823",
+          "scenarios": [
+            {
+              "label": "agents_view_roster_e2e-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 38.74,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.3
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.28
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.28
+                }
+              ]
+            },
+            {
+              "label": "agents_view_roster_e2e-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0.15,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.28
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.28
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.28
+                }
+              ]
+            },
+            {
+              "label": "saved_session_wake_e2e-physical",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.69,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.82
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.86
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.78
+                }
+              ]
+            },
+            {
+              "label": "saved_session_wake_e2e-symlink",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.18,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.76
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.88
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.87
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-physical",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 0,
+              "build_seconds": 0.76,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.78
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.72
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.81
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-symlink",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 0,
+              "build_seconds": 0.17,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.75
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.74
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.72
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-physical",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.76,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.56
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.77
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.79
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-symlink",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.16,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.77
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.81
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "repair-parent",
+          "sha": "aa13637d7d684a241d9c4e46d7c533661a0d74dd",
+          "mode": "frozen-daemon-tests",
+          "frozen_tests_ref": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/job/145532401467",
+          "setup": [
+            [
+              "binaries",
+              0,
+              68.88
+            ],
+            [
+              "bootstrap",
+              0,
+              2.85
+            ]
+          ],
+          "job_conclusion": "failure",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 150.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/artifacts/15912724080",
+          "scenarios": [
+            {
+              "label": "agents_view_roster_e2e-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 101,
+              "build_seconds": 39.71,
+              "trials": [],
+              "build_error": "this function takes 5 arguments but 3 arguments were supplied"
+            },
+            {
+              "label": "agents_view_roster_e2e-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 101,
+              "build_seconds": 0.25,
+              "trials": [],
+              "build_error": "this function takes 5 arguments but 3 arguments were supplied"
+            },
+            {
+              "label": "saved_session_wake_e2e-physical",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.67,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 2.12
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.57
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.56
+                }
+              ]
+            },
+            {
+              "label": "saved_session_wake_e2e-symlink",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.15,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.54
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.53
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.58
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-physical",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 101,
+              "build_seconds": 0.28,
+              "trials": [],
+              "build_error": "mismatched types"
+            },
+            {
+              "label": "session_archive_e2e-symlink",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 101,
+              "build_seconds": 0.28,
+              "trials": [],
+              "build_error": "mismatched types"
+            },
+            {
+              "label": "thinking_level_e2e-physical",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.72,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.4
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.4
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.53
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-symlink",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.15,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.38
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.42
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "submitted",
+          "sha": "8148ba8cbaccae5bc3b19722bd9930c17b615a4f",
+          "mode": "frozen-daemon-tests",
+          "frozen_tests_ref": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/job/145532401352",
+          "setup": [
+            [
+              "binaries",
+              0,
+              77.14
+            ],
+            [
+              "bootstrap",
+              0,
+              3.38
+            ]
+          ],
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 175.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475051614/artifacts/15913686472",
+          "scenarios": [
+            {
+              "label": "agents_view_roster_e2e-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 41.26,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.19
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.39
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.38
+                }
+              ]
+            },
+            {
+              "label": "agents_view_roster_e2e-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0.17,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.16
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.16
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.42
+                }
+              ],
+              "failures": {
+                "crates/pa-daemon/tests/agents_view_roster_e2e.rs:273:5 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "saved_session_wake_e2e-physical",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.74,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.92
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.87
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.92
+                }
+              ]
+            },
+            {
+              "label": "saved_session_wake_e2e-symlink",
+              "target": "saved_session_wake_e2e",
+              "test": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+              "complete_test_file_sha256": "111f862d2e45544d198e0fdf69063a39c86778c9035aa176984a781279454c19",
+              "build_exit": 0,
+              "build_seconds": 0.17,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.72
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.92
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.94
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-physical",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 0,
+              "build_seconds": 0.78,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.85
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.77
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.85
+                }
+              ]
+            },
+            {
+              "label": "session_archive_e2e-symlink",
+              "target": "session_archive_e2e",
+              "test": "an_archived_session_resumes_through_the_wake",
+              "complete_test_file_sha256": "74f8b24583631db9817362178565af6e729720cc155410545cecc3f32a813fd8",
+              "build_exit": 0,
+              "build_seconds": 0.18,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.87
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.94
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.76
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-physical",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.84,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.88
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.9
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.81
+                }
+              ]
+            },
+            {
+              "label": "thinking_level_e2e-symlink",
+              "target": "thinking_level_e2e",
+              "test": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+              "complete_test_file_sha256": "8faa002c0039e86303f3e53635e6fa07185204ef19d1a286bdc72d36e190b8ee",
+              "build_exit": 0,
+              "build_seconds": 0.17,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.79
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.8
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.74
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "runner_seconds": 945.0
+    },
+    {
+      "run": "47475429681",
+      "url": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681",
+      "jobs": [
+        {
+          "phase": "fix",
+          "sha": "12a5081aca4248e8651f9f24ee4b01c249de6492",
+          "mode": "frozen-roster-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/job/145533949588",
+          "setup": [
+            [
+              "binaries",
+              0,
+              58.947
+            ],
+            [
+              "bootstrap",
+              0,
+              2.647
+            ]
+          ],
+          "parent_test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+          "daemon_sha256": "8f4d6ece278186ba2528fc10cc9250a25d40b32d468d2624b15e09009ab5eda7",
+          "job_conclusion": "failure",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 238.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/artifacts/15914291623",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 20.354
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 20.343
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 20.191
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+              "failures": {
+                "crates/pa-daemon/tests/agents_view_roster_e2e.rs:120:21:\ntimed out reading: Resource temporarily unavailable (os error 11)": 3
+              }
+            },
+            {
+              "label": "parent-binary-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 20.289
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 20.312
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 20.196
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+              "failures": {
+                "crates/pa-daemon/tests/agents_view_roster_e2e.rs:120:21:\ntimed out reading: Resource temporarily unavailable (os error 11)": 3
+              }
+            },
+            {
+              "label": "native-binary-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "1d396bc7896fc552e11241baa38345e0bc699e84ffe2fefb1359bd8370ca8b3e",
+              "build_exit": 0,
+              "build_seconds": 33.89,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.138
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.14
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.117
+                }
+              ],
+              "test_executable_sha256": "ea7ddf35995c9675ac82785df220de5f74f858fdabf5718385b03d56d7a3ef5e"
+            },
+            {
+              "label": "native-binary-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "1d396bc7896fc552e11241baa38345e0bc699e84ffe2fefb1359bd8370ca8b3e",
+              "build_exit": 0,
+              "build_seconds": 33.89,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.206
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.234
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.215
+                }
+              ],
+              "test_executable_sha256": "ea7ddf35995c9675ac82785df220de5f74f858fdabf5718385b03d56d7a3ef5e"
+            }
+          ]
+        },
+        {
+          "phase": "integrated",
+          "sha": "fc013684ebb68daaef36df6e09b4457ec57b537f",
+          "mode": "frozen-roster-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/job/145533949610",
+          "setup": [
+            [
+              "binaries",
+              0,
+              63.669
+            ],
+            [
+              "bootstrap",
+              0,
+              3.895
+            ]
+          ],
+          "parent_test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+          "daemon_sha256": "17877809cfacf3545bff313c8292629e0e13cf2b2304babacc24e910607ace30",
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 87.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/artifacts/15912928926",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.356
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.184
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.376
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8"
+            },
+            {
+              "label": "parent-binary-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.502
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.343
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.486
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+              "failures": {
+                "crates/pa-daemon/tests/agents_view_roster_e2e.rs:273:5 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "parent",
+          "sha": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "mode": "frozen-roster-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/job/145533949556",
+          "setup": [
+            [
+              "binaries",
+              0,
+              55.3
+            ],
+            [
+              "bootstrap",
+              0,
+              2.679
+            ]
+          ],
+          "parent_test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+          "daemon_sha256": "b6680544473a4556bba6e8aaeb4b732fd413b9b25813dd61a179618c9274d215",
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 92.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/artifacts/15914231449",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.251
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.246
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.148
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8"
+            },
+            {
+              "label": "parent-binary-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.251
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.252
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.25
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8"
+            }
+          ]
+        },
+        {
+          "phase": "repair-parent",
+          "sha": "aa13637d7d684a241d9c4e46d7c533661a0d74dd",
+          "mode": "frozen-roster-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/job/145533949654",
+          "setup": [
+            [
+              "binaries",
+              0,
+              64.133
+            ],
+            [
+              "bootstrap",
+              0,
+              2.516
+            ]
+          ],
+          "parent_test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+          "daemon_sha256": "bf89624e5a54b88d8b10fb2f6dfcae62cb32ece85fafbb5d98c1f0752f007c8b",
+          "job_conclusion": "failure",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 197.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/artifacts/15914296507",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 20.183
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 20.216
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 20.215
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+              "failures": {
+                "crates/pa-daemon/tests/agents_view_roster_e2e.rs:120:21:\ntimed out reading: Resource temporarily unavailable (os error 11)": 3
+              }
+            },
+            {
+              "label": "parent-binary-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.193
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.139
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.143
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+              "failures": {
+                "crates/pa-daemon/tests/agents_view_roster_e2e.rs:273:5 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "native-binary-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "1d396bc7896fc552e11241baa38345e0bc699e84ffe2fefb1359bd8370ca8b3e",
+              "build_exit": 0,
+              "build_seconds": 38.849,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.116
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.115
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.116
+                }
+              ],
+              "test_executable_sha256": "263cbc5bc24480d2b28c5bfd504474b9de7f5a964bedc188e58339a6c2bbaae0"
+            },
+            {
+              "label": "native-binary-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "1d396bc7896fc552e11241baa38345e0bc699e84ffe2fefb1359bd8370ca8b3e",
+              "build_exit": 0,
+              "build_seconds": 38.849,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.226
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.115
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.139
+                }
+              ],
+              "test_executable_sha256": "263cbc5bc24480d2b28c5bfd504474b9de7f5a964bedc188e58339a6c2bbaae0",
+              "failures": {
+                "crates/pa-daemon/tests/agents_view_roster_e2e.rs:282:5 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "submitted",
+          "sha": "8148ba8cbaccae5bc3b19722bd9930c17b615a4f",
+          "mode": "frozen-roster-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/job/145533949640",
+          "setup": [
+            [
+              "binaries",
+              0,
+              54.216
+            ],
+            [
+              "bootstrap",
+              0,
+              3.739
+            ]
+          ],
+          "parent_test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+          "daemon_sha256": "17877809cfacf3545bff313c8292629e0e13cf2b2304babacc24e910607ace30",
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 91.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/artifacts/15913238462",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.259
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.248
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.245
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8"
+            },
+            {
+              "label": "parent-binary-symlink",
+              "target": "agents_view_roster_e2e",
+              "test": "roster_subscribe_snapshot_and_live_update_pushes",
+              "complete_test_file_sha256": "a8b87b7b0275f95d85a1862a649538ed87a2da2931486089fc682a2b2e65937d",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.324
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.246
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.247
+                }
+              ],
+              "test_executable_sha256": "824c71abc2cd2b8815d338fee03079dec9c726ae4a465c2520e58755f54ae4b8",
+              "failures": {
+                "crates/pa-daemon/tests/agents_view_roster_e2e.rs:273:5 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        }
+      ],
+      "test_build_job": {
+        "name": "Compile the original roster test once",
+        "job_seconds": 66.0,
+        "url": "https://github.com/yomogiu/prime-agent/actions/runs/47475429681/job/145533629058"
+      },
+      "validation_note": "Rebuilding the native test relinked the daemon from the same historical checkout before either set of trials on repair-parent and fix. Their final checksum check used the pre-build daemon digest and failed. The individual test verdicts and the parent-harness digest were retained. The frozen FD follow-up records the daemon digest after all builds.",
+      "runner_seconds": 771.0
+    },
+    {
+      "run": "47475841443",
+      "url": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443",
+      "jobs": [
+        {
+          "phase": "fix",
+          "sha": "12a5081aca4248e8651f9f24ee4b01c249de6492",
+          "mode": "frozen-fd-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/job/145535317952",
+          "setup": [
+            [
+              "binaries",
+              0,
+              59.707
+            ],
+            [
+              "bootstrap",
+              0,
+              2.365
+            ]
+          ],
+          "parent_test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+          "daemon_sha256": "ce23f1ba3d26fa9b214bc12b26fbe2393e7863afab07dfdae0b680170a407d93",
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 148.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/artifacts/15913872283",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.193
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.185
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.156
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.163
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.192
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.19
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-physical-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.932
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.792
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.001
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.895
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.927
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.853
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "native-binary-physical-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "872b90102809f63b88b13e7a2964ebe370a78e05dbd8521c9223b113f2d627d5",
+              "build_exit": 0,
+              "build_seconds": 36.128,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.184
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.161
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.183
+                }
+              ],
+              "test_executable_sha256": "c5bdc6f11e837ae1d2c2e8b96a336049e7d4ff388ac4ae74f166b52a388b9e09"
+            },
+            {
+              "label": "native-binary-symlink-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "872b90102809f63b88b13e7a2964ebe370a78e05dbd8521c9223b113f2d627d5",
+              "build_exit": 0,
+              "build_seconds": 36.128,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.188
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.188
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.161
+                }
+              ],
+              "test_executable_sha256": "c5bdc6f11e837ae1d2c2e8b96a336049e7d4ff388ac4ae74f166b52a388b9e09"
+            },
+            {
+              "label": "native-binary-physical-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "872b90102809f63b88b13e7a2964ebe370a78e05dbd8521c9223b113f2d627d5",
+              "build_exit": 0,
+              "build_seconds": 36.128,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.97
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.918
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.887
+                }
+              ],
+              "test_executable_sha256": "c5bdc6f11e837ae1d2c2e8b96a336049e7d4ff388ac4ae74f166b52a388b9e09"
+            },
+            {
+              "label": "native-binary-symlink-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "872b90102809f63b88b13e7a2964ebe370a78e05dbd8521c9223b113f2d627d5",
+              "build_exit": 0,
+              "build_seconds": 36.128,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.875
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.924
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.941
+                }
+              ],
+              "test_executable_sha256": "c5bdc6f11e837ae1d2c2e8b96a336049e7d4ff388ac4ae74f166b52a388b9e09"
+            }
+          ]
+        },
+        {
+          "phase": "integrated",
+          "sha": "fc013684ebb68daaef36df6e09b4457ec57b537f",
+          "mode": "frozen-fd-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/job/145535317927",
+          "setup": [
+            [
+              "binaries",
+              0,
+              55.178
+            ],
+            [
+              "bootstrap",
+              0,
+              2.492
+            ]
+          ],
+          "parent_test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+          "daemon_sha256": "17877809cfacf3545bff313c8292629e0e13cf2b2304babacc24e910607ace30",
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 95.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/artifacts/15912839956",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.291
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.307
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.306
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.304
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.31
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.302
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+              "failures": {
+                "crates/pa-daemon/tests/fd_lifecycle_e2e.rs:624:5 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "parent-binary-physical-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.977
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.008
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.963
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.192
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.187
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.094
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+              "failures": {
+                "crates/pa-daemon/tests/fd_lifecycle_e2e.rs:298:9 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "parent",
+          "sha": "5d5d5f211d34af0bf1423197dd687d63cf46b116",
+          "mode": "frozen-fd-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/job/145535317921",
+          "setup": [
+            [
+              "binaries",
+              0,
+              70.222
+            ],
+            [
+              "bootstrap",
+              0,
+              2.849
+            ]
+          ],
+          "parent_test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+          "daemon_sha256": "b6680544473a4556bba6e8aaeb4b732fd413b9b25813dd61a179618c9274d215",
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 111.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/artifacts/15913169269",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.202
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.202
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.256
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.433
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.251
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.2
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-physical-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.986
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 0.972
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.161
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.119
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.117
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.112
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            }
+          ]
+        },
+        {
+          "phase": "repair-parent",
+          "sha": "aa13637d7d684a241d9c4e46d7c533661a0d74dd",
+          "mode": "frozen-fd-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/job/145535317923",
+          "setup": [
+            [
+              "binaries",
+              0,
+              90.141
+            ],
+            [
+              "bootstrap",
+              0,
+              3.248
+            ]
+          ],
+          "parent_test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+          "daemon_sha256": "a1077bf1314a0dfef12346653dd18220304edff1bc7730868cde16be5798540e",
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 197.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/artifacts/15913607806",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.2
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.197
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.195
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.172
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.175
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.198
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+              "failures": {
+                "crates/pa-daemon/tests/fd_lifecycle_e2e.rs:624:5 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "parent-binary-physical-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.122
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.119
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.266
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.094
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.065
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.098
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+              "failures": {
+                "crates/pa-daemon/tests/fd_lifecycle_e2e.rs:298:9 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "native-binary-physical-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "4d69e2bc4fbe0e61793535496c59ec177801a9d43f503ff834858d0d2631c5d6",
+              "build_exit": 0,
+              "build_seconds": 52.509,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.27
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.217
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.174
+                }
+              ],
+              "test_executable_sha256": "2bd474b2a69f6977f62ed9c15a32b41eb0c39a3c1fc10b19525b62ee0a1d7450"
+            },
+            {
+              "label": "native-binary-symlink-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "4d69e2bc4fbe0e61793535496c59ec177801a9d43f503ff834858d0d2631c5d6",
+              "build_exit": 0,
+              "build_seconds": 52.509,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.173
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.201
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.171
+                }
+              ],
+              "test_executable_sha256": "2bd474b2a69f6977f62ed9c15a32b41eb0c39a3c1fc10b19525b62ee0a1d7450",
+              "failures": {
+                "crates/pa-daemon/tests/fd_lifecycle_e2e.rs:615:5 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "native-binary-physical-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "4d69e2bc4fbe0e61793535496c59ec177801a9d43f503ff834858d0d2631c5d6",
+              "build_exit": 0,
+              "build_seconds": 52.509,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.15
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.13
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.195
+                }
+              ],
+              "test_executable_sha256": "2bd474b2a69f6977f62ed9c15a32b41eb0c39a3c1fc10b19525b62ee0a1d7450"
+            },
+            {
+              "label": "native-binary-symlink-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "4d69e2bc4fbe0e61793535496c59ec177801a9d43f503ff834858d0d2631c5d6",
+              "build_exit": 0,
+              "build_seconds": 52.509,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.064
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.089
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.09
+                }
+              ],
+              "test_executable_sha256": "2bd474b2a69f6977f62ed9c15a32b41eb0c39a3c1fc10b19525b62ee0a1d7450",
+              "failures": {
+                "crates/pa-daemon/tests/fd_lifecycle_e2e.rs:305:9 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        },
+        {
+          "phase": "submitted",
+          "sha": "8148ba8cbaccae5bc3b19722bd9930c17b615a4f",
+          "mode": "frozen-fd-binary",
+          "job_url": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/job/145535317930",
+          "setup": [
+            [
+              "binaries",
+              0,
+              59.718
+            ],
+            [
+              "bootstrap",
+              0,
+              2.824
+            ]
+          ],
+          "parent_test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+          "daemon_sha256": "17877809cfacf3545bff313c8292629e0e13cf2b2304babacc24e910607ace30",
+          "job_conclusion": "success",
+          "runner": "ubuntu-24.04",
+          "job_seconds": 96.0,
+          "raw_artifact": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/artifacts/15914272206",
+          "scenarios": [
+            {
+              "label": "parent-binary-physical-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.291
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.407
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.405
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-worker_fd_table_stable_across_client_connection_churn",
+              "target": "fd_lifecycle_e2e",
+              "test": "worker_fd_table_stable_across_client_connection_churn",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.337
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.462
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 1.193
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+              "failures": {
+                "crates/pa-daemon/tests/fd_lifecycle_e2e.rs:624:5 \u2014 session lease does not own append target": 3
+              }
+            },
+            {
+              "label": "parent-binary-physical-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.627
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.215
+                },
+                {
+                  "verdict": "ok",
+                  "exit": 0,
+                  "seconds": 1.465
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60"
+            },
+            {
+              "label": "parent-binary-symlink-supervisor_fd_count_stable_across_session_cycles",
+              "target": "fd_lifecycle_e2e",
+              "test": "supervisor_fd_count_stable_across_session_cycles",
+              "complete_test_file_sha256": "6946cf656563b10c397abf83b59c20dce4ccec1fe8f33c87f9e7ee78133e4c73",
+              "build_exit": 0,
+              "build_seconds": 0,
+              "trials": [
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.098
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.1
+                },
+                {
+                  "verdict": "FAILED",
+                  "exit": 101,
+                  "seconds": 0.296
+                }
+              ],
+              "test_executable_sha256": "0297f29705feffcb4aca3c0ff4ce02d098776a49234e41bb03ec6d8ab2152b60",
+              "failures": {
+                "crates/pa-daemon/tests/fd_lifecycle_e2e.rs:298:9 \u2014 session lease does not own append target": 3
+              }
+            }
+          ]
+        }
+      ],
+      "test_build_job": {
+        "name": "Compile the original FD tests once",
+        "job_seconds": 72.0,
+        "url": "https://github.com/yomogiu/prime-agent/actions/runs/47475841443/job/145534965627"
+      },
+      "runner_seconds": 719.0
+    }
+  ]
+}

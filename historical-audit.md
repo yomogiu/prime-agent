@@ -1,5 +1,7 @@
 # Prime Agent CI backtest across 139 fix PRs
 
+This is the original audit, written before Actions was re-enabled. The [completed hosted replay](hosted/README.md) records the subsequent runs and revised findings.
+
 The audit covers all 139 merged main-branch PRs returned by the original October 1–December 1, 2026 search for “fix” in the title. I found one three-revision example of the existing workspace compile check detecting a broken merge. The audit did not establish another case of an omitted pre-existing test catching a product regression. GitHub rejected a new Actions run on this fork with HTTP 422 and the message “Actions has been disabled for this repository.” The settings API returned `enabled: true`. The evidence below comes from upstream historical jobs and local checks. [Original cohort](https://github.com/PrimeIntellect-ai/prime-agent/pulls?q=is%3Apr+is%3Amerged+base%3Amain+merged%3A2026-10-01..2026-12-01+fix+in%3Atitle) · [139-row index](audit/index.csv) · [Counts](audit/summary.json)
 
 ## Cases with strong evidence
