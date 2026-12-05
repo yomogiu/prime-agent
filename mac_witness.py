@@ -54,10 +54,52 @@ if mode=="mac-compile-control":
     assert sys.platform=="darwin" and terminal.read_text().count(old)==1
     terminal.write_text(terminal.read_text().replace(old,new))
     record["compile_adapter"]={"file":"crates/pa-types/src/platform/terminal.rs","original":old,"compiled":new,"historical_basis":"#2616 uses a zero OLCUC mask on macOS"}
+if mode == "frozen-daemon-tests":
+    def git_source(revision, path):
+        subprocess.run(["git", "fetch", "--no-tags", "--depth=1", "origin", revision], cwd=src, check=True)
+        return subprocess.check_output(["git", "show", revision + ":" + path], cwd=src)
+    frozen_base = "5d5d5f211d34af0bf1423197dd687d63cf46b116"
+    tests = {
+        "agents_view_roster_e2e": "roster_subscribe_snapshot_and_live_update_pushes",
+        "saved_session_wake_e2e": "send_to_a_saved_session_wakes_it_and_runs_the_turn",
+        "session_archive_e2e": "an_archived_session_resumes_through_the_wake",
+        "thinking_level_e2e": "session_summaries_carry_the_thinking_level_for_both_session_kinds",
+    }
+    subprocess.run(["git", "fetch", "--no-tags", "--depth=1", "origin", frozen_base], cwd=src, check=True)
+    for target in tests:
+        path = "crates/pa-daemon/tests/" + target + ".rs"
+        old = subprocess.check_output(["git", "show", frozen_base + ":" + path], cwd=src)
+        if phase in ("parent", "submitted", "integrated"):
+            assert (src / path).read_bytes() == old
+        else:
+            (src / path).write_bytes(old)
+    record["frozen_tests_ref"] = frozen_base
+    if phase == "isolated-fix":
+        lease = "crates/pa-daemon/src/lease.rs"
+        text = (src / lease).read_text()
+        repaired = git_source("12a5081aca4248e8651f9f24ee4b01c249de6492", lease).decode()
+        pattern = r"^pub fn canonical_session_path\([^}]*?\n.*?^}"
+        old = re.search(pattern, text, re.M | re.S)
+        new = re.search(pattern, repaired, re.M | re.S)
+        assert old and new and "let mut missing" in new[0] and "let mut missing" not in old[0]
+        (src / lease).write_text(text[:old.start()] + new[0] + text[old.end():])
+        record["product_change"] = "Only canonical_session_path from the merged #3871 tree was transplanted into the integrated #2545 tree."
 rc,log,secs=run(["cargo","build","--locked","--workspace","--bins"],"binaries",840);record["setup"].append(["binaries",rc,secs]);save()
 if rc==0:
     rc,log,secs=run([env["PA_RUST_BINARY"],"--prime-agent-bootstrap"],"bootstrap",300);record["setup"].append(["bootstrap",rc,secs]);save()
     if rc==0 and (m:=re.search(r"kernel python:\s*(.+)",log)):env["PA_E2E_KERNEL_PYTHON"]=m[1].strip()
+if mode == "frozen-daemon-tests":
+    with tempfile.TemporaryDirectory(prefix="pa-w-", dir="/tmp") as base_dir:
+        ordinary = Path(base_dir) / "real"
+        ordinary.mkdir()
+        symlink = Path(base_dir) / "link"
+        symlink.symlink_to(ordinary, target_is_directory=True)
+        for target, test in tests.items():
+            test_path = src / "crates/pa-daemon/tests" / (target + ".rs")
+            for name, directory in [("physical", ordinary), ("symlink", symlink)]:
+                env["TMPDIR"] = str(directory)
+                scenario(target + "-" + name, target, test, test_path, 3)
+    sys.exit(2 if any(x.get("build_rc") or any(t["verdict"] == "no verdict" for t in x["trials"]) for x in record["scenarios"].values()) else 0)
 lease_path=src/"crates/pa-daemon/tests/session_rebind_e2e.rs"
 scenario("lease-native","session_rebind_e2e","stale_active_id_rebinds_after_worker_replacement",lease_path,3)
 if mode=="linux-path-control":
