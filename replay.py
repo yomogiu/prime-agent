@@ -121,6 +121,16 @@ def run_phase(phase):
     pr['units'].append({'unit':unit,'status':'absent','matched':{},'rc':None});save();continue
    standalone=Path(os.environ['RUNNER_TEMP'])/('vendored-crossterm-'+phase)
    shutil.copytree(vendor,standalone)
+   manifest=standalone/'Cargo.toml'
+   contents=manifest.read_text()
+   # The upstream package declares examples that the repository did not vendor.
+   # Remove only example target declarations and verify all other TOML values are intact.
+   trimmed=re.sub(r'(?ms)^\[\[example\]\]\n.*?(?=^\[(?:\[?\w)|\Z)','',contents)
+   original=tomllib.loads(contents)
+   original.pop('example',None)
+   assert tomllib.loads(trimmed)==original
+   manifest.write_text(trimmed)
+   shutil.copy2(src/'Cargo.lock',standalone/'Cargo.lock')
    argv=['cargo','test','--manifest-path',str(standalone/'Cargo.toml'),'--lib',test_name]
   elif unit=='cold-workspace-lock-refresh':
    workflow_path=src/'.github/workflows/release-prepare.yml'
@@ -175,7 +185,7 @@ if names==['parent','fix'] and follow:
   for phase in ('intro_parent','intro'):execute_phase(phase)
 save()
 # An incomplete experiment should be visible even when the result collector itself succeeded.
-partial=any('infrastructure_error' in v or any(u.get('status') in ('build or setup error','timeout','no tests') for u in v.get('units',[])) for v in record['phases'].values())
+partial=any('infrastructure_error' in v or any(u.get('status') in ('build or setup error','timeout','no tests','no test or unsupported vendor target') for u in v.get('units',[])) for v in record['phases'].values())
 record['execution_status']='incomplete' if partial else 'finished'
 save()
 if partial:sys.exit(2)
