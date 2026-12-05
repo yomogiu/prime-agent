@@ -69,7 +69,9 @@ def run_phase(phase):
    r'\b(?:fn|def)\s+'+re.escape(t['name'])+r'\b',(src/t['path']).read_text(errors='replace'))]
  for t in tests:
   if t[side+'_unit']:groups[t[side+'_unit']].add(t['name'])
- extra=case['jobs'] if phase in ('parent','fix') else follow.get('jobs',[])
+ extra=list(case['jobs'] if phase in ('parent','fix') else follow.get('jobs',[]))
+ if phase=='fix' and follow.get('frozen_fixture'):
+  extra.append('frozen-lifecycle-fixture')
  if phase in ('intro_parent','intro') and follow.get('compile_unit'):
   groups[follow['compile_unit']].add(follow.get('compile_filter','__compile_test_target_only__'))
  rust=[k for k in groups if not k.startswith('python:')]
@@ -156,6 +158,13 @@ def run_phase(phase):
   elif unit=='python-lock':argv=['uv','lock','--project','prime-agent-runtime','--check']
   elif unit.startswith('js-check:'):argv=['node','--check',unit.split(':',1)[1]]
   elif unit.startswith('workflow-syntax:'):argv=['ruby','-rpsych','-e','Psych.parse_file(ARGV.fetch(0))',unit.split(':',1)[1]]
+  elif unit=='frozen-lifecycle-fixture':
+   fixture=follow['frozen_fixture']
+   spec=case['parent']+':'+fixture['path']
+   assert git('rev-parse',spec)==fixture['git_blob']
+   dest=(src/fixture['path']).with_name('replay_frozen_factory_navigation.py')
+   dest.write_bytes(subprocess.check_output(['git','-C',str(src),'show',spec]))
+   argv=[sys.executable,str(dest),'--receipt',str(out/f'{phase}-receipt-{ix}.json')]
   elif unit.startswith('lifecycle:'):
    argv=[sys.executable,'scripts/'+unit.split(':',1)[1],'--receipt',str(out/f'{phase}-receipt-{ix}.json')]
   else:raise ValueError(unit)

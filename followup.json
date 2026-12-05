@@ -517,12 +517,16 @@
   "source": "highest-ranked removed-line origin; causal attribution unverified"
  },
  "4260": {
-  "intro": "48246141c6a7d8e9855d0a555024cc9895eb8129",
-  "intro_parent": "45ca05cfbd30d299bef193464ffabbca771c0fbb",
-  "source": "previous historical investigation",
+  "intro": "223af1e430d472a51f01b762b1ae77d015c04f92",
+  "intro_parent": "f87e5dcc7610cc42fe37625c545e71a22b45d802",
+  "source": "The dock label changed from factory to machine in #4184. The prior #4179 hypothesis already displayed machine on its parent.",
   "jobs": [
    "lifecycle:check_factory_navigation.py"
-  ]
+  ],
+  "frozen_fixture": {
+   "path": "scripts/check_factory_navigation.py",
+   "git_blob": "be73e5d23f805dae978bec4ee67bb3ae3b18d3ab"
+  }
  },
  "4261": {
   "intro": "39bc99a91d102c46474c090fdc7ae7cd5037ffcf",
