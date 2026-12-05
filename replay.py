@@ -1,5 +1,5 @@
 """Execute a case's declared tests against each pinned revision on a disposable runner."""
-import argparse, collections, json, os, re, shutil, signal, subprocess, sys, time
+import argparse, collections, json, os, re, shlex, shutil, signal, subprocess, sys, time
 import tomllib
 from pathlib import Path
 
@@ -131,7 +131,10 @@ def run_phase(phase):
    assert tomllib.loads(trimmed)==original
    manifest.write_text(trimmed)
    shutil.copy2(src/'Cargo.lock',standalone/'Cargo.lock')
-   argv=['cargo','test','--manifest-path',str(standalone/'Cargo.toml'),'--lib',test_name]
+   cargo=['cargo','test','--manifest-path',str(standalone/'Cargo.toml'),'--lib',test_name]
+   # The resize fixture reads the terminal size. Supply a controlling PTY with a known size.
+   env=dict(env,TERM='xterm-256color')
+   argv=['script','--quiet','--return','--command','stty rows 24 cols 80 && '+shlex.join(cargo),os.devnull]
   elif unit=='cold-workspace-lock-refresh':
    workflow_path=src/'.github/workflows/release-prepare.yml'
    if not workflow_path.exists():
