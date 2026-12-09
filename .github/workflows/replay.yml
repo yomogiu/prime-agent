@@ -1,18 +1,36 @@
-name: Validate and time historical package decisions
+name: Verify the historical omitted heartbeat assertion
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  verify:
+  heartbeat:
+    name: Heartbeat ${{ matrix.phase }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {phase: parent, sha: 069014c2edf4f7fab92e9b262ec89b0508052edd}
+          - {phase: change, sha: cf2968820a7312b9cd08b1919e86b5f9b274d2f6}
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_TERM_COLOR: never
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with: {persist-credentials: false}
-      - name: Fetch the upstream history for the census
-        run: git clone --quiet --bare --single-branch --branch main https://github.com/PrimeIntellect-ai/prime-agent.git history.git
-      - name: Recompute both package selections for every revision
-        run: python3 verify.py history.git --index policy-index.json --output selector-profile.json
+        with: {path: experiment, persist-credentials: false}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: PrimeIntellect-ai/prime-agent
+          ref: ${{ matrix.sha }}
+          path: source
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@ce678459e9fc7500d337468f904b95f1b5c10b5e
+      - run: python3 -m pip install --user uv && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: cargo build --locked --workspace --bins && ./target/debug/prime-agent --prime-agent-bootstrap
+        working-directory: source
+      - run: python3 experiment/heartbeat.py ${{ matrix.sha }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with: {name: selector-profile, path: selector-profile.json}
+        if: always()
+        with: {name: 'heartbeat-${{ matrix.phase }}', path: output}
