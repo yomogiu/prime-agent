@@ -32,4 +32,3 @@ for index,r in enumerate(rows):
     wf+=['    steps:',job]
 dest=HERE/'.github/workflows/replay.yml';dest.parent.mkdir(parents=True,exist_ok=True)
 dest.write_text('\n'.join(wf).rstrip()+'\n')
-

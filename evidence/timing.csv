@@ -1,0 +1,9 @@
+pr,sha,skipped,baseline_runner_seconds,proposed_runner_seconds,saved_runner_seconds,baseline_longest_shard_seconds,proposed_longest_shard_seconds,longest_shard_seconds_saved,dropped_units,dropped_units_with_nonzero_exit,baseline_observed,proposed_observed,archived_coverage,original_skipped_unit_seconds,paired_baseline_unit_seconds,paired_proposed_unit_seconds,baseline_shard_step_seconds,proposed_shard_step_seconds
+4241,cc23528cb3b6ef6443fa5a6b564fb1750440f088,"pa-cli,pa-perf",2562.0,1850.0,712.0,458.0,405.0,53.0,59,0,134,75,complete,682.7,1521.9,843.0,1523.0,844.0
+4135,4d583657d93d1e2d8f5ef8193de057cc4284e7dd,"pa-cli,pa-perf",2532.0,1677.0,855.0,436.0,303.0,133.0,61,0,136,75,complete,667.0,1514.4,766.1,1514.0,767.0
+4083,4b9afb630b83fbbcaea5c942018ba62582a2d08d,"pa-cli,pa-perf",2504.0,1754.0,750.0,496.0,305.0,191.0,60,0,134,74,complete,726.0,1537.2,772.5,1538.0,774.0
+3875,7ea89013e2c537f08df05057641c941093799ee6,pa-cli,3063.0,2077.0,986.0,465.0,369.0,96.0,55,0,127,72,partial,,1997.8,1069.2,1997.0,1070.0
+3844,405d16cac1abcb745ba10f841875320ba3774871,pa-cli,2587.0,1741.0,846.0,509.0,505.0,4.0,56,0,111,55,no manifest,,1552.7,663.0,1553.0,664.0
+3678,72f790babc3befe23b1ff12d3f0049be3977e335,pa-cli,4078.0,2917.0,1161.0,1380.0,1163.0,217.0,55,0,126,71,complete,1088.7,2427.4,1288.5,2429.0,1290.0
+3419,593e2f07693e635ad41bafd5a5bf6e35135cc60f,pa-cli,3218.0,2137.0,1081.0,615.0,459.0,156.0,53,0,120,67,no manifest,,2145.4,1133.0,2149.0,1133.0
+3460,e6ebebebf751bdbdf78935b34a7053977fe863de,pa-cli,2636.0,1579.0,1057.0,618.0,456.0,162.0,51,0,101,50,complete,828.6,1620.3,626.7,1622.0,629.0

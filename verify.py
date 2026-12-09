@@ -50,4 +50,3 @@ def main():
     Path(args.output).write_text(json.dumps({'revisions':len(times),'selector_blobs':sorted(programs),'measurements':times},separators=(',',':'))+'\n')
     print('Validated',len(times),'revisions and',len(programs),'versions of the upstream selector.')
 if __name__=='__main__':main()
-

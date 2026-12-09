@@ -86,4 +86,3 @@ def predict(row,policy):
         use=set.union(*(consumers(rev,p) for rev in revs))
         result.update(use);special.append({'path':p,'kind':'integration target' if is_leaf else 'reviewed shared input','consumers':sorted(use)})
     return baseline,result,special
-

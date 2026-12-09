@@ -1,0 +1,21 @@
+{
+  "revisions": 664,
+  "linked_prs": 651,
+  "push_runs": 652,
+  "archive_complete": 293,
+  "historical_baseline_unit_seconds": 719395.0,
+  "historical_skipped_unit_seconds": 3993.0,
+  "changed_revisions": 8,
+  "paired_revisions_complete": 8,
+  "omitted_unit_invocations_by_package": {
+    "pa-perf": 14,
+    "pa-cli": 436
+  },
+  "baseline_runner_seconds": 23180.0,
+  "proposed_runner_seconds": 15732.0,
+  "saved_runner_seconds": 7448.0,
+  "dropped_units": 450,
+  "dropped_units_with_nonzero_exit": 0,
+  "median_longest_shard_seconds_saved": 144.5,
+  "mean_saved_runner_seconds_per_changed_revision": 931.0
+}

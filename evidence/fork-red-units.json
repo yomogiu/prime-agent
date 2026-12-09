@@ -1,0 +1,48 @@
+[
+  {
+    "pr": 3875,
+    "arm": "proposed",
+    "unit": "pa-daemon#test:stop_escalation_e2e",
+    "failed_tests": [
+      "a_well_behaved_worker_keeps_the_clean_stop"
+    ],
+    "newly_skipped": false,
+    "job": "https://github.com/yomogiu/prime-agent/actions/runs/48216151855/job/148004398071"
+  },
+  {
+    "pr": 3844,
+    "arm": "baseline",
+    "unit": "pa-tui#lib:pa_tui",
+    "failed_tests": [],
+    "newly_skipped": false,
+    "job": "https://github.com/yomogiu/prime-agent/actions/runs/48216151855/job/148004398185"
+  },
+  {
+    "pr": 3844,
+    "arm": "proposed",
+    "unit": "pa-tui#lib:pa_tui",
+    "failed_tests": [],
+    "newly_skipped": false,
+    "job": "https://github.com/yomogiu/prime-agent/actions/runs/48216151855/job/148004397884"
+  },
+  {
+    "pr": 3678,
+    "arm": "proposed",
+    "unit": "pa-daemon#test:stop_escalation_e2e",
+    "failed_tests": [
+      "a_well_behaved_worker_keeps_the_clean_stop"
+    ],
+    "newly_skipped": false,
+    "job": "https://github.com/yomogiu/prime-agent/actions/runs/48216151855/job/148004397748"
+  },
+  {
+    "pr": 3419,
+    "arm": "proposed",
+    "unit": "pa-daemon#test:import_compaction_e2e",
+    "failed_tests": [
+      "imported_session_compacts"
+    ],
+    "newly_skipped": false,
+    "job": "https://github.com/yomogiu/prime-agent/actions/runs/48216151855/job/148004397887"
+  }
+]

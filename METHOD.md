@@ -2,11 +2,13 @@
 
 The cohort starts with the first main-branch version of the package selector at `776c911ec` (#3187) and ends at `821925f705ce9f20ac8a9d5a0ff1ec834d89d01c`. It includes every first-parent revision in that range, including commits without a PR number. The PR number is taken from the merge subject. Each diff uses its first parent and integrated tree. The evidence index joins that exact tree to GitHub's upstream `ci.yml` pushes to main. The API returned no merge-group runs. [Upstream workflow](https://github.com/PrimeIntellect-ai/prime-agent/blob/821925f705ce9f20ac8a9d5a0ff1ec834d89d01c/.github/workflows/ci.yml) · [Census and source run IDs](evidence/history.json)
 
+I also fetched the final changed filenames from GitHub for all 651 linked PRs, including the old names on renames. Seven PRs had different path sets at integration. Using their submitted file lists did not produce an additional case where the policies selected different packages. All eight timing cases had the same path set on the PR and at integration. [PR file-list check](evidence/pr-file-check.json)
+
 ## Selection
 
 The baseline is the package decision the upstream selector at each revision would have made on its integrated diff. The unchanged push jobs continue to run the full workspace. The policy checks both filenames of a rename. Infrastructure changes, unknown packages and uncertain inputs retain the upstream selection. Production paths keep the full set of reverse dependencies.
 
-For a Cargo integration target directly under `crates/P/tests/*.rs`, the proposed rule selects its owning package plus any other workspace package whose tracked files mention the basename. Additions use the new tree, deletions the parent, and modifications check both. The same rule applies to the two explicitly reviewed shared inputs, the daemon socket helper and the MCP catalog fixture. Other nested test files take the existing selection. A diff with several files uses the union of their decisions. This is a conservative implementation of the proposal, with two limitations: source searches can over-select on common basenames, and a consumer that constructs a path dynamically can escape a literal search. The historical result applies to this version of the rule.
+For a Cargo integration target directly under `crates/P/tests/*.rs`, the proposed rule selects its owning package plus any other workspace package whose tracked files mention the basename. Additions use the new tree, deletions the parent, and modifications check both. The same rule applies to the two explicitly reviewed shared inputs, the daemon socket helper and the MCP catalog fixture. Other nested test files take the existing selection. A diff with several files uses the union of their decisions. This is a conservative implementation of the proposal. Source searches can over-select on common basenames, and a consumer that constructs a path dynamically can escape a literal search. The historical result applies to this version of the rule.
 
 As a sensitivity check, the census reapplies the present-day treatment of documentation and changelog metadata while keeping the packages and dependency graph that existed at each revision. This isolates historic changes in how metadata is handled. [Frozen rule](rule.py) · [Cases that changed selection](cases.json)
 
@@ -34,4 +36,3 @@ The frozen two-arm matrix can be dispatched using the fork's registered workflow
 ```sh
 gh workflow run 439135280 --repo yomogiu/prime-agent --ref codex/package-selection-backtest
 ```
-
