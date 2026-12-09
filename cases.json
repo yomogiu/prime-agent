@@ -1,0 +1,1164 @@
+[
+  {
+    "sha": "cc23528cb3b6ef6443fa5a6b564fb1750440f088",
+    "parent": "48246141c6a7d8e9855d0a555024cc9895eb8129",
+    "date": "2026-11-25",
+    "title": "test(pa-daemon): retry the inbox e2e supervisor connect (#4241)",
+    "pr": 4241,
+    "changes": [
+      [
+        "M",
+        "crates/pa-daemon/tests/agent_inbox_e2e.rs"
+      ]
+    ],
+    "runs": [
+      {
+        "id": 45662480178,
+        "created_at": "2026-11-25T17:13:37Z",
+        "conclusion": "failure",
+        "run_attempt": 1
+      }
+    ],
+    "historical": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon",
+        "pa-perf"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli",
+        "pa-perf"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/agent_inbox_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    },
+    "current_policy": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon",
+        "pa-perf"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli",
+        "pa-perf"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/agent_inbox_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "sha": "4d583657d93d1e2d8f5ef8193de057cc4284e7dd",
+    "parent": "b8b5c66b07d4896b238bcdf9a6a15817f06ae816",
+    "date": "2026-11-20",
+    "title": "test(daemon): wait for the restarted child to go idle before the wake oracle (#4135)",
+    "pr": 4135,
+    "changes": [
+      [
+        "M",
+        "crates/pa-daemon/tests/rlm_children_replacement_e2e.rs"
+      ]
+    ],
+    "runs": [
+      {
+        "id": 44862665709,
+        "created_at": "2026-11-21T03:44:36Z",
+        "conclusion": "success",
+        "run_attempt": 1
+      }
+    ],
+    "historical": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon",
+        "pa-perf"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli",
+        "pa-perf"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/rlm_children_replacement_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    },
+    "current_policy": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon",
+        "pa-perf"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli",
+        "pa-perf"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/rlm_children_replacement_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "sha": "4b9afb630b83fbbcaea5c942018ba62582a2d08d",
+    "parent": "7995c17f0d6277d7f31f5f9cff6315beb06d07fc",
+    "date": "2026-11-17",
+    "title": "test(daemon): pin the renewed-credential pickup on the revive and idle wake paths (#4083)",
+    "pr": 4083,
+    "changes": [
+      [
+        "M",
+        "crates/pa-daemon/tests/reauth_live_e2e.rs"
+      ]
+    ],
+    "runs": [
+      {
+        "id": 44149820880,
+        "created_at": "2026-11-17T18:37:16Z",
+        "conclusion": "success",
+        "run_attempt": 1
+      }
+    ],
+    "historical": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon",
+        "pa-perf"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli",
+        "pa-perf"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/reauth_live_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    },
+    "current_policy": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon",
+        "pa-perf"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli",
+        "pa-perf"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/reauth_live_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "sha": "7ea89013e2c537f08df05057641c941093799ee6",
+    "parent": "abac650d0a9fe7c2d85ec5dc178398bde767d267",
+    "date": "2026-11-10",
+    "title": "test: wait for the SIGSTOPped worker to park before driving it (#3875)",
+    "pr": 3875,
+    "changes": [
+      [
+        "M",
+        "crates/pa-daemon/tests/registration_refusal_heal_e2e.rs"
+      ],
+      [
+        "M",
+        "crates/pa-daemon/tests/stop_escalation_e2e.rs"
+      ]
+    ],
+    "runs": [
+      {
+        "id": 42912223067,
+        "created_at": "2026-11-10T22:11:31Z",
+        "conclusion": "cancelled",
+        "run_attempt": 1
+      }
+    ],
+    "historical": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/registration_refusal_heal_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        },
+        {
+          "path": "crates/pa-daemon/tests/stop_escalation_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    },
+    "current_policy": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/registration_refusal_heal_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        },
+        {
+          "path": "crates/pa-daemon/tests/stop_escalation_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "sha": "405d16cac1abcb745ba10f841875320ba3774871",
+    "parent": "46e823d775d77b549095a4d76b2d8a99a7c04765",
+    "date": "2026-10-29",
+    "title": "pa-tui tests: drop unneeded lint allows, give the rest reasons (#3844)",
+    "pr": 3844,
+    "changes": [
+      [
+        "M",
+        "crates/pa-tui/tests/agents_view_catalog_settle_carry.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/agents_view_click_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/agents_view_hover_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/agents_view_incident_notice_e2e.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/agents_view_saved_catalog_failure.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/agents_view_wait_render_barrier.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/bash_bang_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/chat_detail_persist_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/chat_open_first_frame_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/daemon_rejection_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/daemon_shutdown_reconnect_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/daemon_shutdown_turn_end_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/dock_arrows_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/dock_click_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/dock_panel_exit_focus_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/editor_keybinds_parity_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/effort_tray_label_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/info_panel_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/loader_anchor_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/model_picker_provider_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/mouse_click_open_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/mouse_scroll_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/mouse_selection_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/nightly_command_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/plugins_command_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/prompt_history_nav_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/replay_images.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/replay_tables.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/service_tier_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/settings_menu_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/skills_menu_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/slash_menu_panel_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/speed_footer_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/touch_click_headless.rs"
+      ],
+      [
+        "M",
+        "crates/pa-tui/tests/tui_rss_stability.rs"
+      ]
+    ],
+    "runs": [
+      {
+        "id": 40984717335,
+        "created_at": "2026-10-30T01:15:13Z",
+        "conclusion": "cancelled",
+        "run_attempt": 1
+      }
+    ],
+    "historical": {
+      "baseline": [
+        "pa-cli",
+        "pa-tui"
+      ],
+      "proposed": [
+        "pa-tui"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-tui/tests/agents_view_catalog_settle_carry.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_click_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_hover_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_incident_notice_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_saved_catalog_failure.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_wait_render_barrier.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/chat_detail_persist_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/chat_open_first_frame_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/daemon_shutdown_reconnect_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/daemon_shutdown_turn_end_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/dock_arrows_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/dock_click_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/dock_panel_exit_focus_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/editor_keybinds_parity_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/effort_tray_label_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/info_panel_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/loader_anchor_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/model_picker_provider_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/mouse_click_open_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/mouse_scroll_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/mouse_selection_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/nightly_command_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/plugins_command_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/prompt_history_nav_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/replay_images.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/replay_tables.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/service_tier_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/settings_menu_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/skills_menu_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/slash_menu_panel_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/speed_footer_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/touch_click_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/tui_rss_stability.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        }
+      ]
+    },
+    "current_policy": {
+      "baseline": [
+        "pa-cli",
+        "pa-tui"
+      ],
+      "proposed": [
+        "pa-tui"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-tui/tests/agents_view_catalog_settle_carry.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_click_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_hover_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_incident_notice_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_saved_catalog_failure.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/agents_view_wait_render_barrier.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/bash_bang_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/chat_detail_persist_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/chat_open_first_frame_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/daemon_rejection_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/daemon_shutdown_reconnect_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/daemon_shutdown_turn_end_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/dock_arrows_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/dock_click_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/dock_panel_exit_focus_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/editor_keybinds_parity_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/effort_tray_label_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/info_panel_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/loader_anchor_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/model_picker_provider_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/mouse_click_open_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/mouse_scroll_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/mouse_selection_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/nightly_command_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/plugins_command_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/prompt_history_nav_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/replay_images.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/replay_tables.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/service_tier_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/settings_menu_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/skills_menu_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/slash_menu_panel_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/speed_footer_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/touch_click_headless.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        },
+        {
+          "path": "crates/pa-tui/tests/tui_rss_stability.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "sha": "72f790babc3befe23b1ff12d3f0049be3977e335",
+    "parent": "2a7126c811f470b072201c43059a1263290d49dc",
+    "date": "2026-10-20",
+    "title": "test: read only the session JSONL in import_compaction_e2e (#3678)",
+    "pr": 3678,
+    "changes": [
+      [
+        "M",
+        "crates/pa-daemon/tests/import_compaction_e2e.rs"
+      ]
+    ],
+    "runs": [
+      {
+        "id": 39454241716,
+        "created_at": "2026-10-20T16:04:46Z",
+        "conclusion": "success",
+        "run_attempt": 1
+      }
+    ],
+    "historical": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/import_compaction_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    },
+    "current_policy": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/import_compaction_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "sha": "593e2f07693e635ad41bafd5a5bf6e35135cc60f",
+    "parent": "4b690f97949239a089950256993edb9dbc5a5edf",
+    "date": "2026-10-13",
+    "title": "wait for supervisor readiness in provider tests (#3419)",
+    "pr": 3419,
+    "changes": [
+      [
+        "M",
+        "crates/pa-daemon/tests/provider_failure_e2e.rs"
+      ]
+    ],
+    "runs": [
+      {
+        "id": 38368282159,
+        "created_at": "2026-10-13T08:17:45Z",
+        "conclusion": "cancelled",
+        "run_attempt": 1
+      }
+    ],
+    "historical": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    },
+    "current_policy": {
+      "baseline": [
+        "pa-cli",
+        "pa-daemon"
+      ],
+      "proposed": [
+        "pa-daemon"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-daemon/tests/provider_failure_e2e.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-daemon"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "sha": "e6ebebebf751bdbdf78935b34a7053977fe863de",
+    "parent": "56408e2a83af8b84983e83670f1e485d71d71f3d",
+    "date": "2026-10-10",
+    "title": "Make the drag-select perf budget noise-robust (#3460)",
+    "pr": 3460,
+    "changes": [
+      [
+        "M",
+        "crates/pa-tui/tests/drag_select_perf.rs"
+      ]
+    ],
+    "runs": [
+      {
+        "id": 38033808532,
+        "created_at": "2026-10-10T07:15:35Z",
+        "conclusion": "success",
+        "run_attempt": 1
+      }
+    ],
+    "historical": {
+      "baseline": [
+        "pa-cli",
+        "pa-tui"
+      ],
+      "proposed": [
+        "pa-tui"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-tui/tests/drag_select_perf.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        }
+      ]
+    },
+    "current_policy": {
+      "baseline": [
+        "pa-cli",
+        "pa-tui"
+      ],
+      "proposed": [
+        "pa-tui"
+      ],
+      "skip": [
+        "pa-cli"
+      ],
+      "add": [],
+      "paths": [
+        {
+          "path": "crates/pa-tui/tests/drag_select_perf.rs",
+          "kind": "integration target",
+          "consumers": [
+            "pa-tui"
+          ]
+        }
+      ]
+    }
+  }
+]
