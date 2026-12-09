@@ -1,34 +1,18 @@
-name: Verify historical TUI compile failures
+name: Validate and time historical package decisions
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  compile:
-    name: Compile ${{ matrix.phase }}
+  verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {phase: 3844-parent, sha: 46e823d775d77b549095a4d76b2d8a99a7c04765}
-          - {phase: 3407-parent, sha: 69a826f982f9141bd0ee629767b36458cc69867f}
-          - {phase: 3407-change, sha: d8c60343799d239b14d85afbb4cab6d9b03d5268}
-    env:
-      CARGO_INCREMENTAL: 0
-      CARGO_TERM_COLOR: never
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with: {path: experiment, persist-credentials: false}
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: PrimeIntellect-ai/prime-agent
-          ref: ${{ matrix.sha }}
-          path: source
-          persist-credentials: false
-      - uses: dtolnay/rust-toolchain@ce678459e9fc7500d337468f904b95f1b5c10b5e
-      - run: python3 experiment/compile.py ${{ matrix.sha }}
+        with: {persist-credentials: false}
+      - name: Fetch the upstream history for the census
+        run: git clone --quiet --bare --single-branch --branch main https://github.com/PrimeIntellect-ai/prime-agent.git history.git
+      - name: Recompute both package selections for every revision
+        run: python3 verify.py history.git --index policy-index.json --output selector-profile.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with: {name: 'compile-${{ matrix.phase }}', path: output}
+        with: {name: selector-profile, path: selector-profile.json}
